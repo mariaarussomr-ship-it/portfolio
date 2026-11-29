@@ -1,0 +1,459 @@
+# Pannello di Pages CMS (https://app.pagescms.org)
+# L'ordine dei progetti nella lista = l'ordine sul sito.
+media:
+  input: media
+  output: /media
+
+content:
+  - name: progetti
+    label: Progetti
+    type: group
+    items:
+    - name: documentari
+      label: "Documentari"
+      type: file
+      path: content/documentari.json
+      format: json
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{title}"
+      fields:
+        - name: title
+          label: Titolo
+          type: string
+          required: true
+        - name: hidden
+          label: Nascondi dal sito
+          type: boolean
+        - name: type_it
+          label: Tipo (italiano)
+          type: string
+          description: "Es. Documentario, Serie documentaria, Podcast"
+        - name: type
+          label: Tipo (inglese)
+          type: string
+        - name: date
+          label: Data
+          type: string
+          description: "Es. Dec 2026, 2025–2026. I mesi in inglese (Jan, Feb…) vengono tradotti da soli."
+        - name: about_it
+          label: Di cosa parla (italiano)
+          type: text
+        - name: about
+          label: Di cosa parla (inglese)
+          type: text
+        - name: role_it
+          label: Il mio ruolo (italiano)
+          type: string
+          description: "Se lo lasci vuoto, usa quello inglese."
+        - name: role
+          label: Il mio ruolo (inglese)
+          type: string
+        - name: contribution_it
+          label: Cosa ho fatto io (italiano)
+          type: text
+        - name: contribution
+          label: Cosa ho fatto io (inglese)
+          type: text
+        - name: production
+          label: Produzione / partner
+          type: string
+        - name: highlights_it
+          label: Numeri o riconoscimenti (italiano)
+          type: string
+        - name: highlights
+          label: Numeri o riconoscimenti (inglese)
+          type: string
+        - name: links
+          label: Link
+          type: object
+          list: true
+          fields:
+            - name: label
+              label: Testo del link
+              type: string
+            - name: url
+              label: Indirizzo (https://…)
+              type: string
+        - name: video
+          label: Video
+          type: file
+          description: "Carica un video breve (mp4). File più leggeri di 50 MB."
+    - name: podcast
+      label: "Podcast"
+      type: file
+      path: content/podcast.json
+      format: json
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{title}"
+      fields:
+        - name: title
+          label: Titolo
+          type: string
+          required: true
+        - name: hidden
+          label: Nascondi dal sito
+          type: boolean
+        - name: type_it
+          label: Tipo (italiano)
+          type: string
+          description: "Es. Documentario, Serie documentaria, Podcast"
+        - name: type
+          label: Tipo (inglese)
+          type: string
+        - name: date
+          label: Data
+          type: string
+          description: "Es. Dec 2026, 2025–2026. I mesi in inglese (Jan, Feb…) vengono tradotti da soli."
+        - name: about_it
+          label: Di cosa parla (italiano)
+          type: text
+        - name: about
+          label: Di cosa parla (inglese)
+          type: text
+        - name: role_it
+          label: Il mio ruolo (italiano)
+          type: string
+          description: "Se lo lasci vuoto, usa quello inglese."
+        - name: role
+          label: Il mio ruolo (inglese)
+          type: string
+        - name: contribution_it
+          label: Cosa ho fatto io (italiano)
+          type: text
+        - name: contribution
+          label: Cosa ho fatto io (inglese)
+          type: text
+        - name: production
+          label: Produzione / partner
+          type: string
+        - name: highlights_it
+          label: Numeri o riconoscimenti (italiano)
+          type: string
+        - name: highlights
+          label: Numeri o riconoscimenti (inglese)
+          type: string
+        - name: links
+          label: Link
+          type: object
+          list: true
+          fields:
+            - name: label
+              label: Testo del link
+              type: string
+            - name: url
+              label: Indirizzo (https://…)
+              type: string
+        - name: video
+          label: Video
+          type: file
+          description: "Carica un video breve (mp4). File più leggeri di 50 MB."
+    - name: campagne
+      label: "Campagne"
+      type: file
+      path: content/campagne.json
+      format: json
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{title}"
+      fields:
+        - name: title
+          label: Titolo
+          type: string
+          required: true
+        - name: hidden
+          label: Nascondi dal sito
+          type: boolean
+        - name: type_it
+          label: Tipo (italiano)
+          type: string
+          description: "Es. Documentario, Serie documentaria, Podcast"
+        - name: type
+          label: Tipo (inglese)
+          type: string
+        - name: date
+          label: Data
+          type: string
+          description: "Es. Dec 2026, 2025–2026. I mesi in inglese (Jan, Feb…) vengono tradotti da soli."
+        - name: about_it
+          label: Di cosa parla (italiano)
+          type: text
+        - name: about
+          label: Di cosa parla (inglese)
+          type: text
+        - name: role_it
+          label: Il mio ruolo (italiano)
+          type: string
+          description: "Se lo lasci vuoto, usa quello inglese."
+        - name: role
+          label: Il mio ruolo (inglese)
+          type: string
+        - name: contribution_it
+          label: Cosa ho fatto io (italiano)
+          type: text
+        - name: contribution
+          label: Cosa ho fatto io (inglese)
+          type: text
+        - name: production
+          label: Produzione / partner
+          type: string
+        - name: highlights_it
+          label: Numeri o riconoscimenti (italiano)
+          type: string
+        - name: highlights
+          label: Numeri o riconoscimenti (inglese)
+          type: string
+        - name: links
+          label: Link
+          type: object
+          list: true
+          fields:
+            - name: label
+              label: Testo del link
+              type: string
+            - name: url
+              label: Indirizzo (https://…)
+              type: string
+        - name: video
+          label: Video
+          type: file
+          description: "Carica un video breve (mp4). File più leggeri di 50 MB."
+    - name: eventi
+      label: "Eventi"
+      type: file
+      path: content/eventi.json
+      format: json
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{title}"
+      fields:
+        - name: title
+          label: Titolo
+          type: string
+          required: true
+        - name: hidden
+          label: Nascondi dal sito
+          type: boolean
+        - name: type_it
+          label: Tipo (italiano)
+          type: string
+          description: "Es. Documentario, Serie documentaria, Podcast"
+        - name: type
+          label: Tipo (inglese)
+          type: string
+        - name: date
+          label: Data
+          type: string
+          description: "Es. Dec 2026, 2025–2026. I mesi in inglese (Jan, Feb…) vengono tradotti da soli."
+        - name: about_it
+          label: Di cosa parla (italiano)
+          type: text
+        - name: about
+          label: Di cosa parla (inglese)
+          type: text
+        - name: role_it
+          label: Il mio ruolo (italiano)
+          type: string
+          description: "Se lo lasci vuoto, usa quello inglese."
+        - name: role
+          label: Il mio ruolo (inglese)
+          type: string
+        - name: contribution_it
+          label: Cosa ho fatto io (italiano)
+          type: text
+        - name: contribution
+          label: Cosa ho fatto io (inglese)
+          type: text
+        - name: production
+          label: Produzione / partner
+          type: string
+        - name: highlights_it
+          label: Numeri o riconoscimenti (italiano)
+          type: string
+        - name: highlights
+          label: Numeri o riconoscimenti (inglese)
+          type: string
+        - name: links
+          label: Link
+          type: object
+          list: true
+          fields:
+            - name: label
+              label: Testo del link
+              type: string
+            - name: url
+              label: Indirizzo (https://…)
+              type: string
+        - name: video
+          label: Video
+          type: file
+          description: "Carica un video breve (mp4). File più leggeri di 50 MB."
+
+
+  - name: home
+    label: Home (desktop)
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: postit1_it
+        label: Post-it giallo (italiano)
+        type: text
+        description: "Una parola per riga. L'ultima riga viene cerchiata a penna."
+      - name: postit1
+        label: Post-it giallo (inglese)
+        type: text
+      - name: postit2_it
+        label: Post-it rosa (italiano)
+        type: text
+      - name: postit2
+        label: Post-it rosa (inglese)
+        type: text
+      - name: campaigns_photo
+        label: Foto dell'icona Campagne
+        type: image
+
+  - name: chi-sono
+    label: Chi sono
+    type: file
+    path: content/chi-sono.json
+    format: json
+    fields:
+      - name: bio_it
+        label: Bio (italiano)
+        type: text
+        description: "Per sottolineare a penna scrivi __così__. Per una parte nascosta che si legge passandoci sopra scrivi [[così]]."
+      - name: bio
+        label: Bio (inglese)
+        type: text
+      - name: aside_it
+        label: Frase accanto alla bio (italiano)
+        type: text
+      - name: aside
+        label: Frase accanto alla bio (inglese)
+        type: text
+      - name: photo
+        label: La tua foto
+        type: image
+      - name: home_it
+        label: Da dove vengo (italiano)
+        type: text
+        description: "Anche qui puoi usare __sottolineato__ e [[nascosto]]."
+      - name: home
+        label: Da dove vengo (inglese)
+        type: text
+      - name: photo_salento
+        label: Cartolina Salento (foto)
+        type: image
+      - name: photo_milano
+        label: Cartolina Milano (foto)
+        type: image
+      - name: timeline
+        label: Il mio percorso
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{years} · {role}"
+        fields:
+          - name: years
+            label: Anni (inglese, es. 2025 – now)
+            type: string
+          - name: years_it
+            label: Anni (italiano, es. 2025 – oggi)
+            type: string
+          - name: role
+            label: Ruolo (inglese)
+            type: string
+          - name: role_it
+            label: Ruolo (italiano)
+            type: string
+          - name: org
+            label: Dove (inglese)
+            type: string
+          - name: org_it
+            label: Dove (italiano)
+            type: string
+          - name: size
+            label: Importanza
+            type: select
+            options:
+              values:
+                - value: "1"
+                  label: Grande (ruolo principale)
+                - value: "2"
+                  label: Media
+                - value: "3"
+                  label: Piccola (prima di tutto questo)
+      - name: recs
+        label: Ti consiglio
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: kind_it
+            label: Cos'è (italiano, es. Un libro)
+            type: string
+          - name: kind
+            label: Cos'è (inglese, es. A book)
+            type: string
+          - name: title
+            label: Titolo
+            type: string
+          - name: by
+            label: Di chi
+            type: string
+          - name: why_it
+            label: Perché (italiano)
+            type: text
+          - name: why
+            label: Perché (inglese)
+            type: text
+          - name: url
+            label: Link (facoltativo)
+            type: string
+          - name: cover
+            label: Copertina
+            type: image
+      - name: likes
+        label: Cose che amo
+        type: object
+        list: true
+        fields:
+          - name: it
+            label: Italiano
+            type: string
+          - name: en
+            label: Inglese
+            type: string
+      - name: status_it
+        label: Stato (italiano)
+        type: string
+      - name: status
+        label: Stato (inglese)
+        type: string
+      - name: invite_it
+        label: Frase di invito (italiano)
+        type: string
+      - name: invite
+        label: Frase di invito (inglese)
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: linkedin
+        label: LinkedIn (link)
+        type: string
+      - name: instagram
+        label: Instagram (link)
+        type: string
+      - name: cv
+        label: CV (PDF)
+        type: file

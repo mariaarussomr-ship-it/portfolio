@@ -1,0 +1,197 @@
+{
+  "bio_it": "Ciao! Sono Maria. Produco documentari, podcast ed eventi, dalla prima idea confusa al montaggio finale. Ho studiato ingegneria industriale, quindi in segreto amo un bel __diagramma di Gantt__. Mi attirano le storie con un impatto reale: culturale, sociale, umano.",
+  "bio": "Hi! I’m Maria. I produce documentaries, podcasts and events, from the first messy idea to the final cut. I studied industrial engineering, so I secretly love a good __Gantt chart__. I’m drawn to stories with a real impact: cultural, social, human.",
+  "aside_it": "Ingegnera per formazione,\nproducer per scelta.",
+  "aside": "Engineer by training,\nproducer by choice.",
+  "photo": "",
+  "home_it": "Nata e cresciuta in Salento, il tacco d’Italia. Ora vivo a Milano, a un treno da casa: felice di produrre in entrambi. Spiaggia preferita in Salento: [[bel tentativo, è riservato]]. [Una riga sulla tua terra: il mare, le persone, cosa ti manca di più quando sei via.]",
+  "home": "Born and raised in Salento, the heel of Italy’s boot. Now based in Milan, one train ride away from home: happy to produce in both. Best beach in Salento: [[nice try, it’s classified]]. [A line about your land: the sea, the people, what you miss most when you’re away.]",
+  "photo_salento": "",
+  "photo_milano": "",
+  "timeline": [
+    {
+      "years": "2025 – now",
+      "years_it": "2025 – oggi",
+      "role": "Creative Producer",
+      "role_it": "",
+      "org": "Freelance · VD News, Collater.al, Pulp Podcast",
+      "org_it": "",
+      "size": "1"
+    },
+    {
+      "years": "2025 – now",
+      "years_it": "2025 – oggi",
+      "role": "Partner",
+      "role_it": "",
+      "org": "Ad Astra Dischi · independent record label",
+      "org_it": "Ad Astra Dischi · etichetta indipendente",
+      "size": "2"
+    },
+    {
+      "years": "2023 – 2025",
+      "years_it": "",
+      "role": "Project Manager",
+      "role_it": "",
+      "org": "Factanza Media · podcasts, video & events",
+      "org_it": "Factanza Media · podcast, video ed eventi",
+      "size": "1"
+    },
+    {
+      "years": "2022 – 2023",
+      "years_it": "",
+      "role": "Head of Content",
+      "role_it": "",
+      "org": "CNC Media",
+      "org_it": "",
+      "size": "1"
+    },
+    {
+      "years": "2021 – 2022",
+      "years_it": "",
+      "role": "Social Media Manager",
+      "role_it": "",
+      "org": "Torcha",
+      "org_it": "",
+      "size": "2"
+    },
+    {
+      "years": "2021 – 2022",
+      "years_it": "",
+      "role": "Mechanics Teacher",
+      "role_it": "Docente di meccanica",
+      "org": "High school",
+      "org_it": "Scuola superiore",
+      "size": "3"
+    },
+    {
+      "years": "2021",
+      "years_it": "",
+      "role": "Editor",
+      "role_it": "",
+      "org": "Computerworld, Quine Business Publisher",
+      "org_it": "",
+      "size": "2"
+    },
+    {
+      "years": "2020 – 2021",
+      "years_it": "",
+      "role": "Master in Content Creation",
+      "role_it": "",
+      "org": "24ORE Business School",
+      "org_it": "",
+      "size": "2"
+    },
+    {
+      "years": "2019 – 2020",
+      "years_it": "",
+      "role": "ERP Consultant",
+      "role_it": "Consulente ERP",
+      "org": "Oracle Italia",
+      "org_it": "",
+      "size": "3"
+    },
+    {
+      "years": "2017 – 2019",
+      "years_it": "",
+      "role": "Bachelor of Business",
+      "role_it": "",
+      "org": "Athlone IT, Ireland",
+      "org_it": "",
+      "size": "3"
+    },
+    {
+      "years": "2017",
+      "years_it": "",
+      "role": "Quality Control",
+      "role_it": "Controllo qualità",
+      "org": "Gres Panaria Portugal",
+      "org_it": "",
+      "size": "3"
+    },
+    {
+      "years": "2015 – 2020",
+      "years_it": "",
+      "role": "MSc in Industrial Engineering",
+      "role_it": "Laurea magistrale in Ingegneria",
+      "org": "Politecnico di Torino · 110/110 cum laude",
+      "org_it": "Politecnico di Torino · 110/110 e lode",
+      "size": "3"
+    }
+  ],
+  "recs": [
+    {
+      "kind_it": "Un disco",
+      "kind": "A record",
+      "title": "[Album title]",
+      "by": "[Artist]",
+      "why_it": "[Perché lo ascolto in loop, in una riga]",
+      "why": "[Why it’s on repeat, in one line]",
+      "url": "",
+      "cover": ""
+    },
+    {
+      "kind_it": "Un libro",
+      "kind": "A book",
+      "title": "[Book title]",
+      "by": "[Author]",
+      "why_it": "[Perché dovresti leggerlo]",
+      "why": "[Why you should read it]",
+      "url": "",
+      "cover": ""
+    },
+    {
+      "kind_it": "Un saggio",
+      "kind": "An essay",
+      "title": "[Essay title]",
+      "by": "[Author]",
+      "why_it": "[Cosa ha cambiato nel mio modo di pensare]",
+      "why": "[What it changed in how I think]",
+      "url": "",
+      "cover": ""
+    },
+    {
+      "kind_it": "Un articolo",
+      "kind": "An article",
+      "title": "[Article title]",
+      "by": "[Publication]",
+      "why_it": "[Perché mi è rimasto in testa]",
+      "why": "[Why it stuck with me]",
+      "url": "",
+      "cover": ""
+    }
+  ],
+  "likes": [
+    {
+      "it": "[Uno sport]",
+      "en": "[A sport]"
+    },
+    {
+      "it": "[Un cibo]",
+      "en": "[A food]"
+    },
+    {
+      "it": "[Una serie]",
+      "en": "[A series]"
+    },
+    {
+      "it": "[Un hobby]",
+      "en": "[A hobby]"
+    },
+    {
+      "it": "[Un posto]",
+      "en": "[A place]"
+    },
+    {
+      "it": "[Una fissa strana]",
+      "en": "[A weird obsession]"
+    }
+  ],
+  "status_it": "Disponibile per nuovi progetti",
+  "status": "Open to new projects",
+  "invite_it": "Facciamo qualcosa insieme",
+  "invite": "Let’s make something together",
+  "email": "mariaarusso.mr@gmail.com",
+  "linkedin": "",
+  "instagram": "",
+  "cv": ""
+}
