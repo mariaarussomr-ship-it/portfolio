@@ -2382,11 +2382,14 @@ const CUR = {
   grab: ["................","....KK.KK.KK....","...KWWKWWKWWK...","...KWWKWWKWWKK..","...KWWKWWKWWKWK.",".KKKWWWWWWWWKWK.","KWWKWWWWWWWWWWK.","KWWKWWWWWWWWWWK.",".KWWWWWWWWWWWWK.",".KWWWWWWWWWWWWK.","..KWWWWWWWWWWK..","..KWWWWWWWWWWK..","...KWWWWWWWWK...","...KWWWWWWWWK...","...KKKKKKKKKK...","................"],
   grabbing:["................","................","................","................","....KKKKKKKK....","...KWWKWWKWWKK..",".KKKWWWWWWWWKWK.","KWWKWWWWWWWWWWK.","KWWKWWWWWWWWWWK.",".KWWWWWWWWWWWWK.",".KWWWWWWWWWWWWK.","..KWWWWWWWWWWK..","..KWWWWWWWWWWK..","...KWWWWWWWWK...","...KKKKKKKKKK...","................"]
 };
+const HAND_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 15V4a2 2 0 0 1 4 0v8.5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0V21c0 4-2.5 7-6.5 7H15c-2.5 0-4-1-5.5-3l-4.3-5.8a1.9 1.9 0 0 1 2.9-2.4l2.4 2.2z"/><path d="M14.5 12.5v4M18.5 13.5v3.5M22.5 14.5v3" fill="none"/></g></svg>';
 const fine = matchMedia("(hover:hover) and (pointer:fine)");
 function setCursors(){
   const url = (k, hx, hy, fb) => `url("data:image/svg+xml;utf8,${encodeURIComponent(pixelSVG(CUR[k], CUR_PAL, 2))}") ${hx} ${hy}, ${fb}`;
   const r = document.documentElement.style;
-  r.setProperty("--cur-arrow", url("arrow", 1, 1, "default")); r.setProperty("--cur-hand", url("hand", 9, 1, "pointer"));
+  // one cursor everywhere: the classic Mac hand with the index finger up
+  const HAND = `url("data:image/svg+xml;utf8,${encodeURIComponent(HAND_SVG)}") 12 3, pointer`;
+  r.setProperty("--cur-arrow", HAND); r.setProperty("--cur-hand", HAND);
   r.setProperty("--cur-grab", url("grab", 15, 15, "grab")); r.setProperty("--cur-grabbing", url("grabbing", 15, 15, "grabbing"));
   document.documentElement.classList.toggle("gamecur", fine.matches);
 }
@@ -2581,7 +2584,7 @@ route();
 /* =========================================================
    INTRO · Maria sneaks into her own computer and becomes your guide
    ========================================================= */
-const INTRO_MODE = "6";          // "1" permission dialog · "3" knock from inside
+const INTRO_MODE = "0";          // "1" permission dialog · "3" knock from inside
 const INTRO_DARK = {
   lines:[["Psst…", "Psst…"], ["Let’s sneak into Maria’s computer.", "Intrufoliamoci nel pc di Maria."], ["Come with me!", "Vieni con me!"]],
   go:["▶ come in", "▶ entra"],
@@ -2873,6 +2876,7 @@ function guideGo(el, then){
 }
 
 function startIntro(){
+  if (INTRO_MODE === "0") return;                                    // no intro: the desktop opens straight away
   if (!introShouldRun() || !av) return;
   document.body.classList.add("intro");
   if (INTRO_MODE !== "6") introSkipBtn();
