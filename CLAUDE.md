@@ -34,18 +34,40 @@ Al momento non ho grandi idee su come renderlo graficamente, ma ti inizio a mand
 
 ## Struttura (una pagina che scorre + una pagina per progetto)
 1. Apertura: mio video (parte muto con sottotitoli, tocco = audio), nome,
-   una riga su chi sono.
+   una riga su chi sono: per ora (provvisoria) "Sono autrice e producer".
+   Dati in content/sito.json.
 2. La mia selezione: i progetti con selezione = true, il primo in grande.
 3. Archivio: tutti i progetti con filtri (vedi sotto).
 4. Chi sono: testi in contenuti/chi-sono.md → content/chi-sono.json
-   (titolo, bio, nota a margine, foto segnaposto, percorso dal più recente al
-   più vecchio con periodo/ruolo/dove/tipo Lavoro|Studio|Altro/nota, blocco
-   "Scrivimi" con etichetta, titolo, email). Non riscrivere né inventare.
-   Sezioni non ancora fornite (consigli, cose che amo, CV, altri contatti):
-   per ora non crearle.
+   (titolo, bio, nota a margine, foto segnaposto, percorso, blocco "Scrivimi").
+   Non riscrivere né inventare. Sezioni non ancora fornite (consigli, cose che
+   amo): per ora non crearle.
+   - Il percorso è diviso in due elenchi, Lavoro e Studio, ognuno dal più
+     recente al più vecchio (ordine del JSON). Il campo "tipo" (Lavoro |
+     Studio) serve solo a dividere gli elenchi: "Altro" non si usa più.
+   - Ogni voce mostra ruolo, luogo e periodo (+ nota se c'è). La voce
+     freelance non ha luogo ("Autrice e producer freelance").
+   - Studio: Master 24ORE; Laurea al Politecnico di Torino con sottovoce
+     Bachelor of Business (Honours), Athlone (campo "sottovoci").
+     DA CONFERMARE da Maria: il testo esatto della voce del Politecnico, che
+     deve indicare sia la triennale sia la magistrale ("Laurea triennale e
+     magistrale in…" oppure due righe). Per ora resta il testo originale.
+   - Cambiano solo divisione e ordine: i testi restano quelli di Maria.
+   - Scrivimi: solo etichetta, titolo ed email. Per ora niente CV, LinkedIn,
+     Instagram.
 Ogni progetto ha la sua pagina: video/immagine, abstract, cosa ho fatto,
 ruoli, partner, riconoscimenti, link. Temi e ruoli cliccabili → tornano
 all'archivio filtrato.
+- Pagina vera per ogni progetto, generata in automatico dal JSON, con
+  indirizzo proprio (…/portfolio/progetti/<id>/), leggibile da Google, con
+  anteprima quando si condivide il link (titolo, descrizione, immagine se c'è).
+- Dall'archivio (e dalla selezione) la pagina si apre come scheda sopra la
+  lista; "Chiudi" o il tasto indietro tornano all'archivio con gli stessi
+  filtri. Sul telefono la scheda occupa tutto lo schermo.
+- Ruoli cliccabili: i ruoli dettagliati (es. "Coordinatrice della
+  distribuzione") sono testo; sotto compaiono le famiglie di ruolo
+  cliccabili, che filtrano l'archivio. I temi dettagliati sono cliccabili e
+  filtrano per il loro macro-tema.
 
 ## Filtri dell'archivio (la parte più importante)
 Tre filtri: Tipologia, Ruolo (usa famiglie_ruolo), Tema (usa macro_temi).
@@ -133,4 +155,27 @@ Non costruire ancora nessuna pagina.
   (content/chi-sono.json), NON quelli del vecchio sito. Le traduzioni inglesi
   dei vecchi progetti (archivio-desktop/content/) si potranno valutare per
   l'inglese, ma i testi italiani sono cambiati.
-- Da fare più avanti: aggiungere `content/progetti.json` e `content/chi-sono.json` a `.pages.yml`.
+
+## Come è fatto il sito (note tecniche)
+- `content/*.json`: dati (progetti, chi-sono, sito = apertura, filtri =
+  voci dei filtri e corrispondenza temi → macro-temi). Si modificano anche da
+  Pages CMS (`.pages.yml`).
+- `strumenti/genera.mjs`: genera il sito in `_site/` (pagina principale,
+  `progetti/<id>/index.html`, `sitemap.xml`, copia di assets, media,
+  archivio-desktop). Si prova con `node strumenti/genera.mjs`; `_site/` non va
+  nella repository.
+- `assets/render.mjs`: pezzi di pagina comuni (schede, pagina progetto,
+  ordine, filtri) usati sia dal generatore sia dal browser.
+  `assets/archivio.js`: filtri, conteggi, indirizzo, scheda sopra la lista,
+  video. `assets/testi.mjs`: testi dell'interfaccia (per l'inglese aggiungere
+  `en`). `assets/stile.css`: stile provvisorio.
+- I macro-temi di un progetto = quelli nel JSON + quelli ricavati dai temi
+  tramite content/filtri.json. Il generatore avvisa se un tema o una voce non
+  è tra quelle dei filtri.
+- Indirizzo filtrato: `?tipo=documentari,podcast&ruolo=regia&tema=memoria-e-storia`
+  (+ `&ordine=vecchi`); i valori sono le voci in minuscolo con i trattini.
+- Pubblicazione: `.github/workflows/pubblica.yml` genera e pubblica a ogni
+  modifica di `main`. Al momento del passaggio al nuovo sito, in Settings →
+  Pages la "Source" va messa su "GitHub Actions".
+- Le immagini caricate da Pages CMS hanno indirizzi "/media/…": il sito le
+  rende relative perché vive in una sottocartella (…github.io/portfolio/).

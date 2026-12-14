@@ -6,6 +6,203 @@ media:
   output: /media
 
 content:
+  # ---- Nuovo sito ----
+  - name: progetti-nuovi
+    label: Progetti
+    type: file
+    path: content/progetti.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{titolo}"
+    fields:
+      - name: id
+        label: Indirizzo della pagina (id)
+        type: string
+        required: true
+        description: "Solo lettere minuscole, numeri e trattini, es. under-pressure. Diventa …/portfolio/progetti/under-pressure/. Meglio non cambiarlo dopo la pubblicazione."
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: selezione
+        label: Nella mia selezione
+        type: boolean
+      - name: tipologia
+        label: Tipologia
+        type: select
+        options:
+          values: [Documentari, Podcast, Campagne, Eventi]
+      - name: dettaglio
+        label: Dettaglio (es. Lungometraggio, Serie, Vodcast)
+        type: string
+      - name: data_testo
+        label: Data come si vede sul sito
+        type: string
+        description: "Es. Dicembre 2026, 2025–2026"
+      - name: data_inizio
+        label: Data di inizio
+        type: string
+        description: "AAAA-MM (es. 2025-07) oppure solo AAAA (es. 2025)"
+      - name: data_fine
+        label: Data dell'ultima uscita (serve per l'ordine)
+        type: string
+        description: "AAAA-MM (es. 2026-09) oppure solo AAAA (es. 2026)"
+      - name: ruoli
+        label: Ruoli
+        type: string
+        list: true
+      - name: famiglie_ruolo
+        label: Famiglie di ruolo (filtro Ruolo)
+        type: select
+        options:
+          multiple: true
+          values: [Produzione, Regia, Scrittura, Coordinamento, Distribuzione]
+      - name: temi
+        label: Temi
+        type: string
+        list: true
+        description: "Usa i temi dell'elenco dei filtri (es. Memoria, Diritti, Cultura pop): il macro-tema si aggiunge da solo."
+      - name: macro_temi
+        label: Macro-temi (filtro Tema)
+        type: select
+        description: "Si ricavano da soli dai temi: puoi lasciarli così."
+        options:
+          multiple: true
+          values: [Diritti umani, Migrazione e cittadinanza, Memoria e storia, Informazione e politica, Identità e genere, Giovani e salute mentale, Territori e clima, Cultura pop]
+      - name: partner
+        label: Partner
+        type: string
+        list: true
+      - name: riconoscimenti
+        label: Riconoscimenti
+        type: text
+        description: "Sul sito compare senza etichetta, staccato dal resto."
+      - name: abstract
+        label: Abstract
+        type: text
+      - name: cosa_ho_fatto
+        label: Cosa ho fatto
+        type: text
+      - name: link
+        label: Link
+        type: object
+        list: true
+        fields:
+          - name: testo
+            label: Testo del link
+            type: string
+          - name: url
+            label: Indirizzo (https://…)
+            type: string
+      - name: immagine
+        label: Immagine
+        type: image
+      - name: video
+        label: Video
+        type: file
+        description: "Video breve (mp4), più leggero di 50 MB."
+
+  - name: chi-sono-nuovo
+    label: Chi sono
+    type: file
+    path: content/chi-sono.json
+    format: json
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+      - name: bio
+        label: Bio
+        type: text
+      - name: nota_margine
+        label: Nota a margine
+        type: string
+      - name: foto
+        label: Foto
+        type: image
+      - name: percorso
+        label: Il mio percorso (dal più recente al più vecchio)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{tipo} · {ruolo}"
+        fields:
+          - name: tipo
+            label: Elenco
+            type: select
+            options:
+              values: [Lavoro, Studio]
+          - name: periodo
+            label: Periodo
+            type: string
+          - name: ruolo
+            label: Ruolo
+            type: string
+          - name: dove
+            label: Dove
+            type: string
+          - name: nota
+            label: Nota
+            type: text
+          - name: sottovoci
+            label: Sottovoci
+            type: object
+            list: true
+            fields:
+              - name: periodo
+                label: Periodo
+                type: string
+              - name: ruolo
+                label: Ruolo
+                type: string
+              - name: dove
+                label: Dove
+                type: string
+              - name: nota
+                label: Nota
+                type: text
+      - name: contatti
+        label: Scrivimi
+        type: object
+        fields:
+          - name: etichetta
+            label: Etichetta
+            type: string
+          - name: titolo
+            label: Titolo
+            type: string
+          - name: email
+            label: Email
+            type: string
+
+  - name: apertura
+    label: Apertura
+    type: file
+    path: content/sito.json
+    format: json
+    fields:
+      - name: nome
+        label: Nome
+        type: string
+      - name: riga
+        label: Riga sotto il nome
+        type: string
+      - name: video
+        label: Video di apertura
+        type: file
+        description: "Parte muto; un tocco attiva l'audio."
+      - name: sottotitoli
+        label: Sottotitoli (file .vtt)
+        type: file
+      - name: indirizzo_sito
+        label: Indirizzo del sito
+        type: string
+        description: "Serve per Google e per le anteprime dei link. Non cambiarlo se non cambia il dominio."
+
+  # ---- Vecchio sito (archivio-desktop) ----
   - name: progetti
     label: Progetti (vecchio sito)
     type: group

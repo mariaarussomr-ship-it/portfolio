@@ -1,0 +1,78 @@
+{
+  "tipologie": [
+    "Documentari",
+    "Podcast",
+    "Campagne",
+    "Eventi"
+  ],
+  "famiglie_ruolo": [
+    "Produzione",
+    "Regia",
+    "Scrittura",
+    "Coordinamento",
+    "Distribuzione"
+  ],
+  "macro_temi": [
+    {
+      "nome": "Diritti umani",
+      "temi": [
+        "Diritti umani",
+        "Diritti",
+        "Crisi umanitarie",
+        "Carcere",
+        "Giustizia"
+      ]
+    },
+    {
+      "nome": "Migrazione e cittadinanza",
+      "temi": [
+        "Migrazione",
+        "Cittadinanza"
+      ]
+    },
+    {
+      "nome": "Memoria e storia",
+      "temi": [
+        "Memoria",
+        "Storia"
+      ]
+    },
+    {
+      "nome": "Informazione e politica",
+      "temi": [
+        "Libertà di stampa",
+        "Informazione",
+        "Politica"
+      ]
+    },
+    {
+      "nome": "Identità e genere",
+      "temi": [
+        "Identità",
+        "Genere"
+      ]
+    },
+    {
+      "nome": "Giovani e salute mentale",
+      "temi": [
+        "Giovani",
+        "Salute mentale",
+        "Lavoro",
+        "Soldi"
+      ]
+    },
+    {
+      "nome": "Territori e clima",
+      "temi": [
+        "Aree interne",
+        "Clima"
+      ]
+    },
+    {
+      "nome": "Cultura pop",
+      "temi": [
+        "Cultura pop"
+      ]
+    }
+  ]
+}

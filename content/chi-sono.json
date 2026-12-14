@@ -5,88 +5,99 @@
   "foto": "",
   "percorso": [
     {
+      "tipo": "Lavoro",
       "periodo": "Apr 2025 – oggi",
       "ruolo": "Autrice e producer freelance",
-      "dove": "Freelance",
-      "tipo": "Lavoro",
-      "nota": "VD News (apr 2025 – oggi), Collater.al (giu 2025 – dic 2026), Pulp Podcast (set – dic 2025)"
+      "dove": "",
+      "nota": "VD News (apr 2025 – oggi), Collater.al (giu 2025 – dic 2026), Pulp Podcast (set – dic 2025)",
+      "sottovoci": []
     },
     {
+      "tipo": "Lavoro",
       "periodo": "2025 – oggi",
       "ruolo": "Socia · Amministrazione e comunicazione",
       "dove": "Ad Astra Dischi",
-      "tipo": "Lavoro",
-      "nota": "Etichetta discografica indipendente che accompagna artisti emergenti nella produzione musicale, nello sviluppo creativo e nella comunicazione."
+      "nota": "Etichetta discografica indipendente che accompagna artisti emergenti nella produzione musicale, nello sviluppo creativo e nella comunicazione.",
+      "sottovoci": []
     },
     {
+      "tipo": "Lavoro",
       "periodo": "Gen 2023 – apr 2025",
       "ruolo": "Project Manager",
       "dove": "Factanza Media",
-      "tipo": "Lavoro",
-      "nota": "Produzione di podcast, video ed eventi dall'inizio alla fine: dalla strategia e il budget fino al montaggio finale."
+      "nota": "Produzione di podcast, video ed eventi dall'inizio alla fine: dalla strategia e il budget fino al montaggio finale.",
+      "sottovoci": []
     },
     {
+      "tipo": "Lavoro",
       "periodo": "Nov 2022 – gen 2023",
       "ruolo": "Head of Content",
       "dove": "CNC Media",
-      "tipo": "Lavoro",
-      "nota": "Piano editoriale, coordinamento del team e testi per i social."
+      "nota": "Piano editoriale, coordinamento del team e testi per i social.",
+      "sottovoci": []
     },
     {
+      "tipo": "Lavoro",
       "periodo": "Ott 2021 – dic 2022",
       "ruolo": "Docente di meccanica",
       "dove": "Scuola superiore",
-      "tipo": "Altro",
-      "nota": "Spiegare gli ingranaggi agli adolescenti: un ottimo allenamento per qualsiasi riunione di produzione."
+      "nota": "Spiegare gli ingranaggi agli adolescenti: un ottimo allenamento per qualsiasi riunione di produzione.",
+      "sottovoci": []
     },
     {
+      "tipo": "Lavoro",
       "periodo": "Set 2021 – mag 2022",
       "ruolo": "Social Media Manager",
       "dove": "Torcha",
-      "tipo": "Lavoro",
-      "nota": "Piani editoriali su più piattaforme, analisi dei dati e testi per i social."
+      "nota": "Piani editoriali su più piattaforme, analisi dei dati e testi per i social.",
+      "sottovoci": []
     },
     {
+      "tipo": "Lavoro",
       "periodo": "Apr – set 2021",
       "ruolo": "Editor",
       "dove": "Computerworld, Quine Business Publisher",
+      "nota": "",
+      "sottovoci": []
+    },
+    {
       "tipo": "Lavoro",
-      "nota": ""
-    },
-    {
-      "periodo": "2020 – 2021",
-      "ruolo": "Master in Content Creation",
-      "dove": "24ORE Business School",
-      "tipo": "Studio",
-      "nota": "Podcast, radio, TV e nuovi media."
-    },
-    {
       "periodo": "Lug 2019 – gen 2020",
       "ruolo": "Consulente ERP (tirocinio)",
       "dove": "Oracle Italia",
-      "tipo": "Altro",
-      "nota": ""
+      "nota": "",
+      "sottovoci": []
     },
     {
-      "periodo": "2017 – 2019",
-      "ruolo": "Bachelor of Business (Honours)",
-      "dove": "Athlone Institute of Technology, Irlanda",
-      "tipo": "Studio",
-      "nota": ""
-    },
-    {
+      "tipo": "Lavoro",
       "periodo": "Mag – lug 2017",
       "ruolo": "Controllo qualità (tirocinio)",
       "dove": "Gres Panaria Portugal",
-      "tipo": "Altro",
-      "nota": ""
+      "nota": "",
+      "sottovoci": []
     },
     {
+      "tipo": "Studio",
+      "periodo": "2020 – 2021",
+      "ruolo": "Master in Content Creation",
+      "dove": "24ORE Business School",
+      "nota": "Podcast, radio, TV e nuovi media.",
+      "sottovoci": []
+    },
+    {
+      "tipo": "Studio",
       "periodo": "2015 – 2020",
       "ruolo": "Laurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica",
       "dove": "Politecnico di Torino",
-      "tipo": "Studio",
-      "nota": "110 e lode."
+      "nota": "110 e lode.",
+      "sottovoci": [
+        {
+          "periodo": "2017 – 2019",
+          "ruolo": "Bachelor of Business (Honours)",
+          "dove": "Athlone Institute of Technology, Irlanda",
+          "nota": ""
+        }
+      ]
     }
   ],
   "contatti": {

@@ -1,0 +1,36 @@
+// Testi dell'interfaccia (etichette, pulsanti, messaggi).
+// I contenuti veri stanno nei file JSON in /content.
+// Per l'inglese basterà aggiungere qui un oggetto `en` con le stesse chiavi.
+export const TESTI = {
+  it: {
+    menu_selezione: "Selezione",
+    menu_archivio: "Archivio",
+    menu_chi_sono: "Chi sono",
+    titolo_selezione: "La mia selezione",
+    titolo_archivio: "Archivio",
+    filtro_tipo: "Tipologia",
+    filtro_ruolo: "Ruolo",
+    filtro_tema: "Tema",
+    filtra: "Filtra",
+    azzera: "Azzera filtri",
+    mostra: (n) => `Mostra ${n === 1 ? "1 progetto" : n + " progetti"}`,
+    n_progetti: (n) => (n === 1 ? "1 progetto" : `${n} progetti`),
+    ordina: "Ordina",
+    recenti: "Più recenti",
+    vecchi: "Più vecchi",
+    nessun_risultato: "Nessun progetto corrisponde a questa combinazione di filtri. Prova a toglierne uno.",
+    chiudi: "Chiudi",
+    cosa_ho_fatto: "Cosa ho fatto",
+    ruoli: "Ruoli",
+    temi: "Temi",
+    partner: "Partner",
+    link: "Link",
+    video: "Video",
+    immagine: "Immagine",
+    foto: "Foto",
+    attiva_audio: "Tocca per l'audio",
+    lavoro: "Lavoro",
+    studio: "Studio",
+    il_mio_percorso: "Il mio percorso",
+  },
+};
