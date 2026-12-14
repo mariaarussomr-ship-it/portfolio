@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "under-pressure",
+    "titolo": "Under Pressure",
+    "selezione": true,
+    "tipologia": "Documentari",
+    "dettaglio": "Lungometraggio",
+    "data_testo": "Dicembre 2026",
+    "data_inizio": "2026-12",
+    "data_fine": "2026-12",
+    "ruoli": [
+      "Regista",
+      "Autrice",
+      "Coordinatrice di produzione"
+    ],
+    "famiglie_ruolo": [
+      "Regia",
+      "Scrittura",
+      "Coordinamento"
+    ],
+    "temi": [
+      "Libertà di stampa",
+      "Informazione"
+    ],
+    "macro_temi": [
+      "Informazione e politica"
+    ],
+    "partner": [
+      "Sphera Network",
+      "VD News",
+      "StreetPress",
+      "Médianes"
+    ],
+    "riconoscimenti": "Prima mondiale a Bruxelles durante lo Sphera Media Lab.",
+    "abstract": "La libertà di stampa non è solo il diritto di raccontare ciò che accade, ma anche la possibilità di fare domande e continuare a cercare risposte senza temere ritorsioni. Quattro giornalisti, in Grecia, Polonia, Francia e Italia, raccontano cosa significa fare informazione oggi tra sorveglianza, intimidazioni legali, aggressioni e pressioni economiche.",
+    "cosa_ho_fatto": "Mi sono occupata della regia, della ricerca e scrittura e delle interviste ai protagonisti. Ho coordinato la produzione nei quattro Paesi, dallo sviluppo alle riprese fino alla post-produzione.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "far-from-any-road",
+    "titolo": "Far From Any Road",
+    "selezione": true,
+    "tipologia": "Documentari",
+    "dettaglio": "Serie",
+    "data_testo": "Giugno 2026",
+    "data_inizio": "2026-06",
+    "data_fine": "2026-06",
+    "ruoli": [
+      "Coordinatrice editoriale",
+      "Sviluppo editoriale",
+      "Supervisione del montaggio"
+    ],
+    "famiglie_ruolo": [
+      "Scrittura",
+      "Coordinamento"
+    ],
+    "temi": [
+      "Aree interne"
+    ],
+    "macro_temi": [
+      "Territori e clima"
+    ],
+    "partner": [
+      "VD News",
+      "SPHERA Network"
+    ],
+    "riconoscimenti": "Episodio greco presentato al Bellaria Film Festival, fuori concorso",
+    "abstract": "Nelle aree rurali e periferiche d'Europa c'è chi sceglie di restare, chi torna e chi costruisce nuove possibilità lontano dalle grandi città. Le storie di tre comunità che cambiano e resistono all'isolamento, in Grecia, Spagna e Francia.",
+    "cosa_ho_fatto": "Mi sono occupata del coordinamento editoriale e della produzione. Ho supportato lo sviluppo delle storie e supervisionato il montaggio fino alla consegna.",
+    "link": [
+      {
+        "testo": "Grecia",
+        "url": "https://youtu.be/9uzN0quYEeY"
+      },
+      {
+        "testo": "Spagna",
+        "url": "https://youtu.be/heHmSk0tZvg"
+      },
+      {
+        "testo": "Francia",
+        "url": "https://youtu.be/bQxywmztm9c"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "i-once-dreamed-about-this-boat",
+    "titolo": "I once dreamed about this boat",
+    "selezione": false,
+    "tipologia": "Documentari",
+    "dettaglio": "Lungometraggio",
+    "data_testo": "Marzo 2026",
+    "data_inizio": "2026-03",
+    "data_fine": "2026-03",
+    "ruoli": [
+      "Producer",
+      "Autrice"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura"
+    ],
+    "temi": [
+      "Migrazione",
+      "Diritti"
+    ],
+    "macro_temi": [
+      "Migrazione e cittadinanza",
+      "Diritti umani"
+    ],
+    "partner": [
+      "Factanza Media",
+      "SOS MEDITERRANEE"
+    ],
+    "riconoscimenti": "Proiezioni in tutta Italia",
+    "abstract": "Il Mediterraneo centrale è la rotta migratoria più letale del mondo. A bordo della Ocean Viking, le voci dell'equipaggio, dei soccorritori e delle persone salvate raccontano la vita sulla nave e gli ostacoli politici e normativi che oggi rendono più difficile il soccorso in mare.",
+    "cosa_ho_fatto": "Ho lavorato alla ricerca e alla struttura del racconto, al coordinamento con SOS Mediterranee, e ho coordinato la produzione.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "european-dives",
+    "titolo": "European Dives",
+    "selezione": false,
+    "tipologia": "Documentari",
+    "dettaglio": "Serie",
+    "data_testo": "2025–2026",
+    "data_inizio": "2025-07",
+    "data_fine": "2026-09",
+    "ruoli": [
+      "Coordinatrice editoriale"
+    ],
+    "famiglie_ruolo": [
+      "Coordinamento"
+    ],
+    "temi": [
+      "Identità",
+      "Clima",
+      "Giovani",
+      "Aree interne",
+      "Migrazione",
+      "Politica",
+      "Diritti",
+      "Cultura pop",
+      "Storia"
+    ],
+    "macro_temi": [
+      "Identità e genere",
+      "Territori e clima",
+      "Giovani e salute mentale",
+      "Migrazione e cittadinanza",
+      "Informazione e politica",
+      "Diritti umani",
+      "Cultura pop",
+      "Memoria e storia"
+    ],
+    "partner": [
+      "VD News",
+      "SPHERA Network"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Società, politica, cultura, arte, ambiente: una serie editoriale per esplorare questi e altri temi nei diversi paesi europei attraverso storie personali e prospettive nazionali.",
+    "cosa_ho_fatto": "Mi sono occupata del coordinamento editoriale e di produzione per VD News: dalla scelta delle storie allo sviluppo editoriale, fino alla produzione e alla distribuzione.",
+    "link": [
+      {
+        "testo": "Parenthood",
+        "url": "https://youtu.be/qgk6PCK3RDo"
+      },
+      {
+        "testo": "Hobby",
+        "url": "https://youtu.be/OkxnY-hrM3M"
+      },
+      {
+        "testo": "Housing Issues",
+        "url": "https://youtu.be/IEILkKOXGzA"
+      },
+      {
+        "testo": "Internet Culture",
+        "url": "https://youtu.be/ctvo7WJF9Hk"
+      },
+      {
+        "testo": "Gen Z",
+        "url": "https://youtu.be/LNBk_f8aJhs"
+      },
+      {
+        "testo": "Culture/art",
+        "url": "https://youtu.be/OlsLikL5xHM"
+      },
+      {
+        "testo": "Periphery",
+        "url": "https://youtu.be/rR_w8Rpo4ZM"
+      },
+      {
+        "testo": "Power",
+        "url": "https://youtu.be/OFyQHSRWvFU"
+      },
+      {
+        "testo": "Exile",
+        "url": "https://youtu.be/vepI1lGP2ac"
+      },
+      {
+        "testo": "Nature",
+        "url": "https://youtu.be/yvl_LPxBYfA"
+      },
+      {
+        "testo": "Festival",
+        "url": "https://youtu.be/BnFcx_UxRv8"
+      },
+      {
+        "testo": "Tradition",
+        "url": "https://youtu.be/A0Yu9kOcD5U"
+      },
+      {
+        "testo": "Social Justice",
+        "url": "https://youtu.be/Odv0aA9oVIU"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "amal",
+    "titolo": "Amal",
+    "selezione": true,
+    "tipologia": "Documentari",
+    "dettaglio": "Animazione, Cortometraggio",
+    "data_testo": "Marzo 2025",
+    "data_inizio": "2025-03",
+    "data_fine": "2025-03",
+    "ruoli": [
+      "Producer",
+      "Autrice"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura"
+    ],
+    "temi": [
+      "Crisi umanitarie",
+      "Diritti"
+    ],
+    "macro_temi": [
+      "Diritti umani"
+    ],
+    "partner": [
+      "Factanza Media",
+      "WeWorld"
+    ],
+    "riconoscimenti": "Proiettato al WeWorld Festival 2025 · Presentato a Bruxelles",
+    "abstract": "In Siria più di 2 milioni di bambini hanno perso il diritto all'istruzione e un altro milione rischia di perderlo. Cosa significa la scuola per una bambina che ha conosciuto solo la guerra? Attraverso un intreccio di realtà e immaginazione, il corto racconta cosa rappresenta la crisi umanitaria siriana per il diritto all'istruzione dei bambini.",
+    "cosa_ho_fatto": "Mi sono occupata della ricerca editoriale e dello sviluppo della storia, e ho coordinato la produzione dal primo concept fino alla pubblicazione.",
+    "link": [
+      {
+        "testo": "YouTube",
+        "url": "https://youtu.be/CyGyNWbDTQ4"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "oltre-le-sbarre",
+    "titolo": "Oltre le sbarre",
+    "selezione": false,
+    "tipologia": "Documentari",
+    "dettaglio": "Lungometraggio",
+    "data_testo": "Giugno 2024",
+    "data_inizio": "2024-06",
+    "data_fine": "2024-06",
+    "ruoli": [
+      "Producer",
+      "Coordinatrice della distribuzione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Carcere",
+      "Giustizia"
+    ],
+    "macro_temi": [
+      "Diritti umani"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "Oltre 500.000 visualizzazioni su YouTube · Proiettato ai Factanza Awards 2024",
+    "abstract": "Francesco Ghelardini ha passato vent'anni in carcere per rapina. Oggi è un soccorritore del 118. Il suo racconto, ironico e lucido, apre uno sguardo sulla vita dietro le sbarre, sul reinserimento in società e su cosa voglia dire avere una seconda possibilità.",
+    "cosa_ho_fatto": "Ho coordinato la produzione e affiancato la scrittura, seguendo il team in ogni fase. Ho curato il rapporto con l’ospite e il lancio del documentario, online e dal vivo.",
+    "link": [
+      {
+        "testo": "YouTube",
+        "url": "https://youtu.be/nkm3XaCgiKA"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "una-prigione-a-cielo-aperto",
+    "titolo": "Una Prigione a Cielo Aperto",
+    "selezione": true,
+    "tipologia": "Documentari",
+    "dettaglio": "Cortometraggio",
+    "data_testo": "Marzo 2024",
+    "data_inizio": "2024-03",
+    "data_fine": "2024-03",
+    "ruoli": [
+      "Autrice",
+      "Producer",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Crisi umanitarie",
+      "Diritti"
+    ],
+    "macro_temi": [
+      "Diritti umani"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Com'era la vita a Gaza prima del 7 ottobre 2023? Ambrogio Manenti, per anni rappresentante dell'OMS in Cisgiordania e a Gaza, racconta un sistema sanitario sempre al limite, le restrizioni agli spostamenti e la fatica di accedere alle cure.",
+    "cosa_ho_fatto": "Mi sono occupata della ricerca e della scrittura. Ho seguito la produzione in ogni fase, dall'ideazione alla distribuzione e all’amplificazione social.",
+    "link": [
+      {
+        "testo": "YouTube",
+        "url": "https://youtu.be/rYg-x3yJKPA"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "piazza-fontana-storia-di-una-strage",
+    "titolo": "Piazza Fontana – Storia di una strage",
+    "selezione": true,
+    "tipologia": "Documentari",
+    "dettaglio": "Serie",
+    "data_testo": "Dicembre 2023",
+    "data_inizio": "2023-12",
+    "data_fine": "2023-12",
+    "ruoli": [
+      "Autrice",
+      "Producer",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Memoria",
+      "Storia"
+    ],
+    "macro_temi": [
+      "Memoria e storia"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Il 12 dicembre 1969 una bomba esplode in piazza Fontana a Milano. Questa strage è ancora oggi considerata il peggior atto terroristico del dopoguerra. Una storia di indagini, di falsi sospetti e di una giustizia rimasta a metà. A raccontarlo sono il sopravvissuto Fortunato Zinni, Paolo Silva, figlio di una delle vittime, e Claudia e Silvia Pinelli, figlie di Giuseppe Pinelli.",
+    "cosa_ho_fatto": "Mi sono occupata della ricerca e dello sviluppo delle storie, ma anche della produzione, dall’idea alla post-produzione, fino alla distribuzione.",
+    "link": [
+      {
+        "testo": "Paolo Silva",
+        "url": "https://youtu.be/yBgja43vNd0"
+      },
+      {
+        "testo": "Fortunato Zinni",
+        "url": "https://youtu.be/-Flp1Rllk-w"
+      },
+      {
+        "testo": "Claudia e Silvia Pinelli",
+        "url": "https://youtu.be/xX_oXiWKWII"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "pulp-podcast",
+    "titolo": "Pulp Podcast",
+    "selezione": false,
+    "tipologia": "Podcast",
+    "dettaglio": "Vodcast",
+    "data_testo": "Settembre–Novembre 2025",
+    "data_inizio": "2025-09",
+    "data_fine": "2025-12",
+    "ruoli": [
+      "Producer",
+      "Coordinatrice ospiti"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Coordinamento"
+    ],
+    "temi": [
+      "Cultura pop",
+      "Politica",
+      "Giustizia",
+      "Storia"
+    ],
+    "macro_temi": [
+      "Cultura pop",
+      "Informazione e politica",
+      "Diritti umani",
+      "Memoria e storia"
+    ],
+    "partner": [
+      "Pulp Podcast"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Lunghe conversazioni condotte da Fedez e Mr. Marra con ospiti dello spettacolo, della cultura e dell'attualità: dalla cultura pop alla politica, dalla cronaca nera ai misteri irrisolti.",
+    "cosa_ho_fatto": "Ho gestito produzione, logistica e ospiti: inviti, calendario e organizzazione delle registrazioni in studio e in esterna.",
+    "link": [
+      {
+        "testo": "Mala del Brenta con il Capo Felice Maniero | Pulp Podcast #31",
+        "url": "https://youtu.be/yYtzkvILnRU"
+      },
+      {
+        "testo": "Jet Privato con Ultima Generazione | Pulp Podcast #32",
+        "url": "https://youtu.be/E4YIU7AJ7mM"
+      },
+      {
+        "testo": "Il Collezionista di Ossa della Magliana | Pulp Podcast #33",
+        "url": "https://youtu.be/rfO-lOdXWXc"
+      },
+      {
+        "testo": "'Ndrangheta con l’ex Boss Luigi Bonaventura | Pulp Podcast #34",
+        "url": "https://youtu.be/swuHOQO7o8o"
+      },
+      {
+        "testo": "Israele/Palestina: è veramente Pace? | Pulp Podcast #35",
+        "url": "https://youtu.be/h3NocKgMOx4"
+      },
+      {
+        "testo": "Inchiesta “HYDRA”. | Pulp Podcast #36",
+        "url": "https://youtu.be/doaOV3EnCSc"
+      },
+      {
+        "testo": "Loggia P2 con l’ex magistrato Gherardo Colombo | Pulp Podcast #37",
+        "url": "https://youtu.be/4v5MC6LNU4E"
+      },
+      {
+        "testo": "Incubi e Cinema con Nitro | Pulp Podcast #38",
+        "url": "https://youtu.be/rFDBNOGANNg"
+      },
+      {
+        "testo": "Servizi Segreti. | Pulp Podcast #39",
+        "url": "https://youtu.be/DuBBZ_rDJYA"
+      },
+      {
+        "testo": "Multiverso e Buchi Neri con BarbascuraX e Paola Catapano | Pulp Podcast #40",
+        "url": "https://youtu.be/ST_CaV4OSkw"
+      },
+      {
+        "testo": "il Social Media Manager di Giorgia Meloni e l’ex Stratega di Matteo Renzi | Pulp Podcast #44",
+        "url": "https://youtu.be/Ja6M6gNI8Aw"
+      },
+      {
+        "testo": "Vicepremier con Antonio Tajani | Pulp Podcast #43",
+        "url": "https://youtu.be/Oo2uncBqO4g"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "gen-soli",
+    "titolo": "Gen Soli",
+    "selezione": true,
+    "tipologia": "Podcast",
+    "dettaglio": "Podcast",
+    "data_testo": "Giugno 2025",
+    "data_inizio": "2025-06",
+    "data_fine": "2025-06",
+    "ruoli": [
+      "Autrice",
+      "Producer",
+      "Conduttrice",
+      "Montatrice audio",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Cittadinanza",
+      "Identità",
+      "Diritti"
+    ],
+    "macro_temi": [
+      "Migrazione e cittadinanza",
+      "Identità e genere",
+      "Diritti umani"
+    ],
+    "partner": [
+      "Produzione indipendente"
+    ],
+    "riconoscimenti": "Podcast della settimana su Amazon Music · Nelle classifiche di Spotify e Apple Podcasts",
+    "abstract": "Il tema della cittadinanza è molto più complesso di quello che ci raccontano, molto meno ideologico, molto più pratico. E ha un impatto su tutti noi. Il podcast racconta la quotidianità di chi italiano lo è di fatto, ma non per lo Stato, tra testimonianze e voci di esperti, in vista del Referendum di giugno 2025.",
+    "cosa_ho_fatto": "Gen Soli è nato da una mia idea ed è una produzione indipendente: mi sono occupata della ricerca e della scrittura, della conduzione con Fatima El Mouh, delle registrazioni, del montaggio dell’audio e della distribuzione e amplificazione social.",
+    "link": [
+      {
+        "testo": "Spotify",
+        "url": "https://open.spotify.com/show/73cNaArRWqGDbXGqOndxaZ"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "come-stare-sott-acqua",
+    "titolo": "Come stare sott'acqua",
+    "selezione": false,
+    "tipologia": "Podcast",
+    "dettaglio": "Podcast",
+    "data_testo": "2025",
+    "data_inizio": "2025",
+    "data_fine": "2025",
+    "ruoli": [
+      "Producer",
+      "Coordinatrice della distribuzione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Salute mentale",
+      "Giovani"
+    ],
+    "macro_temi": [
+      "Giovani e salute mentale"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "",
+    "abstract": "L'università è davvero il periodo più bello della vita? Ansia, insicurezza, pressione accademica e sociale: c'è chi mente sugli esami per non deludere la famiglia e chi, nel silenzio, arriva a gesti estremi. Studenti, psicologi, psichiatri, rettori e docenti si chiedono se il problema sia l'università italiana o un malessere generazionale più ampio.",
+    "cosa_ho_fatto": "Mi sono occupata della produzione, del coordinamento con gli autori e delle registrazioni dalla pre-produzione alla pubblicazione.",
+    "link": [
+      {
+        "testo": "Spotify",
+        "url": "https://open.spotify.com/show/5KglHFHKz9l5c3Qw1DfPnX"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "inside-gaza",
+    "titolo": "Inside Gaza",
+    "selezione": false,
+    "tipologia": "Podcast",
+    "dettaglio": "Podcast",
+    "data_testo": "2024–2025",
+    "data_inizio": "2024",
+    "data_fine": "2025",
+    "ruoli": [
+      "Producer",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Crisi umanitarie",
+      "Diritti"
+    ],
+    "macro_temi": [
+      "Diritti umani"
+    ],
+    "partner": [
+      "Factanza Media",
+      "Cesvi"
+    ],
+    "riconoscimenti": "Finalista a Italian Podcast Awards 2025",
+    "abstract": "Come si vive, e come si smette di vivere, a Gaza? Due operatori umanitari all’interno della Striscia raccontano, come in un diario di viaggio, la vita di chi resta, i mesi senza aiuti, il “cessate il fuoco”. Un futuro per la Palestina è ancora immaginabile?",
+    "cosa_ho_fatto": "Ho coordinato la produzione tra i team, seguendo il materiale registrato dentro la Striscia fino al montaggio, alla pubblicazione e alla distribuzione.",
+    "link": [
+      {
+        "testo": "Spotify",
+        "url": "https://open.spotify.com/show/5hHhnOXJISCkCYi7n75kmV"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "squattrinati",
+    "titolo": "Squattrinati",
+    "selezione": false,
+    "tipologia": "Podcast",
+    "dettaglio": "Podcast",
+    "data_testo": "2023–2025",
+    "data_inizio": "2023",
+    "data_fine": "2025",
+    "ruoli": [
+      "Producer",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Soldi",
+      "Giovani"
+    ],
+    "macro_temi": [
+      "Giovani e salute mentale"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "3° posto a Italian Podcast Awards 2024, categoria Business",
+    "abstract": "Affitto, risparmio, conto corrente, fondi pensione: come si gestiscono i soldi quando se ne hanno pochi? Consigli pratici e un tono informale per una generazione che vive con un budget limitato.",
+    "cosa_ho_fatto": "Mi sono occupata della produzione della serie, coordinando conduttori, autori e tecnici, e ho lavorato alla pianificazione editoriale e alla distribuzione.",
+    "link": [
+      {
+        "testo": "Spotify",
+        "url": "https://open.spotify.com/show/6Oe0p7xK97FesQE74E0CSx"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "x-chi-voti",
+    "titolo": "X Chi Voti?",
+    "selezione": false,
+    "tipologia": "Podcast",
+    "dettaglio": "Vodcast",
+    "data_testo": "2024",
+    "data_inizio": "2024",
+    "data_fine": "2024",
+    "ruoli": [
+      "Producer",
+      "Coordinatrice della distribuzione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Politica",
+      "Giovani"
+    ],
+    "macro_temi": [
+      "Informazione e politica",
+      "Giovani e salute mentale"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "4° posto nella Top Podcast di Spotify Italia · 8 rappresentanti politici intervistati",
+    "abstract": "Elezioni europee 2024: cosa propongono i principali partiti italiani su lavoro, ambiente e futuro? Le domande che contano per chi vota, rivolte direttamente ai loro rappresentanti.",
+    "cosa_ho_fatto": "Ho gestito la produzione, occupandomi di pianificazione, calendario e logistica, dalla pre-produzione alla registrazione e alla distribuzione.",
+    "link": [
+      {
+        "testo": "Playlist YouTube",
+        "url": "https://youtube.com/playlist?list=PLk_5uV7QuuBaR-Qxk5-PGVYgiwS-jUFVD"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "a-carte-scoperte",
+    "titolo": "A Carte Scoperte",
+    "selezione": true,
+    "tipologia": "Podcast",
+    "dettaglio": "Vodcast",
+    "data_testo": "2023–2024",
+    "data_inizio": "2023",
+    "data_fine": "2024",
+    "ruoli": [
+      "Autrice",
+      "Producer",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Salute mentale",
+      "Identità",
+      "Cultura pop"
+    ],
+    "macro_temi": [
+      "Giovani e salute mentale",
+      "Identità e genere",
+      "Cultura pop"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "25 episodi · Ospiti tra cui Angelina Mango, Stefano Nazzi, Maccio Capatonda e Francesca Michielin",
+    "abstract": "Conversazioni sincere con artisti e creator su relazioni, successo, ansia e salute mentale: cosa pensano davvero le persone che di solito vediamo solo attraverso uno schermo? Tra gli ospiti Angelina Mango, Francesca Michielin, Anna Foglietta e Gigi Datome.",
+    "cosa_ho_fatto": "Ho lavorato alla parte editoriale, dalla ricerca degli ospiti al supporto alla scrittura delle interviste. Ho soprattutto gestito la produzione delle 25 puntate, coordinando ospiti e registrazioni dalla pre-produzione alla consegna.",
+    "link": [
+      {
+        "testo": "Playlist YouTube",
+        "url": "https://youtube.com/playlist?list=PLk_5uV7QuuBbDv2yOrEFmuQUfvVr4q_4P"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "rewind-stagioni-1-2",
+    "titolo": "Rewind (stagioni 1-2)",
+    "selezione": false,
+    "tipologia": "Podcast",
+    "dettaglio": "Podcast",
+    "data_testo": "2023–2024",
+    "data_inizio": "2023",
+    "data_fine": "2024",
+    "ruoli": [
+      "Supervisione editoriale",
+      "Producer",
+      "Coordinatrice della distribuzione",
+      "Coordinatrice dell'amplificazione"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Coordinamento",
+      "Distribuzione"
+    ],
+    "temi": [
+      "Storia",
+      "Memoria"
+    ],
+    "macro_temi": [
+      "Memoria e storia"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "Nella Top 5 di Spotify Italia per 5 settimane",
+    "abstract": "La storia d'Italia e del mondo dal dopoguerra a oggi, raccontata per capire il presente: dal Sessantotto a Tangentopoli, dal crollo del Muro di Berlino all'apartheid in Sudafrica, fino all'11 settembre.",
+    "cosa_ho_fatto": "Ho supervisionato la linea editoriale e coordinato la produzione delle prime due stagioni, lavorando con autori, speaker e sound designer dall’idea alla distribuzione e amplificazione.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "levi-s",
+    "titolo": "Levi's",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "Settembre–Dicembre 2026",
+    "data_inizio": "2026-09",
+    "data_fine": "2026-12",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "Collater.al",
+      "Levi's"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Campagna eyewear su tre collezioni, Fall-Winter, Spring-Summer e SpecsAvers",
+    "cosa_ho_fatto": "",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "arnette-main-27",
+    "titolo": "Arnette Main 27",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "2026",
+    "data_inizio": "2026",
+    "data_fine": "2026",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "Collater.al",
+      "Arnette (Luxottica)"
+    ],
+    "riconoscimenti": "",
+    "abstract": "La collezione 2027, tra shooting in studio e immagini generate in AI.",
+    "cosa_ho_fatto": "",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "aw-lab",
+    "titolo": "AW LAB",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "Luglio 2026",
+    "data_inizio": "2026-07",
+    "data_fine": "2026-07",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "Collater.al",
+      "AW LAB",
+      "Adidas",
+      "New Balance"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Due campagne per il back to school 2026.",
+    "cosa_ho_fatto": "",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "arnette-framed-3-0",
+    "titolo": "Arnette Framed 3.0",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "Febbraio–Maggio 2026",
+    "data_inizio": "2026-02",
+    "data_fine": "2026-05",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "Collater.al",
+      "Arnette (Luxottica)"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Tre talent sudamericani, Toncley, Karen Jonz e Demosofia, raccontano la propria storia tra San Paolo e Bogotá, in una campagna che unisce interviste, ritratti personali e immagini lifestyle.",
+    "cosa_ho_fatto": "",
+    "link": [
+      {
+        "testo": "Toncley",
+        "url": "https://youtu.be/ovwsFWAqD3g"
+      },
+      {
+        "testo": "Demosofia",
+        "url": "https://youtu.be/KE6WNXozwwY"
+      },
+      {
+        "testo": "Karen Jonz",
+        "url": "https://youtu.be/5yLBvNyb4vs"
+      }
+    ],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "samsung-black-friday",
+    "titolo": "Samsung Black Friday",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "Novembre 2025",
+    "data_inizio": "2025-11",
+    "data_fine": "2025-11",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "Collater.al",
+      "Amazon Influencers",
+      "Samsung"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Campagna di influencer marketing con 20 influencer.",
+    "cosa_ho_fatto": "",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "samsung-summer",
+    "titolo": "Samsung Summer",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "Giugno–Agosto 2025",
+    "data_inizio": "2025-06",
+    "data_fine": "2025-08",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "Collater.al",
+      "Amazon Influencers",
+      "Samsung"
+    ],
+    "riconoscimenti": "100 influencer · 300–400 contenuti in un mese",
+    "abstract": "Campagna di influencer marketing, per il lancio dei nuovi dispositivi Galaxy, con 100 influencer.",
+    "cosa_ho_fatto": "",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "dis-orientati",
+    "titolo": "(Dis)orientati",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "2024",
+    "data_inizio": "2024",
+    "data_fine": "2024",
+    "ruoli": [
+      "Producer"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [
+      "Lavoro",
+      "Giovani"
+    ],
+    "macro_temi": [
+      "Giovani e salute mentale"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Cosa fa davvero un professionista, quanto guadagna, come ci è arrivato? Ogni episodio entra in un mestiere diverso per aiutare i giovani a orientarsi nelle scelte di lavoro.",
+    "cosa_ho_fatto": "Ho gestito la produzione della serie e la distribuzione.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "ripensare-la-provincia",
+    "titolo": "Ripensare la Provincia",
+    "selezione": false,
+    "tipologia": "Eventi",
+    "dettaglio": "Tour",
+    "data_testo": "2025",
+    "data_inizio": "2025",
+    "data_fine": "2025",
+    "ruoli": [
+      "Producer"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [
+      "Aree interne",
+      "Diritti"
+    ],
+    "macro_temi": [
+      "Territori e clima",
+      "Diritti umani"
+    ],
+    "partner": [
+      "VD News",
+      "SPHERA Network"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Spopolamento e futuro delle aree interne, discussi con chi le vive: studenti, docenti e realtà locali a Cosenza, Pavia, Potenza e Campobasso. Un giornalismo partecipativo che ascolta prima di raccontare e riporta i territori marginalizzati al centro del dibattito.",
+    "cosa_ho_fatto": "Ho scritto e organizzato il tour e ne ho curato la produzione: dai contatti con gli ospiti all'organizzazione delle tappe, fino alla comunicazione.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "tipico-maschio-italiano",
+    "titolo": "Tipico Maschio Italiano",
+    "selezione": false,
+    "tipologia": "Eventi",
+    "dettaglio": "Live, Tour",
+    "data_testo": "2025",
+    "data_inizio": "2025",
+    "data_fine": "2025",
+    "ruoli": [
+      "Producer"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [
+      "Genere"
+    ],
+    "macro_temi": [
+      "Identità e genere"
+    ],
+    "partner": [
+      "Retropalco",
+      "Factanza Media",
+      "Osservatorio Maschile",
+      "Fondazione Libellula"
+    ],
+    "riconoscimenti": "Patrocinio della Commissione Europea · Indagine nazionale con Eumetra · Spettacolo in tour in tutta Italia",
+    "abstract": "Cosa significa essere uomo oggi in Italia? Una ricerca e un format dal vivo, tra incontri pubblici e gruppi di autoconsapevolezza, diventati lo spettacolo teatrale del campione di poetry slam Lorenzo Maragoni, in tour in tutta Italia.",
+    "cosa_ho_fatto": "Ho gestito la produzione degli eventi dal vivo, tenendo insieme partner, ospiti e location, e ne ho coordinato la comunicazione sui social e sui media.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "factanza-awards-community-day",
+    "titolo": "Factanza Awards & Community Day",
+    "selezione": false,
+    "tipologia": "Eventi",
+    "dettaglio": "Evento",
+    "data_testo": "2023–2024",
+    "data_inizio": "2023",
+    "data_fine": "2024",
+    "ruoli": [
+      "Producer",
+      "Autrice"
+    ],
+    "famiglie_ruolo": [
+      "Produzione",
+      "Scrittura"
+    ],
+    "temi": [
+      "Cultura pop",
+      "Informazione"
+    ],
+    "macro_temi": [
+      "Cultura pop",
+      "Informazione e politica"
+    ],
+    "partner": [
+      "Factanza Media"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Una serata di premiazione per premiare i migliori creator su temi come ambiente, diversity, divulgazione. E una giornata aperta al pubblico per celebrare chi fa contenuti di valore sui nuovi media, con talk, panel e installazioni su sostenibilità, salute mentale, innovazione, cultura pop e meme.",
+    "cosa_ho_fatto": "Ho gestito la produzione dei Factanza Awards per l'edizione del 2023 e del 2024. Ho gestito la produzione del Community Day (2024) e contribuito all’ideazione dei panel, coordinato il team e curato l'accoglienza di ospiti, speaker e partner, oltre al coordinamento dell’amplificazione social e sui media.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "climate-change-does-n-t-exist",
+    "titolo": "Climate Change Does(n't) Exist",
+    "selezione": false,
+    "tipologia": "Eventi",
+    "dettaglio": "Installazione",
+    "data_testo": "Febbraio 2024",
+    "data_inizio": "2024-02",
+    "data_fine": "2024-02",
+    "ruoli": [
+      "Producer"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [
+      "Clima"
+    ],
+    "macro_temi": [
+      "Territori e clima"
+    ],
+    "partner": [
+      "Factanza Media",
+      "Cesvi",
+      "Mirror"
+    ],
+    "riconoscimenti": "Ripresa da la Repubblica, Il Giorno, LaPresse, Avvenire, MilanoToday e Il Fatto Quotidiano",
+    "abstract": "Durante la Milano Fashion Week, in via Paolo Sarpi compare un'auto distrutta da enormi chicchi di grandine. Uno ha colpito proprio la scritta «Climate Change Does(n't) Exist». Una provocazione perché non si continui ad ignorare l'emergenza climatica.",
+    "cosa_ho_fatto": "Ho gestito la produzione dell'installazione e curato l'amplificazione sui social e sui media.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  },
+  {
+    "id": "city-escape",
+    "titolo": "City Escape",
+    "selezione": false,
+    "tipologia": "Eventi",
+    "dettaglio": "Esperienza interattiva",
+    "data_testo": "2023",
+    "data_inizio": "2023",
+    "data_fine": "2023",
+    "ruoli": [
+      "Producer"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [
+      "Memoria",
+      "Storia"
+    ],
+    "macro_temi": [
+      "Memoria e storia"
+    ],
+    "partner": [
+      "Factanza Media",
+      "Garipalli",
+      "Comune di Milano"
+    ],
+    "riconoscimenti": "Presentata a Palazzo Marino",
+    "abstract": "Una caccia al tesoro a tappe per le strade di Milano, tra enigmi, luoghi reali e contenuti multimediali, per (ri)scoprire la storia della strage di piazza Fontana. Nasce da un episodio di Rewind.",
+    "cosa_ho_fatto": "Ho cercato e coordinato i partner, e curato la comunicazione e il lancio, fino alla presentazione a Palazzo Marino.",
+    "link": [],
+    "immagine": "",
+    "video": ""
+  }
+]
