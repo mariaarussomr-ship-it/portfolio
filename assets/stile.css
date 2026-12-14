@@ -222,10 +222,17 @@ a.chiudi { padding: 6px 10px; border: 1px solid var(--inchiostro); text-decorati
   .punto.studio::after { top: 0; height: calc((var(--l) - 1) * var(--hs) + 30px); }
   .punto .et {
     position: absolute; left: 0; width: 14cqw; display: flex; flex-direction: column;
-    padding: 2px 0 2px 8px; border-left: 1px dashed var(--matita); background: var(--carta) var(--grana) fixed; background-size: 160px;
+    padding: 2px 0 5px 8px; border-left: 1px dashed var(--matita); background: var(--carta) var(--grana) fixed; background-size: 160px;
   }
   .punto.lavoro .et { bottom: calc((var(--l) - 1) * var(--h) + 16px); }
   .punto.studio .et { top: calc((var(--l) - 1) * var(--hs) + 30px); }
+  /* durata: una barretta da inizio a fine, sotto l'etichetta (sopra per lo studio) */
+  .durata { position: absolute; z-index: 1; left: 0; width: max(4px, calc(var(--d) * 1cqw)); height: 3px; background: var(--inchiostro); }
+  .studio .durata { background: var(--penna); }
+  .lavoro .durata { bottom: calc((var(--l) - 1) * var(--h) + 15px); }
+  .studio .durata { top: calc((var(--l) - 1) * var(--hs) + 27px); }
+  .in-corso .durata { background: linear-gradient(90deg, var(--inchiostro) 70%, transparent); }
+  .studio.in-corso .durata { background: linear-gradient(90deg, var(--penna) 70%, transparent); }
   .punto .no { display: none; }
   .punto[tabindex] { cursor: help; }
   .punto[tabindex]:hover, .punto[tabindex]:focus-visible { z-index: 2; outline: none; }

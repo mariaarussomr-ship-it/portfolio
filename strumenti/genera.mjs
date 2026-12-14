@@ -145,9 +145,12 @@ function lineaDelTempo(voci) {
   const livelli = { Lavoro: [], Studio: [] };
   [...v].sort((x, y) => x.a - y.a || x.i - y.i).forEach((x) => {
     const lv = livelli[x.tipo === "Studio" ? "Studio" : "Lavoro"];
-    let n = lv.findIndex((fine) => fine <= x.a);
-    if (n < 0) n = lv.length;
-    lv[n] = x.a + LARGA;
+    // Un'etichetta con le sottovoci è più alta: occupa due scalini.
+    const k = (x.sottovoci || []).length ? 2 : 1;
+    const libero = (n) => Array.from({ length: k }, (_, j) => lv[n + j] ?? -Infinity).every((fine) => fine <= x.a);
+    let n = 0;
+    while (!libero(n)) n++;
+    for (let j = 0; j < k; j++) lv[n + j] = Math.max(x.a + LARGA, anno(x.fine) ?? OGGI); // né etichette né barrette si toccano
     x.livello = n + 1;
   });
   // Sottovoci (es. i clienti da freelance): elencate dentro l'etichetta.
@@ -158,8 +161,10 @@ function lineaDelTempo(voci) {
   const punti = v
     .map((x) => {
       const studio = x.tipo === "Studio";
-      return `<li class="punto ${studio ? "studio" : "lavoro"}" style="--x:${pc(x.a)}%;--l:${x.livello}"${pieno(x.nota) ? ' tabindex="0"' : ""}>
-      <span class="et">${etichetta(x)}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}</span></li>`;
+      const fine = Math.min(anno(x.fine) ?? OGGI, A1);
+      const durata = Math.max(0, pc(Math.max(fine, x.a)) - pc(x.a)).toFixed(2);
+      return `<li class="punto ${studio ? "studio" : "lavoro"}${pieno(x.fine) ? "" : " in-corso"}" style="--x:${pc(x.a)}%;--l:${x.livello};--d:${durata}"${pieno(x.nota) ? ' tabindex="0"' : ""}>
+      <span class="durata"></span><span class="et">${etichetta(x)}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}</span></li>`;
     })
     .join("");
   const anni = Array.from({ length: A1 - A0 }, (_, i) => `<span style="--x:${pc(A0 + i)}%">${A0 + i}</span>`).join("");
