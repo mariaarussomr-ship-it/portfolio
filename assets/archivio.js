@@ -9,6 +9,13 @@ const PROGETTI = DATI.progetti;
 const PER_ID = Object.fromEntries(PROGETTI.map((p) => [p.id, p]));
 const BASE = new URL("./", location.href).href; // indirizzo della pagina principale
 const TITOLO = document.title;
+// Cambia l'indirizzo senza ricaricare; se il browser non lo permette (es. una
+// pagina di anteprima chiusa in una cornice) il sito funziona lo stesso.
+const storia = (metodo, ...a) => {
+  try {
+    history[metodo](...a);
+  } catch {}
+};
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -39,7 +46,7 @@ function scriviIndirizzo() {
     if (![...q.keys()].length) q.set("tutti", "");
   }
   const s = q.toString().replace(/%2C/g, ",").replace(/=(&|$)/g, "$1");
-  history.replaceState(history.state, "", BASE + (s ? "?" + s : "") + location.hash);
+  storia("replaceState", history.state, "", BASE + (s ? "?" + s : "") + location.hash);
 }
 
 // Un progetto passa se, per ogni filtro con scelte (escluso `salta`), ha almeno
@@ -223,7 +230,7 @@ function apriScheda(id, nuovaVoce) {
   };
   sovrapposta.hidden ? zoom(id, mostra) : mostra();
   document.title = `${p.titolo} – ${TITOLO.split(" – ")[0]}`;
-  if (nuovaVoce) history.pushState({ scheda: id }, "", `${BASE}progetti/${id}/`);
+  if (nuovaVoce) storia("pushState", { scheda: id }, "", `${BASE}progetti/${id}/`);
 }
 
 function nascondiScheda() {
@@ -256,7 +263,7 @@ sovrapposta.addEventListener("click", (e) => {
   scelte[a.dataset.filtro].add(a.dataset.valore);
   tutti = true;
   nascondiScheda();
-  history.replaceState(null, "", BASE + "#lavori");
+  storia("replaceState", null, "", BASE + "#lavori");
   scriviIndirizzo();
   aggiorna();
   $("#lavori").scrollIntoView();
