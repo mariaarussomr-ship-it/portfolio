@@ -251,3 +251,15 @@ piccole imperfezioni.
   per ora restano Caslon + Plex Mono, da ripensare più avanti.
 - Collage di oggetti personali (riferimento: sito di Louis Vaquette) previsto
   in "Chi sono" quando Maria manda le foto degli oggetti.
+
+## Da riprendere (fine sessione 14/12/2026)
+- Domande aperte a Maria: Bachelor set 2018 – mag 2019 giusto? Nome esatto
+  "Higher Diploma in Business"? Togliere la nota del freelance che ripete i
+  clienti? Collater.al finisce dic 2026 o è in corso (fine vuota = oggi)?
+- Linea del tempo con barrette inizio→fine: fatta, da confermare.
+- Materiali in arrivo (rinominati da Maria): immagini/clip per progetto
+  (nome file = id del progetto), appunti, calligrafia, video 60 s +
+  sottotitoli, foto, oggetti per il collage di "Chi sono".
+- Poi: collage in "Chi sono", la mappa (pezzo 2), caratteri da ripensare.
+- Anteprima privata: artifact "Portfolio Maria Russo – anteprima"
+  (copia di _site senza media/ e archivio-desktop/).
