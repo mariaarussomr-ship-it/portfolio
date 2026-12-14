@@ -49,9 +49,11 @@ Al momento non ho grandi idee su come renderlo graficamente, ma ti inizio a mand
      freelance non ha luogo ("Autrice e producer freelance").
    - Studio: Master 24ORE; Laurea al Politecnico di Torino con sottovoce
      Bachelor of Business (Honours), Athlone (campo "sottovoci").
-     DA CONFERMARE da Maria: il testo esatto della voce del Politecnico, che
-     deve indicare sia la triennale sia la magistrale ("Laurea triennale e
-     magistrale in…" oppure due righe). Per ora resta il testo originale.
+     Voce del Politecnico su due righe separate (deciso da Maria): "Laurea
+     triennale in Ingegneria della Produzione Industriale" e "Laurea
+     magistrale in Ingegneria della Produzione Industriale e dell'Innovazione
+     Tecnologica" (nel JSON: un a capo nel campo ruolo), poi Politecnico di
+     Torino (2015 – 2020) e la nota "110 e lode.".
    - Cambiano solo divisione e ordine: i testi restano quelli di Maria.
    - Scrivimi: solo etichetta, titolo ed email. Per ora niente CV, LinkedIn,
      Instagram.
@@ -64,7 +66,10 @@ all'archivio filtrato.
 - Dall'archivio (e dalla selezione) la pagina si apre come scheda sopra la
   lista; "Chiudi" o il tasto indietro tornano all'archivio con gli stessi
   filtri. Sul telefono la scheda occupa tutto lo schermo.
-- Ruoli cliccabili: i ruoli dettagliati (es. "Coordinatrice della
+- La selezione segue l'ordine del JSON (confermato): Under Pressure in
+  grande, poi Far From Any Road, Amal, Una Prigione a Cielo Aperto, Piazza
+  Fontana, Gen Soli, A Carte Scoperte.
+- Ruoli cliccabili (confermato): i ruoli dettagliati (es. "Coordinatrice della
   distribuzione") sono testo; sotto compaiono le famiglie di ruolo
   cliccabili, che filtrano l'archivio. I temi dettagliati sono cliccabili e
   filtrano per il loro macro-tema.
@@ -145,6 +150,7 @@ Non costruire ancora nessuna pagina.
   aggiornata quando escono le puntate "tbc".
 - Pulp Podcast: data_fine = 2025-12 (alcune puntate uscite a dicembre), ma
   data_testo resta "Settembre–Novembre 2025".
+- Pulp Podcast: puntate in ordine di numero e di uscita (#31 … #40, #43, #44).
 - Dai link YouTube è tolto il parametro di tracciamento `?si=…`.
 - Si lavora sul ramo `nuovo-sito`; il ramo `main` (sito pubblico) resta il
   vecchio sito finché Maria non approva il nuovo.

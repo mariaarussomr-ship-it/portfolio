@@ -140,7 +140,8 @@ content:
             type: string
           - name: ruolo
             label: Ruolo
-            type: string
+            type: text
+            description: "Per due righe separate (es. triennale e magistrale) vai a capo."
           - name: dove
             label: Dove
             type: string

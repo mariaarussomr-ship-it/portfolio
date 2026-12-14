@@ -30,7 +30,7 @@ Dal più recente al più vecchio.
 | Lug 2019 – gen 2020 | Consulente ERP (tirocinio)             | Oracle Italia                            | Altro  | |
 | 2017 – 2019         | Bachelor of Business (Honours)         | Athlone Institute of Technology, Irlanda | Studio | |
 | Mag – lug 2017      | Controllo qualità (tirocinio)          | Gres Panaria Portugal                    | Altro  | |
-| 2015 – 2020         | Laurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica | Politecnico di Torino | Studio | 110 e lode. |
+| 2015 – 2020         | Laurea triennale in Ingegneria della Produzione Industriale / Laurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica (due righe separate) | Politecnico di Torino | Studio | 110 e lode. |
 
 ## Scrivimi
 Etichetta: Disponibile per nuovi progetti

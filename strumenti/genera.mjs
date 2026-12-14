@@ -133,7 +133,12 @@ function archivio() {
 }
 
 function voce(x) {
-  const testo = [x.ruolo, x.dove].filter(pieno).map(esc).join(", ");
+  // Un ruolo su più righe (es. laurea triennale + magistrale): una riga per
+  // ruolo, poi il luogo su una riga a sé. Altrimenti "ruolo, luogo".
+  const righe = String(x.ruolo || "").split("\n").map((r) => r.trim()).filter(Boolean);
+  const testo = righe.length > 1
+    ? [...righe, x.dove].filter(pieno).map(esc).join("<br>")
+    : [x.ruolo, x.dove].filter(pieno).map(esc).join(", ");
   return `<li>
     <p class="percorso-voce"><strong>${testo}</strong>${pieno(x.periodo) ? ` <span class="periodo">(${esc(x.periodo)})</span>` : ""}</p>
     ${pieno(x.nota) ? `<p class="percorso-nota">${esc(x.nota)}</p>` : ""}
