@@ -119,3 +119,12 @@ Non costruire ancora nessuna pagina.
 - Pulp Podcast: data_fine = 2025-12 (alcune puntate uscite a dicembre), ma
   data_testo resta "Settembre–Novembre 2025".
 - Dai link YouTube è tolto il parametro di tracciamento `?si=…`.
+- Si lavora sul ramo `nuovo-sito`; il ramo `main` (sito pubblico) resta il
+  vecchio sito finché Maria non approva il nuovo.
+- Il vecchio sito è in `archivio-desktop/` con i suoi testi in
+  `archivio-desktop/content/`; la cartella `media/` resta nella radice ed è
+  condivisa. In `.pages.yml` le sue voci si chiamano "(vecchio sito)".
+- Nei testi del vecchio sito ci sono già bio, "Da dove vengo", percorso,
+  contatti (archivio-desktop/content/chi-sono.json) e traduzioni inglesi dei
+  progetti: da riprendere (senza riscriverli) per "Chi sono" e per l'inglese.
+- Da fare più avanti: aggiungere `content/progetti.json` a `.pages.yml`.

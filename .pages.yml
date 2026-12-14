@@ -1,18 +1,19 @@
 # Pannello di Pages CMS (https://app.pagescms.org)
 # L'ordine dei progetti nella lista = l'ordine sul sito.
+# Le voci "(vecchio sito)" modificano il sito archiviato in /archivio-desktop.
 media:
   input: media
   output: /media
 
 content:
   - name: progetti
-    label: Progetti
+    label: Progetti (vecchio sito)
     type: group
     items:
     - name: documentari
       label: "Documentari"
       type: file
-      path: content/documentari.json
+      path: archivio-desktop/content/documentari.json
       format: json
       list:
         collapsible:
@@ -83,7 +84,7 @@ content:
     - name: podcast
       label: "Podcast"
       type: file
-      path: content/podcast.json
+      path: archivio-desktop/content/podcast.json
       format: json
       list:
         collapsible:
@@ -154,7 +155,7 @@ content:
     - name: campagne
       label: "Campagne"
       type: file
-      path: content/campagne.json
+      path: archivio-desktop/content/campagne.json
       format: json
       list:
         collapsible:
@@ -225,7 +226,7 @@ content:
     - name: eventi
       label: "Eventi"
       type: file
-      path: content/eventi.json
+      path: archivio-desktop/content/eventi.json
       format: json
       list:
         collapsible:
@@ -296,9 +297,9 @@ content:
 
 
   - name: home
-    label: Home (desktop)
+    label: Home (vecchio sito desktop)
     type: file
-    path: content/home.json
+    path: archivio-desktop/content/home.json
     format: json
     fields:
       - name: postit1_it
@@ -319,9 +320,9 @@ content:
         type: image
 
   - name: chi-sono
-    label: Chi sono
+    label: Chi sono (vecchio sito)
     type: file
-    path: content/chi-sono.json
+    path: archivio-desktop/content/chi-sono.json
     format: json
     fields:
       - name: bio_it

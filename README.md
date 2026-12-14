@@ -1,6 +1,8 @@
 # Portfolio di Maria Russo
 
-Il sito è `index.html`. I testi e le foto che si cambiano spesso stanno nella cartella `content/`, le foto e i file caricati in `media/`.
+Sul ramo `nuovo-sito` si sta costruendo il nuovo sito (vedi `CLAUDE.md`). I dati dei progetti sono in `content/progetti.json`, i testi originali in `contenuti/progetti.md`, le foto e i file caricati in `media/`.
+
+Il vecchio sito "desktop" è stato spostato in `archivio-desktop/` (con i suoi testi in `archivio-desktop/content/`): si vede su …/portfolio/archivio-desktop/ e in Pages CMS compare come "(vecchio sito)".
 
 ## Come modificare i testi (senza codice)
 

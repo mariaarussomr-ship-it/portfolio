@@ -2240,8 +2240,8 @@ function richText(t, it){
 }
 function applyContent(C){
   if (!C) return;
-  // "/media/x.jpg" -> "media/x.jpg": il sito vive in una sottocartella (…github.io/portfolio/)
-  const pick = (o, k) => (o && typeof o[k] === "string") ? o[k].replace(/^\/(media\/)/, "$1") : "";
+  // "/media/x.jpg" -> "../media/x.jpg": questo vecchio sito ora vive in /archivio-desktop, la cartella media resta nella radice
+  const pick = (o, k) => (o && typeof o[k] === "string") ? o[k].replace(/^\/(media\/)/, "../$1") : "";
   // progetti
   const FOL = {documentari:"documentary", podcast:"vodcast", campagne:"campaigns", eventi:"events"};
   const next = [];
