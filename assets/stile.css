@@ -76,7 +76,7 @@ button, select { font: inherit; padding: 6px 12px; border: 1px solid #111; backg
 
 .sovrapposta { position: fixed; inset: 0; z-index: 30; background: #fff; overflow-y: auto; }
 .sovrapposta-pannello { padding: 12px 16px 48px; outline: none; }
-.sovrapposta .chiudi { position: sticky; top: 0; z-index: 1; }
+.sovrapposta .chiudi { position: sticky; top: 0; z-index: 1; margin-bottom: 12px; }
 
 /* Chi sono */
 .chi-sono .foto { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 16px; }
