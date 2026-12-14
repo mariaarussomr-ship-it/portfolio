@@ -185,3 +185,42 @@ Non costruire ancora nessuna pagina.
   Pages la "Source" va messa su "GitHub Actions".
 - Le immagini caricate da Pages CMS hanno indirizzi "/media/…": il sito le
   rende relative perché vive in una sottocartella (…github.io/portfolio/).
+
+## Direzione grafica (decisa con Maria, 14/12/2026)
+Ispirazione: "quaderno di lavorazione" + mappa. Riferimenti visti: Anaelle Blin
+(mappa con linee), sadti.xyz (riquadri sparsi), Josh (calligrafia propria come
+font), provini. NON deve sembrare "fatto con l'AI": niente sfumature viola,
+schede arrotondate con ombra, emoji; sì immagini vere, calligrafia di Maria,
+piccole imperfezioni.
+- Fondo color carta (#f3efe6), nome in serif (Libre Caslon), dati in mono
+  (IBM Plex Mono), appunti a mano in penna blu biro (#2346c8) con la
+  calligrafia di Maria (font provvisorio: Reenie Beanie). Caratteri dentro il
+  sito (assets/caratteri), non da Google.
+- La galleria unica È una mappa: sul computer i lavori sono riquadri sparsi su
+  un grande foglio (orizzontale, anche alto); sul telefono la stessa mappa in
+  verticale, riquadri più piccoli, si scorre. Interruttore "Mappa | Provini"
+  (provini = griglia ordinata, per chi vuole scorrere in fretta).
+- Linee con significato: a matita tratteggiata, sempre visibili, collegano i
+  lavori dello stesso partner (es. Factanza Media, VD News · Sphera) con il
+  nome scritto a mano; a penna blu quando si attiva un filtro: collega i lavori
+  filtrati, gli altri sbiadiscono (non spariscono). Restano "N progetti",
+  "Azzera filtri" e i filtri nell'indirizzo.
+- Filtri compatti: "filtra per" + tipologia · ruolo · tema in piccolo, si apre
+  solo quello toccato; la voce attiva è cerchiata a penna. Sul telefono il
+  tasto fisso "Filtra (n)".
+- Clic su un riquadro: effetto zoom (lo schermo zooma sul lavoro, il resto si
+  sfoca), poi parte il video e compaiono i testi. "Chiudi"/indietro tornano
+  allo stesso punto della mappa.
+- Video di Maria (60 s): è il riquadro più grande AL CENTRO della mappa
+  (sul telefono in cima). Inizia con lei che bussa verso lo schermo ("toc toc"
+  come sottotitolo a mano); parte muto, "tocca per sentirmi" → zoom + audio.
+  Scaletta suggerita: chi è, cosa la muove, due lavori, come lavora, invito.
+- Clip nei riquadri: sul computer fotogramma fermo, la clip si anima passando
+  col cursore (il video di Maria al centro va sempre in loop); sul telefono si
+  anima il riquadro al centro dello schermo. Chi ha "riduci movimento" vede
+  solo immagini ferme.
+- Appunti a mano: nuovo campo "appunto" per progetto, scritto da Maria (frasi
+  sue, brevi); se vuoto non compare nulla. Nella scheda aperta i
+  riconoscimenti (testo completo) sono scritti a mano.
+- Nuovi campi previsti: "appunto" (testo), "clip" (video breve in loop, 5–10 s,
+  muto). Costruzione in due pezzi: 1) aspetto + vista Provini, 2) mappa.
