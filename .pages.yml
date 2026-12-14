@@ -103,6 +103,14 @@ content:
         label: Video
         type: file
         description: "Video breve (mp4), più leggero di 50 MB."
+      - name: clip
+        label: Clip (si anima nel riquadro)
+        type: file
+        description: "Pezzetto muto di 5–10 secondi (mp4), leggero: meglio sotto i 3 MB."
+      - name: appunto
+        label: Appunto a mano
+        type: string
+        description: "Una frase breve tua, compare scritta a mano sotto il riquadro. Se è vuoto non compare nulla."
 
   - name: chi-sono-nuovo
     label: Chi sono

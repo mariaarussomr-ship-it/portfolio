@@ -50,13 +50,14 @@ ${pieno(descrizione) ? `<meta property="og:description" content="${esc(descrizio
 <meta property="og:locale" content="it_IT">
 ${pieno(immagine) ? `<meta property="og:image" content="${esc(assoluto(immagine))}">` : ""}
 <meta name="twitter:card" content="${pieno(immagine) ? "summary_large_image" : "summary"}">
+<link rel="stylesheet" href="${base}assets/caratteri.css">
 <link rel="stylesheet" href="${base}assets/stile.css">
 </head>`;
 }
 
 const menu = (base) => `<header class="testata">
   <a class="testata-nome" href="${base}">${esc(sito.nome)}</a>
-  <nav aria-label="Sezioni"><a href="${base}#selezione">${T.menu_selezione}</a><a href="${base}#archivio">${T.menu_archivio}</a><a href="${base}#chi-sono">${T.menu_chi_sono}</a></nav>
+  <nav aria-label="Sezioni"><a href="${base}#lavori">${T.menu_lavori}</a><a href="${base}#chi-sono">${T.menu_chi_sono}</a></nav>
 </header>`;
 
 // ---- Pagina principale -------------------------------------------------------
@@ -68,7 +69,7 @@ function apertura() {
         </video>
         <button type="button" class="audio" id="audio-apertura">${T.attiva_audio}</button>
       </div>`
-    : segnaposto(T.video, "apertura-video");
+    : `<div class="apertura-video riserva" style="--tinta:#8a7a6a" role="img" aria-label="${T.video}"><span class="mano nota-video">${T.tocca_per_sentirmi}</span></div>`;
   return `<section id="apertura" class="apertura">
   ${video}
   <h1>${esc(sito.nome)}</h1>
@@ -76,57 +77,48 @@ function apertura() {
 </section>`;
 }
 
-function selezione() {
+// Galleria unica dei lavori: all'inizio i preferiti (selezione = true, il primo
+// in grande), un tasto passa a tutti i progetti con filtri e ordine.
+function lavori() {
   const sel = progetti.filter((p) => p.selezione);
-  if (!sel.length) return "";
-  return `<section id="selezione" class="sezione">
-  <h2>${T.titolo_selezione}</h2>
-  <div class="griglia griglia-selezione">
-    ${sel.map((p, i) => card(p, "", T, i === 0)).join("\n")}
-  </div>
-</section>`;
-}
-
-function archivio() {
-  const lista = ordina(progetti, "recenti");
   const gruppi = F.gruppi
-    .map((g) => `<fieldset class="filtro" data-chiave="${g.chiave}">
-      <legend>${T[g.etichetta]}</legend>
+    .map((g) => `<details class="filtro" data-chiave="${g.chiave}">
+      <summary>${T[g.etichetta]}</summary><div class="voci">
       ${g.voci
         .map((v) => {
           const n = progetti.filter((p) => valori(p, g.campo).includes(v)).length;
-          return `<label class="voce${n ? "" : " vuota"}"><input type="checkbox" name="${g.chiave}" value="${esc(slug(v))}"${n ? "" : " disabled"}> <span>${esc(v)}</span> <span class="conto">${n}</span></label>`;
+          return `<label class="voce${n ? "" : " vuota"}"><input type="checkbox" name="${g.chiave}" value="${esc(slug(v))}"${n ? "" : " disabled"}> <span class="voce-nome">${esc(v)}</span> <span class="conto">${n}</span></label>`;
         })
         .join("\n")}
-    </fieldset>`)
+    </div></details>`)
     .join("\n");
-  return `<section id="archivio" class="sezione">
-  <h2>${T.titolo_archivio}</h2>
-  <div class="archivio">
-    <div class="pannello-filtri" id="pannello-filtri" aria-label="${T.filtra}">
-      <div class="pannello-testa"><strong>${T.filtra}</strong><button type="button" class="chiudi-pannello" data-chiudi-pannello aria-label="${T.chiudi}">×</button></div>
-      <form id="filtri">${gruppi}</form>
-      <div class="pannello-piede">
-        <button type="button" class="azzera" data-azzera>${T.azzera}</button>
-        <button type="button" class="mostra" data-chiudi-pannello>${T.mostra(progetti.length)}</button>
-      </div>
+  return `<section id="lavori" class="sezione lavori solo-preferiti">
+  <div class="lavori-testa">
+    <h2>${T.titolo_lavori}</h2>
+    <button type="button" class="tasto-insieme" id="tasto-insieme" aria-pressed="false">${T.vedi_tutti(progetti.length)}</button>
+  </div>
+  <div class="pannello-filtri" id="pannello-filtri" aria-label="${T.filtra}">
+    <div class="pannello-testa"><strong>${T.filtra}</strong><button type="button" class="chiudi-pannello" data-chiudi-pannello aria-label="${T.chiudi}">×</button></div>
+    <form id="filtri"><span class="filtra-per">${T.filtra_per}</span>${gruppi}</form>
+    <div class="pannello-piede">
+      <button type="button" class="azzera" data-azzera>${T.azzera}</button>
+      <button type="button" class="mostra" data-chiudi-pannello>${T.mostra(progetti.length)}</button>
     </div>
-    <div class="archivio-lista">
-      <div class="barra">
-        <p class="conteggio" id="conteggio" aria-live="polite">${T.n_progetti(progetti.length)}</p>
-        <button type="button" class="azzera" data-azzera>${T.azzera}</button>
-        <label class="ordina">${T.ordina}
-          <select id="ordina"><option value="recenti">${T.recenti}</option><option value="vecchi">${T.vecchi}</option></select>
-        </label>
-      </div>
-      <div class="griglia" id="griglia">
-        ${lista.map((p) => card(p, "", T)).join("\n")}
-      </div>
-      <div class="vuoto" id="vuoto" hidden>
-        <p>${T.nessun_risultato}</p>
-        <button type="button" class="azzera" data-azzera>${T.azzera}</button>
-      </div>
-    </div>
+  </div>
+  <div class="barra">
+    <p class="conteggio" id="conteggio" aria-live="polite">${T.n_preferiti(sel.length)}</p>
+    <div class="scelte" id="scelte" aria-label="${T.filtri_attivi}"></div>
+    <button type="button" class="azzera" data-azzera hidden>${T.azzera}</button>
+    <label class="ordina">${T.ordina}
+      <select id="ordina"><option value="recenti">${T.recenti}</option><option value="vecchi">${T.vecchi}</option></select>
+    </label>
+  </div>
+  <div class="griglia" id="griglia">
+    ${sel.map((p, i) => card(p, "", T, { grande: i === 0, n: i + 1 })).join("\n")}
+  </div>
+  <div class="vuoto" id="vuoto" hidden>
+    <p>${T.nessun_risultato}</p>
+    <button type="button" class="azzera" data-azzera>${T.azzera}</button>
   </div>
   <button type="button" class="tasto-filtra" id="tasto-filtra" aria-controls="pannello-filtri" aria-expanded="false">${T.filtra} (<span id="n-filtri">0</span>)</button>
 </section>`;
@@ -173,8 +165,7 @@ const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito
 ${menu("")}
 <main>
 ${apertura()}
-${selezione()}
-${archivio()}
+${lavori()}
 ${chiSono()}
 </main>
 <div class="sovrapposta" id="sovrapposta" hidden>
@@ -196,7 +187,7 @@ function paginaProgetto(p) {
 <body class="pagina-progetto">
 ${menu(base)}
 <main>
-  <p class="torna"><a class="chiudi" href="${base}#archivio">${T.chiudi}</a></p>
+  <p class="torna"><a class="chiudi" href="${base}#lavori">${T.chiudi}</a></p>
   <article class="scheda">
 ${scheda(p, base, T, F.temaVersoMacro)}
   </article>

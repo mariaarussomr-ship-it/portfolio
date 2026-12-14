@@ -198,8 +198,9 @@ piccole imperfezioni.
   sito (assets/caratteri), non da Google.
 - La galleria unica È una mappa: sul computer i lavori sono riquadri sparsi su
   un grande foglio (orizzontale, anche alto); sul telefono la stessa mappa in
-  verticale, riquadri più piccoli, si scorre. Interruttore "Mappa | Provini"
-  (provini = griglia ordinata, per chi vuole scorrere in fretta).
+  verticale, riquadri più piccoli, si scorre. Interruttore "Mappa | Griglia"
+  (griglia ordinata, per chi vuole scorrere in fretta; Maria non vuole la
+  parola "provini").
 - Linee con significato: a matita tratteggiata, sempre visibili, collegano i
   lavori dello stesso partner (es. Factanza Media, VD News · Sphera) con il
   nome scritto a mano; a penna blu quando si attiva un filtro: collega i lavori
@@ -223,4 +224,10 @@ piccole imperfezioni.
   sue, brevi); se vuoto non compare nulla. Nella scheda aperta i
   riconoscimenti (testo completo) sono scritti a mano.
 - Nuovi campi previsti: "appunto" (testo), "clip" (video breve in loop, 5–10 s,
-  muto). Costruzione in due pezzi: 1) aspetto + vista Provini, 2) mappa.
+  muto). Costruzione in due pezzi: 1) aspetto + vista Griglia, 2) mappa.
+- Galleria unica "Lavori" (al posto di Selezione + Archivio, chiesto da Maria):
+  all'inizio si vedono i 7 preferiti (selezione = true, il primo in grande);
+  il tasto "Guarda tutti i progetti (28)" ⇄ "Torna ai miei preferiti (7)"
+  passa a tutti, con filtri e ordine. Scegliere un filtro passa a "tutti";
+  tornare ai preferiti azzera i filtri. Indirizzo: `?tutti` (o i filtri).
+  Il tasto sta a sinistra di "Mappa | Griglia" (che arriva col pezzo 2).

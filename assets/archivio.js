@@ -12,9 +12,14 @@ const TITOLO = document.title;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-// ---- Stato dei filtri (sempre allineato all'indirizzo) ----------------------
+// ---- Stato: preferiti o tutti, filtri, ordine (sempre allineato all'indirizzo) -
+// All'inizio si vedono i preferiti (selezione = true). Con "tutti" si vedono
+// tutti i progetti, con filtri e ordine: scegliere un filtro passa a "tutti".
 const scelte = Object.fromEntries(F.gruppi.map((g) => [g.chiave, new Set()]));
+const PREFERITI = PROGETTI.filter((p) => p.selezione);
 let verso = "recenti";
+let tutti = false;
+const nAttivi = () => F.gruppi.reduce((n, g) => n + scelte[g.chiave].size, 0);
 
 function leggiIndirizzo() {
   const q = new URLSearchParams(location.search);
@@ -23,13 +28,17 @@ function leggiIndirizzo() {
     scelte[g.chiave] = new Set((q.get(g.chiave) || "").split(",").map((s) => s.trim()).filter((s) => valide.has(s)));
   });
   verso = q.get("ordine") === "vecchi" ? "vecchi" : "recenti";
+  tutti = q.has("tutti") || nAttivi() > 0 || verso === "vecchi" || !PREFERITI.length;
 }
 
 function scriviIndirizzo() {
   const q = new URLSearchParams();
-  F.gruppi.forEach((g) => scelte[g.chiave].size && q.set(g.chiave, [...scelte[g.chiave]].join(",")));
-  if (verso === "vecchi") q.set("ordine", "vecchi");
-  const s = q.toString().replace(/%2C/g, ",");
+  if (tutti) {
+    F.gruppi.forEach((g) => scelte[g.chiave].size && q.set(g.chiave, [...scelte[g.chiave]].join(",")));
+    if (verso === "vecchi") q.set("ordine", "vecchi");
+    if (![...q.keys()].length) q.set("tutti", "");
+  }
+  const s = q.toString().replace(/%2C/g, ",").replace(/=(&|$)/g, "$1");
   history.replaceState(history.state, "", BASE + (s ? "?" + s : "") + location.hash);
 }
 
@@ -39,14 +48,19 @@ const passa = (p, salta) =>
   F.gruppi.every((g) => g.chiave === salta || !scelte[g.chiave].size || valori(p, g.campo).some((v) => scelte[g.chiave].has(slug(v))));
 
 function aggiorna() {
-  const lista = ordina(PROGETTI.filter((p) => passa(p)), verso);
-  $("#griglia").innerHTML = lista.map((p) => card(p, BASE, T)).join("\n");
+  const lista = tutti ? ordina(PROGETTI.filter((p) => passa(p)), verso) : PREFERITI;
+  $("#griglia").innerHTML = lista.map((p, i) => card(p, BASE, T, { grande: !tutti && i === 0, n: i + 1 })).join("\n");
+  $("#lavori").classList.toggle("solo-preferiti", !tutti);
+  const insieme = $("#tasto-insieme");
+  insieme.textContent = tutti ? T.vedi_preferiti(PREFERITI.length) : T.vedi_tutti(PROGETTI.length);
+  insieme.setAttribute("aria-pressed", tutti);
+  insieme.hidden = !PREFERITI.length;
   $("#vuoto").hidden = lista.length > 0;
-  $("#conteggio").textContent = T.n_progetti(lista.length);
-  $$(".mostra").forEach((b) => (b.textContent = T.mostra(lista.length)));
+  $("#conteggio").textContent = tutti ? T.n_progetti(lista.length) : T.n_preferiti(lista.length);
+  $$(".mostra").forEach((b) => (b.textContent = T.mostra(tutti ? lista.length : PROGETTI.filter((p) => passa(p)).length)));
   $("#ordina").value = verso;
 
-  let attivi = 0;
+  const chips = [];
   F.gruppi.forEach((g) => {
     $$(`input[name="${g.chiave}"]`).forEach((input) => {
       const voce = g.voci.find((v) => slug(v) === input.value);
@@ -55,10 +69,14 @@ function aggiorna() {
       input.disabled = n === 0 && !input.checked;
       input.closest("label").classList.toggle("vuota", n === 0 && !input.checked);
       input.closest("label").querySelector(".conto").textContent = n;
+      if (input.checked) chips.push(`<button type="button" class="scelta" data-chiave="${g.chiave}" data-valore="${input.value}" aria-label="${T.togli(voce)}"><span>${voce}</span> ×</button>`);
     });
-    attivi += scelte[g.chiave].size;
+    $(`details[data-chiave="${g.chiave}"]`).classList.toggle("attivo", scelte[g.chiave].size > 0);
   });
-  $("#n-filtri").textContent = attivi;
+  $("#scelte").innerHTML = chips.join("");
+  $("#n-filtri").textContent = nAttivi();
+  $$(".barra [data-azzera]").forEach((b) => (b.hidden = !nAttivi()));
+  osservaClip();
 }
 
 function azzera() {
@@ -71,6 +89,14 @@ $("#filtri").addEventListener("change", (e) => {
   const i = e.target;
   if (!i.name || !scelte[i.name]) return;
   i.checked ? scelte[i.name].add(i.value) : scelte[i.name].delete(i.value);
+  if (i.checked) tutti = true;
+  scriviIndirizzo();
+  aggiorna();
+});
+$("#scelte").addEventListener("click", (e) => {
+  const b = e.target.closest(".scelta");
+  if (!b) return;
+  scelte[b.dataset.chiave].delete(b.dataset.valore);
   scriviIndirizzo();
   aggiorna();
 });
@@ -80,6 +106,62 @@ $("#ordina").addEventListener("change", (e) => {
   aggiorna();
 });
 $$("[data-azzera]").forEach((b) => b.addEventListener("click", azzera));
+// Preferiti ⇄ tutti. Tornando ai preferiti i filtri si azzerano.
+$("#tasto-insieme").addEventListener("click", () => {
+  tutti = !tutti;
+  if (!tutti) F.gruppi.forEach((g) => scelte[g.chiave].clear());
+  scriviIndirizzo();
+  aggiorna();
+  const s = $("#lavori");
+  if (s.getBoundingClientRect().top < 0) s.scrollIntoView();
+});
+
+// Sul computer i filtri sono tre menu piccoli: se ne apre uno alla volta.
+// Nel pannello del telefono sono tutti aperti.
+const largo = matchMedia("(min-width: 960px)");
+const menuFiltri = $$("#filtri details");
+const sistemaMenu = () => menuFiltri.forEach((d) => (d.open = !largo.matches));
+largo.addEventListener("change", sistemaMenu);
+sistemaMenu();
+menuFiltri.forEach((d) =>
+  d.addEventListener("toggle", () => {
+    if (largo.matches && d.open) menuFiltri.forEach((o) => o !== d && (o.open = false));
+  })
+);
+document.addEventListener("click", (e) => {
+  if (largo.matches && !e.target.closest("#filtri")) menuFiltri.forEach((d) => (d.open = false));
+});
+
+// ---- Clip nei riquadri ---------------------------------------------------------
+// Sul computer la clip parte passando col cursore; sul telefono si anima il
+// riquadro al centro dello schermo. Con "riduci movimento" restano ferme.
+const fermo = matchMedia("(prefers-reduced-motion: reduce)");
+const cursore = matchMedia("(hover: hover) and (pointer: fine)");
+function anima(c, si) {
+  const v = c && c.querySelector("video.clip");
+  if (!v) return;
+  if (si && !fermo.matches) {
+    if (!v.getAttribute("src")) v.src = v.dataset.src;
+    v.play().catch(() => {});
+    c.classList.add("in-moto");
+  } else {
+    v.pause();
+    c.classList.remove("in-moto");
+  }
+}
+$("#griglia").addEventListener("pointerover", (e) => cursore.matches && anima(e.target.closest(".card"), true));
+$("#griglia").addEventListener("pointerout", (e) => {
+  const c = e.target.closest(".card");
+  if (cursore.matches && c && !c.contains(e.relatedTarget)) anima(c, false);
+});
+const centro = "IntersectionObserver" in window
+  ? new IntersectionObserver((voci) => voci.forEach((v) => !cursore.matches && anima(v.target, v.isIntersecting)), { rootMargin: "-40% 0px -40% 0px" })
+  : null;
+function osservaClip() {
+  if (!centro) return;
+  centro.disconnect();
+  $$("#griglia .card").forEach((c) => c.querySelector("video.clip") && centro.observe(c));
+}
 
 // ---- Pannello dei filtri sul telefono --------------------------------------
 const pannello = $("#pannello-filtri");
@@ -95,33 +177,63 @@ tasto.addEventListener("click", () => apriPannello(true));
 // Il tasto fisso compare solo quando l'archivio è sullo schermo.
 if ("IntersectionObserver" in window) {
   tasto.hidden = true;
-  new IntersectionObserver(([v]) => (tasto.hidden = !v.isIntersecting)).observe($("#archivio"));
+  new IntersectionObserver(([v]) => (tasto.hidden = !v.isIntersecting)).observe($("#lavori"));
 }
 $$("[data-chiudi-pannello]").forEach((b) => b.addEventListener("click", () => apriPannello(false)));
 
 // ---- Scheda del progetto sopra la lista -------------------------------------
 const sovrapposta = $("#sovrapposta");
 let ultimoFocus = null;
+let aperto = ""; // id del progetto nella scheda aperta
+
+// Effetto zoom: il riquadro cliccato si ingrandisce fino a diventare l'immagine
+// della scheda (e al contrario quando si chiude). Senza supporto o con
+// "riduci movimento" la scheda compare e basta.
+function zoom(id, cambia) {
+  if (!document.startViewTransition || fermo.matches) return cambia();
+  const nome = (el) => el && (el.style.viewTransitionName = "zoom");
+  const togli = () => $$("[style*='view-transition-name']").forEach((el) => (el.style.viewTransitionName = ""));
+  const riquadro = () => $(`#griglia .card[data-id="${CSS.escape(id)}"] .card-media`);
+  const grande = () => $("#scheda-contenuto .media");
+  const aperta = !sovrapposta.hidden;
+  nome(aperta ? grande() : riquadro());
+  document.documentElement.classList.add("zooma");
+  const t = document.startViewTransition(() => {
+    togli();
+    cambia();
+    nome(aperta ? riquadro() : grande());
+  });
+  t.finished.finally(() => {
+    togli();
+    document.documentElement.classList.remove("zooma");
+  });
+}
 
 function apriScheda(id, nuovaVoce) {
   const p = PER_ID[id];
   if (!p) return;
-  $("#scheda-contenuto").innerHTML = scheda(p, BASE, T, F.temaVersoMacro);
-  if (sovrapposta.hidden) ultimoFocus = document.activeElement;
-  sovrapposta.hidden = false;
-  sovrapposta.scrollTop = 0;
-  document.body.classList.add("blocca");
-  $(".sovrapposta-pannello").focus();
+  aperto = id;
+  const mostra = () => {
+    $("#scheda-contenuto").innerHTML = scheda(p, BASE, T, F.temaVersoMacro);
+    if (sovrapposta.hidden) ultimoFocus = document.activeElement;
+    sovrapposta.hidden = false;
+    sovrapposta.scrollTop = 0;
+    document.body.classList.add("blocca");
+    $(".sovrapposta-pannello").focus({ preventScroll: true });
+  };
+  sovrapposta.hidden ? zoom(id, mostra) : mostra();
   document.title = `${p.titolo} – ${TITOLO.split(" – ")[0]}`;
   if (nuovaVoce) history.pushState({ scheda: id }, "", `${BASE}progetti/${id}/`);
 }
 
 function nascondiScheda() {
   if (sovrapposta.hidden) return;
-  sovrapposta.hidden = true;
-  document.body.classList.remove("blocca");
+  zoom(aperto, () => {
+    sovrapposta.hidden = true;
+    document.body.classList.remove("blocca");
+    ultimoFocus?.focus({ preventScroll: true });
+  });
   document.title = TITOLO;
-  ultimoFocus?.focus();
 }
 
 // "Chiudi" e il tasto indietro fanno la stessa cosa: tornano all'archivio com'era.
@@ -142,11 +254,12 @@ sovrapposta.addEventListener("click", (e) => {
   e.preventDefault();
   F.gruppi.forEach((g) => scelte[g.chiave].clear());
   scelte[a.dataset.filtro].add(a.dataset.valore);
+  tutti = true;
   nascondiScheda();
-  history.replaceState(null, "", BASE + "#archivio");
+  history.replaceState(null, "", BASE + "#lavori");
   scriviIndirizzo();
   aggiorna();
-  $("#archivio").scrollIntoView();
+  $("#lavori").scrollIntoView();
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
