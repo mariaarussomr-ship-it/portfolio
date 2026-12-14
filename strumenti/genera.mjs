@@ -55,9 +55,9 @@ ${pieno(immagine) ? `<meta property="og:image" content="${esc(assoluto(immagine)
 </head>`;
 }
 
-const menu = (base) => `<header class="testata">
+const menu = (base, qui = "") => `<header class="testata">
   <a class="testata-nome" href="${base}">${esc(sito.nome)}</a>
-  <nav aria-label="Sezioni"><a href="${base}#lavori">${T.menu_lavori}</a><a href="${base}#chi-sono">${T.menu_chi_sono}</a></nav>
+  <nav aria-label="Sezioni"><a href="${base}#lavori">${T.menu_lavori}</a><a href="${base}chi-sono/"${qui === "chi-sono" ? ' aria-current="page"' : ""}>${T.menu_chi_sono}</a><a class="menu-scrivimi" href="${base}chi-sono/#scrivimi">${T.menu_scrivimi}</a></nav>
 </header>`;
 
 // ---- Pagina principale -------------------------------------------------------
@@ -124,38 +124,81 @@ function lavori() {
 </section>`;
 }
 
-function voce(x) {
-  // Un ruolo su più righe (es. laurea triennale + magistrale): una riga per
-  // ruolo, poi il luogo su una riga a sé. Altrimenti "ruolo, luogo".
-  const righe = String(x.ruolo || "").split("\n").map((r) => r.trim()).filter(Boolean);
-  const testo = righe.length > 1
-    ? [...righe, x.dove].filter(pieno).map(esc).join("<br>")
-    : [x.ruolo, x.dove].filter(pieno).map(esc).join(", ");
-  return `<li>
-    <p class="percorso-voce"><strong>${testo}</strong>${pieno(x.periodo) ? ` <span class="periodo">(${esc(x.periodo)})</span>` : ""}</p>
-    ${pieno(x.nota) ? `<p class="percorso-nota">${esc(x.nota)}</p>` : ""}
-    ${(x.sottovoci || []).length ? `<ul class="sottovoci">${x.sottovoci.map(voce).join("")}</ul>` : ""}
-  </li>`;
+// ---- Chi sono: pagina a parte ---------------------------------------------------
+// Linea del tempo del percorso. Sul computer: una linea orizzontale, un punto
+// per ogni voce (all'inizio), il lavoro sopra e lo studio sotto, le etichette a
+// scalini perché non si coprano. Sul telefono: la stessa linea in verticale.
+const anno = (d) => {
+  const [a, m] = String(d || "").split("-").map(Number);
+  return a ? a + ((m || 1) - 1) / 12 : null;
+};
+const OGGI = new Date().getFullYear() + new Date().getMonth() / 12;
+
+function lineaDelTempo(voci) {
+  const v = voci.map((x, i) => ({ ...x, a: anno(x.inizio), i })).filter((x) => x.a !== null);
+  if (!v.length) return "";
+  const A0 = Math.floor(Math.min(...v.map((x) => x.a)));
+  const A1 = Math.floor(OGGI) + 1;
+  const pc = (a) => (((a - A0) / (A1 - A0)) * 100).toFixed(2);
+  const LARGA = (A1 - A0) * 0.135; // quanto occupa un'etichetta, in anni
+  // Scalini: ogni voce va al primo livello libero (sopra e sotto separati).
+  const livelli = { Lavoro: [], Studio: [] };
+  [...v].sort((x, y) => x.a - y.a || x.i - y.i).forEach((x) => {
+    const lv = livelli[x.tipo === "Studio" ? "Studio" : "Lavoro"];
+    let n = lv.findIndex((fine) => fine <= x.a);
+    if (n < 0) n = lv.length;
+    lv[n] = x.a + LARGA;
+    x.livello = n + 1;
+  });
+  // Sottovoci (es. i clienti da freelance): elencate dentro l'etichetta.
+  const clienti = (x) => ((x.sottovoci || []).length
+    ? `<span class="clienti">${x.sottovoci.map((c) => `<span>${esc([c.ruolo, c.dove].filter(pieno).join(", "))}${pieno(c.periodo) ? ` <span class="pe">${esc(c.periodo)}</span>` : ""}</span>`).join("")}</span>`
+    : "");
+  const etichetta = (x) => `<span class="pe">${esc(x.periodo)}</span><span class="ru">${String(x.ruolo || "").split("\n").map(esc).join("<br>")}</span>${pieno(x.dove) ? `<span class="do">${esc(x.dove)}</span>` : ""}${clienti(x)}`;
+  const punti = v
+    .map((x) => {
+      const studio = x.tipo === "Studio";
+      return `<li class="punto ${studio ? "studio" : "lavoro"}" style="--x:${pc(x.a)}%;--l:${x.livello}"${pieno(x.nota) ? ' tabindex="0"' : ""}>
+      <span class="et">${etichetta(x)}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}</span></li>`;
+    })
+    .join("");
+  const anni = Array.from({ length: A1 - A0 }, (_, i) => `<span style="--x:${pc(A0 + i)}%">${A0 + i}</span>`).join("");
+  const sopra = Math.max(1, livelli.Lavoro.length), sotto = Math.max(1, livelli.Studio.length);
+  const lista = [...v].sort((x, y) => y.a - x.a || x.i - y.i);
+  return `<div class="linea-tempo" style="--sopra:${sopra};--sotto:${sotto}">
+    <div class="asse"><span class="oggi">${T.oggi}</span>${anni}</div>
+    <ol class="punti">${punti}</ol>
+    <div class="punti-piccoli" aria-hidden="true">${v.flatMap((x) => (x.sottovoci || []).map((c) => anno(c.inizio)).filter((a) => a !== null).map((a) => `<i style="--x:${pc(a)}%"></i>`)).join("")}</div>
+    <p class="legenda"><span class="lavoro">${T.lavoro}</span> <span class="studio">${T.studio}</span></p>
+  </div>
+  <ol class="linea-verticale">${lista
+    .map((x) => `<li class="${x.tipo === "Studio" ? "studio" : "lavoro"}">${etichetta(x)}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}</li>`)
+    .join("")}</ol>`;
 }
 
-function chiSono() {
-  const elenco = (tipo, etichetta) => {
-    const v = (chi.percorso || []).filter((x) => x.tipo === tipo);
-    return v.length ? `<h4>${etichetta}</h4><ul class="percorso">${v.map(voce).join("")}</ul>` : "";
-  };
+function paginaChiSono() {
+  const base = "../";
   const c = chi.contatti || {};
-  return `<section id="chi-sono" class="sezione chi-sono">
-  <h2>${esc(chi.titolo)}</h2>
-  ${pieno(chi.foto) ? `<img class="foto" src="${esc(file(chi.foto))}" alt="${esc(sito.nome)}">` : segnaposto(T.foto, "foto")}
-  ${pieno(chi.bio) ? `<p class="bio">${esc(chi.bio)}</p>` : ""}
-  ${pieno(chi.nota_margine) ? `<aside class="nota-margine">${esc(chi.nota_margine)}</aside>` : ""}
-  ${(chi.percorso || []).length ? `<h3>${T.il_mio_percorso}</h3>${elenco("Lavoro", T.lavoro)}${elenco("Studio", T.studio)}` : ""}
-  ${pieno(c.email) || pieno(c.titolo) ? `<div class="scrivimi">
+  return `${testa({ titolo: `${chi.titolo || T.menu_chi_sono} – ${sito.nome}`, descrizione: corto(chi.bio), indirizzo: `${URL_SITO}chi-sono/`, base, immagine: chi.foto })}
+<body class="pagina-chi-sono">
+${menu(base, "chi-sono")}
+<main class="chi-sono">
+  ${pieno(c.email) || pieno(c.titolo) ? `<section class="scrivimi" id="scrivimi">
     ${pieno(c.etichetta) ? `<p class="scrivimi-etichetta">${esc(c.etichetta)}</p>` : ""}
-    ${pieno(c.titolo) ? `<h3>${esc(c.titolo)}</h3>` : ""}
+    ${pieno(c.titolo) ? `<h2>${esc(c.titolo)}</h2>` : ""}
     ${pieno(c.email) ? `<p><a class="email" href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ""}
-  </div>` : ""}
-</section>`;
+  </section>` : ""}
+  <div class="chi-testa">
+    <h1>${esc(chi.titolo)}</h1>
+    ${pieno(chi.foto) ? `<img class="foto" src="${esc(file(chi.foto, base))}" alt="${esc(sito.nome)}">` : segnaposto(T.foto, "foto")}
+    ${pieno(chi.bio) ? `<p class="bio">${esc(chi.bio)}</p>` : ""}
+    ${pieno(chi.nota_margine) ? `<aside class="nota-margine">${esc(chi.nota_margine)}</aside>` : ""}
+  </div>
+  ${(chi.percorso || []).length ? `<section class="percorso"><h2>${T.il_mio_percorso}</h2>${lineaDelTempo(chi.percorso)}</section>` : ""}
+</main>
+</body>
+</html>
+`;
 }
 
 const datiPerBrowser = JSON.stringify({ progetti, filtri: leggi("filtri.json"), lingua: LINGUA }).replace(/</g, "\\u003c");
@@ -166,7 +209,6 @@ ${menu("")}
 <main>
 ${apertura()}
 ${lavori()}
-${chiSono()}
 </main>
 <div class="sovrapposta" id="sovrapposta" hidden>
   <div class="sovrapposta-pannello" role="dialog" aria-modal="true" aria-labelledby="scheda-titolo" tabindex="-1">
@@ -201,6 +243,8 @@ ${scheda(p, base, T, F.temaVersoMacro)}
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "index.html"), home);
+mkdirSync(join(OUT, "chi-sono"), { recursive: true });
+writeFileSync(join(OUT, "chi-sono", "index.html"), paginaChiSono());
 progetti.forEach((p) => {
   mkdirSync(join(OUT, "progetti", p.id), { recursive: true });
   writeFileSync(join(OUT, "progetti", p.id, "index.html"), paginaProgetto(p));
@@ -208,6 +252,7 @@ progetti.forEach((p) => {
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${URL_SITO}</loc></url>
+<url><loc>${URL_SITO}chi-sono/</loc></url>
 ${progetti.map((p) => `<url><loc>${URL_SITO}progetti/${p.id}/</loc></url>`).join("\n")}
 </urlset>
 `);

@@ -231,3 +231,23 @@ piccole imperfezioni.
   passa a tutti, con filtri e ordine. Scegliere un filtro passa a "tutti";
   tornare ai preferiti azzera i filtri. Indirizzo: `?tutti` (o i filtri).
   Il tasto sta a sinistra di "Mappa | Griglia" (che arriva col pezzo 2).
+- "Chi sono" è una pagina a parte (…/chi-sono/), non più in fondo alla pagina
+  principale. In cima "Scrivimi" (etichetta, titolo, email); nel menu di
+  tutte le pagine c'è anche "scrivimi" (porta lì). Poi titolo, foto, bio, nota
+  a margine e "Il mio percorso" come linea del tempo: sul computer una linea
+  orizzontale con un punto per voce (lavoro sopra in nero, studio sotto in
+  blu, etichette a scalini, note al passaggio del cursore); sul telefono linea
+  verticale dal più recente. Ogni voce del percorso ha "inizio" e "fine"
+  (AAAA-MM o AAAA, fine vuota = oggi) che servono solo a posizionare il punto;
+  sul sito si vede "periodo" come l'ha scritto Maria.
+- Studio (date di Maria, 14/12/2026): triennale set 2015 – lug 2018; Higher
+  Diploma in Business (AIT) set 2016 – mag 2017; magistrale set 2018 – mar
+  2020 (110 e lode); Bachelor of Business (Honours) (AIT) set 2018 – mag 2019
+  (Maria aveva scritto "settembre 2019 – maggio 2019": da confermare).
+- Clienti da freelance (VD News, Collater.al, Pulp Podcast) = sottovoci della
+  voce freelance: elencati nell'etichetta e segnati con piccoli cerchi vuoti
+  sulla linea.
+- Caratteri: le prove A Copione / B Rivista / C Archivio non sono piaciute;
+  per ora restano Caslon + Plex Mono, da ripensare più avanti.
+- Collage di oggetti personali (riferimento: sito di Louis Vaquette) previsto
+  in "Chi sono" quando Maria manda le foto degli oggetti.

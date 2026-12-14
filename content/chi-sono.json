@@ -7,14 +7,43 @@
     {
       "tipo": "Lavoro",
       "periodo": "Apr 2025 – oggi",
+      "inizio": "2025-04",
+      "fine": "",
       "ruolo": "Autrice e producer freelance",
       "dove": "",
       "nota": "VD News (apr 2025 – oggi), Collater.al (giu 2025 – dic 2026), Pulp Podcast (set – dic 2025)",
-      "sottovoci": []
+      "sottovoci": [
+        {
+          "periodo": "Apr 2025 – oggi",
+          "inizio": "2025-04",
+          "fine": "",
+          "ruolo": "",
+          "dove": "VD News",
+          "nota": ""
+        },
+        {
+          "periodo": "Giu 2025 – dic 2026",
+          "inizio": "2025-06",
+          "fine": "2026-12",
+          "ruolo": "",
+          "dove": "Collater.al",
+          "nota": ""
+        },
+        {
+          "periodo": "Set – dic 2025",
+          "inizio": "2025-09",
+          "fine": "2025-12",
+          "ruolo": "",
+          "dove": "Pulp Podcast",
+          "nota": ""
+        }
+      ]
     },
     {
       "tipo": "Lavoro",
       "periodo": "2025 – oggi",
+      "inizio": "2025",
+      "fine": "",
       "ruolo": "Socia · Amministrazione e comunicazione",
       "dove": "Ad Astra Dischi",
       "nota": "Etichetta discografica indipendente che accompagna artisti emergenti nella produzione musicale, nello sviluppo creativo e nella comunicazione.",
@@ -23,6 +52,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Gen 2023 – apr 2025",
+      "inizio": "2023-01",
+      "fine": "2025-04",
       "ruolo": "Project Manager",
       "dove": "Factanza Media",
       "nota": "Produzione di podcast, video ed eventi dall'inizio alla fine: dalla strategia e il budget fino al montaggio finale.",
@@ -31,6 +62,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Nov 2022 – gen 2023",
+      "inizio": "2022-11",
+      "fine": "2023-01",
       "ruolo": "Head of Content",
       "dove": "CNC Media",
       "nota": "Piano editoriale, coordinamento del team e testi per i social.",
@@ -39,6 +72,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Ott 2021 – dic 2022",
+      "inizio": "2021-10",
+      "fine": "2022-12",
       "ruolo": "Docente di meccanica",
       "dove": "Scuola superiore",
       "nota": "Spiegare gli ingranaggi agli adolescenti: un ottimo allenamento per qualsiasi riunione di produzione.",
@@ -47,6 +82,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Set 2021 – mag 2022",
+      "inizio": "2021-09",
+      "fine": "2022-05",
       "ruolo": "Social Media Manager",
       "dove": "Torcha",
       "nota": "Piani editoriali su più piattaforme, analisi dei dati e testi per i social.",
@@ -55,6 +92,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Apr – set 2021",
+      "inizio": "2021-04",
+      "fine": "2021-09",
       "ruolo": "Editor",
       "dove": "Computerworld, Quine Business Publisher",
       "nota": "",
@@ -63,6 +102,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Lug 2019 – gen 2020",
+      "inizio": "2019-07",
+      "fine": "2020-01",
       "ruolo": "Consulente ERP (tirocinio)",
       "dove": "Oracle Italia",
       "nota": "",
@@ -71,6 +112,8 @@
     {
       "tipo": "Lavoro",
       "periodo": "Mag – lug 2017",
+      "inizio": "2017-05",
+      "fine": "2017-07",
       "ruolo": "Controllo qualità (tirocinio)",
       "dove": "Gres Panaria Portugal",
       "nota": "",
@@ -79,6 +122,8 @@
     {
       "tipo": "Studio",
       "periodo": "2020 – 2021",
+      "inizio": "2020",
+      "fine": "2021",
       "ruolo": "Master in Content Creation",
       "dove": "24ORE Business School",
       "nota": "Podcast, radio, TV e nuovi media.",
@@ -86,18 +131,43 @@
     },
     {
       "tipo": "Studio",
-      "periodo": "2015 – 2020",
-      "ruolo": "Laurea triennale in Ingegneria della Produzione Industriale\nLaurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica",
+      "periodo": "Set 2018 – mag 2019",
+      "inizio": "2018-09",
+      "fine": "2019-05",
+      "ruolo": "Bachelor of Business (Honours)",
+      "dove": "Athlone Institute of Technology, Irlanda",
+      "nota": "",
+      "sottovoci": []
+    },
+    {
+      "tipo": "Studio",
+      "periodo": "Set 2018 – mar 2020",
+      "inizio": "2018-09",
+      "fine": "2020-03",
+      "ruolo": "Laurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica",
       "dove": "Politecnico di Torino",
       "nota": "110 e lode.",
-      "sottovoci": [
-        {
-          "periodo": "2017 – 2019",
-          "ruolo": "Bachelor of Business (Honours)",
-          "dove": "Athlone Institute of Technology, Irlanda",
-          "nota": ""
-        }
-      ]
+      "sottovoci": []
+    },
+    {
+      "tipo": "Studio",
+      "periodo": "Set 2016 – mag 2017",
+      "inizio": "2016-09",
+      "fine": "2017-05",
+      "ruolo": "Higher Diploma in Business",
+      "dove": "Athlone Institute of Technology, Irlanda",
+      "nota": "",
+      "sottovoci": []
+    },
+    {
+      "tipo": "Studio",
+      "periodo": "Set 2015 – lug 2018",
+      "inizio": "2015-09",
+      "fine": "2018-07",
+      "ruolo": "Laurea triennale in Ingegneria della Produzione Industriale",
+      "dove": "Politecnico di Torino",
+      "nota": "",
+      "sottovoci": []
     }
   ],
   "contatti": {

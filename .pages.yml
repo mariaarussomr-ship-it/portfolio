@@ -146,6 +146,14 @@ content:
           - name: periodo
             label: Periodo
             type: string
+          - name: inizio
+            label: Inizio (per la linea del tempo)
+            type: string
+            description: "AAAA-MM, es. 2023-01 (o solo AAAA). Non si vede: serve a mettere il punto sulla linea."
+          - name: fine
+            label: Fine (vuoto = oggi)
+            type: string
+            description: "AAAA-MM o AAAA. Vuoto se è ancora in corso."
           - name: ruolo
             label: Ruolo
             type: text
@@ -164,6 +172,14 @@ content:
               - name: periodo
                 label: Periodo
                 type: string
+              - name: inizio
+                label: Inizio (per la linea del tempo)
+                type: string
+                description: "AAAA-MM, es. 2023-01 (o solo AAAA). Non si vede: serve a mettere il punto sulla linea."
+              - name: fine
+                label: Fine (vuoto = oggi)
+                type: string
+                description: "AAAA-MM o AAAA. Vuoto se è ancora in corso."
               - name: ruolo
                 label: Ruolo
                 type: string
