@@ -37,7 +37,12 @@ Al momento non ho grandi idee su come renderlo graficamente, ma ti inizio a mand
    una riga su chi sono.
 2. La mia selezione: i progetti con selezione = true, il primo in grande.
 3. Archivio: tutti i progetti con filtri (vedi sotto).
-4. Chi sono: foto, bio, percorso, CV, contatti. (da fare ancora)
+4. Chi sono: testi in contenuti/chi-sono.md → content/chi-sono.json
+   (titolo, bio, nota a margine, foto segnaposto, percorso dal più recente al
+   più vecchio con periodo/ruolo/dove/tipo Lavoro|Studio|Altro/nota, blocco
+   "Scrivimi" con etichetta, titolo, email). Non riscrivere né inventare.
+   Sezioni non ancora fornite (consigli, cose che amo, CV, altri contatti):
+   per ora non crearle.
 Ogni progetto ha la sua pagina: video/immagine, abstract, cosa ho fatto,
 ruoli, partner, riconoscimenti, link. Temi e ruoli cliccabili → tornano
 all'archivio filtrato.
@@ -124,7 +129,8 @@ Non costruire ancora nessuna pagina.
 - Il vecchio sito è in `archivio-desktop/` con i suoi testi in
   `archivio-desktop/content/`; la cartella `media/` resta nella radice ed è
   condivisa. In `.pages.yml` le sue voci si chiamano "(vecchio sito)".
-- Nei testi del vecchio sito ci sono già bio, "Da dove vengo", percorso,
-  contatti (archivio-desktop/content/chi-sono.json) e traduzioni inglesi dei
-  progetti: da riprendere (senza riscriverli) per "Chi sono" e per l'inglese.
-- Da fare più avanti: aggiungere `content/progetti.json` a `.pages.yml`.
+- I testi di "Chi sono" del nuovo sito sono quelli nuovi di Maria
+  (content/chi-sono.json), NON quelli del vecchio sito. Le traduzioni inglesi
+  dei vecchi progetti (archivio-desktop/content/) si potranno valutare per
+  l'inglese, ma i testi italiani sono cambiati.
+- Da fare più avanti: aggiungere `content/progetti.json` e `content/chi-sono.json` a `.pages.yml`.

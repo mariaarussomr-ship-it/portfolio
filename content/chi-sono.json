@@ -1,0 +1,97 @@
+{
+  "titolo": "Chi sono",
+  "bio": "Ciao, sono Maria. Sono autrice e producer: scrivo, dirigo e produco documentari, podcast ed eventi, dalla prima idea confusa al montaggio finale. Mi interessano le storie che hanno un impatto reale: sui diritti, sulla memoria, sulle identità. Ho studiato ingegneria industriale, quindi sotto sotto amo un bel diagramma di Gantt.",
+  "nota_margine": "Ingegnera per formazione, autrice per scelta.",
+  "foto": "",
+  "percorso": [
+    {
+      "periodo": "Apr 2025 – oggi",
+      "ruolo": "Autrice e producer freelance",
+      "dove": "Freelance",
+      "tipo": "Lavoro",
+      "nota": "VD News (apr 2025 – oggi), Collater.al (giu 2025 – dic 2026), Pulp Podcast (set – dic 2025)"
+    },
+    {
+      "periodo": "2025 – oggi",
+      "ruolo": "Socia · Amministrazione e comunicazione",
+      "dove": "Ad Astra Dischi",
+      "tipo": "Lavoro",
+      "nota": "Etichetta discografica indipendente che accompagna artisti emergenti nella produzione musicale, nello sviluppo creativo e nella comunicazione."
+    },
+    {
+      "periodo": "Gen 2023 – apr 2025",
+      "ruolo": "Project Manager",
+      "dove": "Factanza Media",
+      "tipo": "Lavoro",
+      "nota": "Produzione di podcast, video ed eventi dall'inizio alla fine: dalla strategia e il budget fino al montaggio finale."
+    },
+    {
+      "periodo": "Nov 2022 – gen 2023",
+      "ruolo": "Head of Content",
+      "dove": "CNC Media",
+      "tipo": "Lavoro",
+      "nota": "Piano editoriale, coordinamento del team e testi per i social."
+    },
+    {
+      "periodo": "Ott 2021 – dic 2022",
+      "ruolo": "Docente di meccanica",
+      "dove": "Scuola superiore",
+      "tipo": "Altro",
+      "nota": "Spiegare gli ingranaggi agli adolescenti: un ottimo allenamento per qualsiasi riunione di produzione."
+    },
+    {
+      "periodo": "Set 2021 – mag 2022",
+      "ruolo": "Social Media Manager",
+      "dove": "Torcha",
+      "tipo": "Lavoro",
+      "nota": "Piani editoriali su più piattaforme, analisi dei dati e testi per i social."
+    },
+    {
+      "periodo": "Apr – set 2021",
+      "ruolo": "Editor",
+      "dove": "Computerworld, Quine Business Publisher",
+      "tipo": "Lavoro",
+      "nota": ""
+    },
+    {
+      "periodo": "2020 – 2021",
+      "ruolo": "Master in Content Creation",
+      "dove": "24ORE Business School",
+      "tipo": "Studio",
+      "nota": "Podcast, radio, TV e nuovi media."
+    },
+    {
+      "periodo": "Lug 2019 – gen 2020",
+      "ruolo": "Consulente ERP (tirocinio)",
+      "dove": "Oracle Italia",
+      "tipo": "Altro",
+      "nota": ""
+    },
+    {
+      "periodo": "2017 – 2019",
+      "ruolo": "Bachelor of Business (Honours)",
+      "dove": "Athlone Institute of Technology, Irlanda",
+      "tipo": "Studio",
+      "nota": ""
+    },
+    {
+      "periodo": "Mag – lug 2017",
+      "ruolo": "Controllo qualità (tirocinio)",
+      "dove": "Gres Panaria Portugal",
+      "tipo": "Altro",
+      "nota": ""
+    },
+    {
+      "periodo": "2015 – 2020",
+      "ruolo": "Laurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica",
+      "dove": "Politecnico di Torino",
+      "tipo": "Studio",
+      "nota": "110 e lode."
+    }
+  ],
+  "contatti": {
+    "etichetta": "Disponibile per nuovi progetti",
+    "titolo": "Hai una storia da raccontare?",
+    "email": "mariaarusso.mr@gmail.com"
+  }
+}
