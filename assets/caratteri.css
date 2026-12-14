@@ -1,0 +1,6 @@
+/* Caratteri dentro il sito (licenza SIL Open Font License). Reenie Beanie è provvisorio: verrà sostituito dalla calligrafia di Maria. */
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(caratteri/ibm-plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(caratteri/ibm-plex-mono-500.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url(caratteri/libre-caslon-text-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(caratteri/libre-caslon-text-400.woff2) format('woff2')}
+@font-face{font-family:'Reenie Beanie';font-style:normal;font-weight:400;font-display:swap;src:url(caratteri/reenie-beanie-400.woff2) format('woff2')}
