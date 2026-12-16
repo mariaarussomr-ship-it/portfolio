@@ -286,6 +286,9 @@ movimento, niente 3D, non copiarlo).
   Frecce per passare al lavoro precedente/successivo e "prossimo lavoro" in
   fondo (piaciuti). Partner: Maria manderà i LOGHI (da mostrare al posto dei
   nomi). Appunto a mano solo su alcuni lavori, non su tutti (lo sceglie Maria).
+  Link: se sono 5 o più (es. European Dives), vanno sotto "Cosa ho fatto" come
+  elenco numerato piccolo su 4 colonne (1 sul telefono); se sono pochi restano
+  nella colonna di sinistra (scelta B di Maria, "più piccolini").
 - "Cosa faccio" (al posto di "Services"): forse più avanti, per ora no.
 - Prima di costruire: Maria sistema i testi in contenuti/testi-del-sito.docx
   e prepara video e foto.
