@@ -398,3 +398,9 @@ movimento, niente 3D, non copiarlo).
   progetti". Titolo della presentazione più piccolo (max 6rem).
 - Filtro tipologia: Maria lo TIENE nel menu di "Tutti i progetti", anche se
   le file sono già per tipologia (deciso il 16/12/2026).
+- Regola per le clip (Maria, 16/12/2026): tenere soprattutto PERSONE CHE
+  PARLANO, con poche immagini di copertura. Rifatte così: european-dives
+  14,45–21,45; far-from-any-road 10,65–17,65; i-once-dreamed-about-this-boat
+  51,15–57,5; under-pressure 6,65–13,65; piazza-fontana 35,95–42,95;
+  una-prigione-a-cielo-aperto 2–9. Gen Soli, Pulp, Oltre le sbarre già ok;
+  Amal è animazione. I fotogrammi fermi non sono cambiati.
