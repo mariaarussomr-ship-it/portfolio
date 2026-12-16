@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TESTI } from "../assets/testi.mjs";
-import { esc, slug, card, scheda, segnaposto, ordina, preparaFiltri, macroTemi, valori, file, tinta } from "../assets/render.mjs";
+import { esc, slug, card, scheda, segnaposto, ordina, preparaFiltri, macroTemi, valori, file, tinta, perTipologia, giro } from "../assets/render.mjs";
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(RADICE, "_site");
@@ -17,6 +17,8 @@ const sito = leggi("sito.json");
 const chi = leggi("chi-sono.json");
 const F = preparaFiltri(leggi("filtri.json"));
 const progetti = leggi("progetti.json").map((p) => ({ ...p, macro_temi: macroTemi(p, F.temaVersoMacro) }));
+// Ordine delle frecce nelle pagine dei progetti: come "Tutti i progetti".
+const ORDINE_TUTTI = perTipologia(progetti, F.gruppi.find((g) => g.chiave === "tipo").voci);
 
 // Controlli: avvisa se qualcosa nei dati non torna (non blocca il sito).
 const ids = new Set();
@@ -241,7 +243,6 @@ ${lavori()}
 </main>
 <div class="sovrapposta" id="sovrapposta" hidden>
   <div class="sovrapposta-pannello" role="dialog" aria-modal="true" aria-labelledby="scheda-titolo" tabindex="-1">
-    <button type="button" class="chiudi" id="chiudi-scheda">${T.chiudi}</button>
     <article class="scheda" id="scheda-contenuto"></article>
   </div>
 </div>
@@ -258,11 +259,11 @@ function paginaProgetto(p) {
 <body class="pagina-progetto">
 ${menu(base)}
 <main>
-  <p class="torna"><a class="chiudi" href="${base}#lavori">${T.chiudi}</a></p>
   <article class="scheda">
-${scheda(p, base, T, F.temaVersoMacro)}
+${scheda(p, base, T, F.temaVersoMacro, giro(ORDINE_TUTTI, p.id, T.titolo_tutti))}
   </article>
 </main>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches && document.querySelectorAll("video[autoplay]").forEach((v) => (v.removeAttribute("autoplay"), v.pause()));</script>
 </body>
 </html>
 `;

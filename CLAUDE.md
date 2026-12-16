@@ -349,3 +349,21 @@ movimento, niente 3D, non copiarlo).
 - I trailer interi (30–90 MB) NON vanno su GitHub: per la scheda servono i
   link YouTube/Vimeo.
 
+
+## Pezzo 3 (fatto, 16/12/2026)
+- "Tutti i progetti": una fila per tipologia (.fila-tipo > .fila-lavori) che
+  scorre di lato da bordo a bordo, con frecce ← → sul computer (spente agli
+  estremi, nascoste se la fila sta tutta sullo schermo). Filtri e ordine come
+  prima; le file vuote spariscono. Numeri dei riquadri continui (01–28).
+- Scheda (modello B scelto da Maria): barra in alto fissa con "← Chiudi" e
+  "Tutti i progetti · 02 / 28" + frecce (sul telefono solo "02 / 28"); video
+  grande (la clip parte da sola, muta, in loop, con il fotogramma come
+  copertina; il video intero, quando c'è, ha i comandi); a sinistra Tipologia
+  (= dettaglio), Uscita, Ruoli, Temi, Partner, Link se sono meno di 5; a
+  destra titolo, riconoscimenti a mano, abstract, Cosa ho fatto, Link se sono
+  5 o più (elenco numerato, 4 colonne / 2 / 1). In fondo "prossimo lavoro".
+- Frecce: seguono la lista che si sta guardando (preferiti o tutti con i
+  filtri); nelle pagine vere dei progetti l'ordine di "Tutti i progetti".
+  Il giro ricomincia dall'inizio. Le frecce della tastiera funzionano.
+  Passare da un lavoro all'altro non aggiunge voci alla cronologia: "indietro"
+  chiude la scheda.

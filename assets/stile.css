@@ -113,6 +113,24 @@ button.audio:hover { background: none; color: var(--sul-video); }
 }
 .card-fine:hover { background: var(--inchiostro); color: var(--carta); }
 
+/* ---- Tutti i progetti: una fila per tipologia che scorre di lato ----
+   La fila va da bordo a bordo; il primo riquadro resta allineato al titolo. */
+#lavori:not(.solo-preferiti) .griglia { display: block; --bordo: 18px; }
+.fila-tipo + .fila-tipo { margin-top: 48px; }
+.fila-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.griglia .fila-testa .gruppo { margin: 0; }
+.gruppo-n { font: 12px var(--mono); color: var(--grigio); vertical-align: middle; margin-left: 4px; }
+.frecce { display: none; gap: 6px; }
+.frecce button { width: 38px; height: 38px; padding: 0; border-radius: 999px; font-size: 15px; }
+.frecce button:disabled { opacity: .3; cursor: default; }
+.fila-tipo.corta .frecce { visibility: hidden; }
+.fila-lavori {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin: 16px calc(50% - 50vw) 0; padding: 0 var(--bordo) 8px; scroll-padding: 0 var(--bordo);
+}
+.fila-lavori::-webkit-scrollbar { display: none; }
+.fila-lavori .card { flex: none; width: 78vw; scroll-snap-align: start; }
+
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
 .lavori-testa h2 { font-size: clamp(2.6rem, 9vw, 5.5rem); letter-spacing: -.02em; margin: 0; }
@@ -194,29 +212,63 @@ button.audio:hover { background: none; color: var(--sul-video); }
 .card:nth-child(3n + 2) .appunto { transform: rotate(1.5deg); }
 .card-grande .card-titolo { font-size: clamp(1.5rem, 3.4vw, 2.3rem); }
 
-/* ---- Scheda del progetto (pagina vera e scheda sopra la lista) ---- */
-.scheda { max-width: 820px; margin: 0 auto; }
-.scheda-testa { margin: 22px 0 18px; }
-.scheda-testa h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.015em; margin-bottom: .25em; }
-.scheda-meta, .scheda-data { margin: 0; font: 12px/1.6 var(--mono); color: var(--grigio); letter-spacing: .03em; }
-.riconoscimenti { margin: 8px 0 26px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); max-width: 34ch; }
-.abstract { font-size: 1.25rem; line-height: 1.5; }
-.scheda section { margin-top: 30px; padding-top: 10px; border-top: 1px solid var(--matita); }
-.scheda h2 { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--grigio); margin-bottom: 10px; }
+/* ---- Scheda del progetto (pagina vera e scheda sopra la lista) ----
+   In alto "Chiudi" e le frecce; video grande; testi a destra e dati a sinistra
+   (sul telefono una colonna: prima i testi); in fondo "prossimo lavoro". */
+.scheda { max-width: 1180px; margin: 0 auto; }
+.scheda-barra {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 0; margin-bottom: 6px; background: var(--carta);
+}
+.scheda-barra .chiudi { background: var(--carta); }
+.scheda-barra .chiudi:hover { background: var(--inchiostro); color: var(--carta); }
+.scheda-giro { display: flex; align-items: center; gap: 4px; font: 12px var(--mono); color: var(--grigio); }
+.scheda-dove { margin-right: 8px; white-space: nowrap; }
+.scheda-contesto { display: none; }
+.scheda-barra .chiudi { white-space: nowrap; }
+.scheda-giro a { padding: 4px 9px; border-radius: 999px; text-decoration: none; color: var(--inchiostro); font-size: 14px; }
+.scheda-giro a:hover { background: var(--carta-scura); }
+.scheda-corpo { display: flex; flex-direction: column; gap: 34px; margin-top: 26px; }
+.scheda-testo h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); letter-spacing: -.02em; line-height: 1; margin-bottom: .3em; }
+.riconoscimenti { margin: 4px 0 24px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); max-width: 34ch; }
+.abstract { font-size: 1.3rem; line-height: 1.45; }
+.scheda section { margin-top: 28px; }
+.scheda h2, .scheda-dati dt { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--grigio); margin: 0 0 8px; }
 .scheda p { margin: 0 0 10px; }
-.etichette { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px var(--mono); }
-.etichette a { color: var(--penna); text-decoration: underline; }
+.scheda-dati { margin: 0; padding-top: 20px; border-top: 1px solid var(--matita); display: grid; gap: 18px; font: 14px/1.6 var(--mono); }
+.scheda-dati dt { margin-bottom: 3px; }
+.scheda-dati dd { margin: 0; }
+.etichette { list-style: none; padding: 0; margin: 0; }
+.etichette li { display: inline; white-space: nowrap; }
+.etichette li:not(:last-child)::after { content: "\00a0·"; color: var(--grigio); }
+.etichette a { color: var(--penna); text-decoration: none; }
 .etichette a:hover { text-decoration: underline wavy; }
-.link { padding-left: 0; margin: 0; list-style: none; font: 13px/1.9 var(--mono); }
+.link { padding-left: 0; margin: 0; list-style: none; }
 .link a::before { content: "↗ "; color: var(--penna); }
-.torna { margin: 18px 0 0; }
+/* 5 link o più: elenco numerato piccolo (4 colonne sul computer) */
+.link-tanti ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 24px; }
+.link-tanti a { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--carta-scura); text-decoration: none; font-size: 1.05rem; line-height: 1.3; }
+.link-tanti .n { font: 11px var(--mono); color: var(--grigio); }
+.link-tanti .t { flex: 1; }
+.link-tanti .f { color: var(--penna); font-size: 12px; }
+.link-tanti a:hover .t { text-decoration: underline wavy var(--penna) 1px; text-underline-offset: 4px; }
+/* prossimo lavoro */
+.prossimo {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; margin-top: 56px; padding-top: 22px;
+  border-top: 1px solid var(--matita); text-decoration: none;
+}
+.prossimo-et { grid-column: 1 / -1; font: 12px var(--mono); color: var(--grigio); }
+.prossimo-titolo { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
+.prossimo-foto { display: none; }
+.prossimo-freccia { font-size: 1.8rem; transition: transform .3s; }
+.prossimo:hover .prossimo-freccia { transform: translateX(6px); }
+.prossimo:hover .prossimo-titolo { text-decoration: underline wavy var(--penna) 1px; text-underline-offset: 6px; }
 .chiudi { display: inline-block; font: 12px var(--mono); }
-a.chiudi { padding: 6px 12px; border: 1px solid var(--inchiostro); border-radius: 999px; text-decoration: none; }
+a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius: 999px; text-decoration: none; }
+.pagina-progetto main { padding-top: 8px; }
 
 .sovrapposta { position: fixed; inset: 0; z-index: 30; background: var(--carta) var(--grana); overflow-y: auto; overscroll-behavior: contain; }
 .sovrapposta-pannello { padding: 12px 18px 64px; outline: none; }
-.sovrapposta .chiudi { position: sticky; top: 0; z-index: 1; margin-bottom: 12px; background: var(--carta); border-radius: 999px; }
-.sovrapposta .chiudi:hover { background: var(--inchiostro); }
 
 /* ---- Chi sono (pagina a parte) ---- */
 .menu-scrivimi { color: var(--penna); }
@@ -286,7 +338,24 @@ a.chiudi { padding: 6px 12px; border: 1px solid var(--inchiostro); border-radius
   .in-scala .studio .sottovoci { border-left-color: #9fb0ea; }
 }
 
+@media (min-width: 700px) {
+  .scheda-contesto { display: inline; }
+  #lavori:not(.solo-preferiti) .griglia { --bordo: max(32px, calc((100vw - 1320px) / 2 + 32px)); }
+  .fila-lavori .card { width: 44vw; }
+  .link-tanti ol { grid-template-columns: repeat(2, 1fr); }
+}
 @media (min-width: 900px) {
+  .frecce { display: flex; }
+  .fila-lavori .card { width: calc((min(100vw, 1320px) - 64px - 40px) / 3.25); }
+  .scheda-corpo { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 0 64px; margin-top: 40px; }
+  .scheda-dati { grid-column: 1; grid-row: 1; align-self: start; padding-top: 14px; border-top: 0; font-size: 13px; }
+  .scheda-testo { grid-column: 2; }
+  .link-tanti ol { grid-template-columns: repeat(4, 1fr); }
+  .link-tanti a { font-size: .98rem; }
+  .prossimo { grid-template-columns: 1fr auto auto auto; gap: 24px; }
+  .prossimo-et { grid-column: 1; }
+  .prossimo-foto { display: block; position: relative; width: 168px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--raggio); background: var(--carta-scura); }
+  .prossimo-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .solo-preferiti .card { width: min(42vw, calc((100vh - 330px) * 16 / 9)); }
   .card-fine { width: min(30vw, calc((100vh - 330px) * 16 / 9 * .7)); }
   /* la fila va da bordo a bordo dello schermo; i testi restano allineati al resto */
@@ -332,6 +401,6 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
   }
   .filtro + .filtro .voci { left: 12px; }
   .griglia { grid-template-columns: repeat(3, 1fr); }
-  .sovrapposta { background: rgba(29, 27, 23, .35); padding: 36px 20px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .sovrapposta-pannello { background: var(--carta); max-width: 920px; margin: 0 auto; padding: 22px 40px 64px; border-radius: calc(var(--raggio) * 1.5); }
+  .sovrapposta { background: rgba(29, 27, 23, .35); padding: 0 20px 36px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .sovrapposta-pannello { background: var(--carta); max-width: 1240px; margin: 36px auto 0; padding: 18px 48px 56px; border-radius: calc(var(--raggio) * 1.5); }
 }

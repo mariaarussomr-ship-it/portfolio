@@ -1,6 +1,6 @@
 // Filtri dell'archivio, ordine, scheda del progetto sopra la lista, video di apertura.
 import { TESTI } from "./testi.mjs";
-import { slug, card, scheda, ordina, preparaFiltri, valori } from "./render.mjs";
+import { slug, card, scheda, preparaFiltri, valori, perTipologia, giro } from "./render.mjs";
 
 const DATI = JSON.parse(document.getElementById("dati").textContent);
 const T = TESTI[DATI.lingua] || TESTI.it;
@@ -26,6 +26,7 @@ const scelte = Object.fromEntries(F.gruppi.map((g) => [g.chiave, new Set()]));
 const PREFERITI = PROGETTI.filter((p) => p.selezione);
 let verso = "recenti";
 let tutti = false;
+const TIPOLOGIE = F.gruppi.find((g) => g.chiave === "tipo").voci;
 const nAttivi = () => F.gruppi.reduce((n, g) => n + scelte[g.chiave].size, 0);
 
 function leggiIndirizzo() {
@@ -54,15 +55,28 @@ function scriviIndirizzo() {
 const passa = (p, salta) =>
   F.gruppi.every((g) => g.chiave === salta || !scelte[g.chiave].size || valori(p, g.campo).some((v) => scelte[g.chiave].has(slug(v))));
 
+// Lista che si sta guardando (serve alle frecce della scheda aperta).
+let inVista = { lista: PREFERITI, contesto: T.titolo_preferiti };
+
 function aggiorna() {
-  const lista = tutti ? ordina(PROGETTI.filter((p) => passa(p)), verso) : PREFERITI;
-  // "Tutti i progetti": raggruppati per tipologia (ordine di content/filtri.json),
-  // con un titoletto per gruppo; dentro ogni gruppo vale l'ordine scelto.
-  const tipologie = F.gruppi.find((g) => g.chiave === "tipo").voci;
-  if (tutti) lista.sort((a, b) => tipologie.indexOf(a.tipologia) - tipologie.indexOf(b.tipologia)); // sort stabile: tiene l'ordine per data
-  $("#griglia").innerHTML = lista
-    .map((p, i) => `${tutti && p.tipologia !== lista[i - 1]?.tipologia ? `<h3 class="gruppo">${p.tipologia}</h3>` : ""}${card(p, BASE, T, { n: i + 1 })}`)
-    .join("\n") + (tutti ? "" : `<button type="button" class="card-fine" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>`);
+  // "Tutti i progetti": una fila per tipologia (ordine di content/filtri.json)
+  // che scorre di lato; dentro ogni fila vale l'ordine scelto. Le file vuote spariscono.
+  const lista = tutti ? perTipologia(PROGETTI.filter((p) => passa(p)), TIPOLOGIE, verso) : PREFERITI;
+  inVista = { lista, contesto: tutti ? T.titolo_tutti : T.titolo_preferiti };
+  if (tutti) {
+    const file = [];
+    lista.forEach((p, i) => {
+      if (p.tipologia !== lista[i - 1]?.tipologia) file.push({ nome: p.tipologia, card: [] });
+      file.at(-1).card.push(card(p, BASE, T, { n: i + 1 }));
+    });
+    $("#griglia").innerHTML = file
+      .map((f) => `<section class="fila-tipo"><div class="fila-testa"><h3 class="gruppo">${f.nome} <span class="gruppo-n">${f.card.length}</span></h3><span class="frecce"><button type="button" data-scorri="-1" aria-label="${T.indietro}">←</button><button type="button" data-scorri="1" aria-label="${T.avanti}">→</button></span></div><div class="fila-lavori">${f.card.join("\n")}</div></section>`)
+      .join("\n");
+    requestAnimationFrame(() => $$(".fila-lavori").forEach(frecceFila));
+  } else {
+    $("#griglia").innerHTML = lista.map((p, i) => card(p, BASE, T, { n: i + 1 })).join("\n") +
+      `<button type="button" class="card-fine" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>`;
+  }
   $("#titolo-lavori").textContent = tutti ? T.titolo_tutti : T.titolo_preferiti;
   $("#lavori").classList.toggle("solo-preferiti", !tutti);
   const insieme = $("#tasto-insieme");
@@ -152,6 +166,23 @@ document.addEventListener("click", (e) => {
   if (largo.matches && !e.target.closest("#filtri")) menuFiltri.forEach((d) => (d.open = false));
 });
 
+// ---- File per tipologia: frecce per scorrere di lato (spente agli estremi) ----
+function frecceFila(f) {
+  const [indietro, avanti] = $$("[data-scorri]", f.parentElement);
+  const fine = f.scrollWidth - f.clientWidth;
+  indietro.disabled = f.scrollLeft <= 2;
+  avanti.disabled = f.scrollLeft >= fine - 2;
+  f.parentElement.classList.toggle("corta", fine <= 2);
+}
+$("#griglia").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-scorri]");
+  if (!b) return;
+  const f = $(".fila-lavori", b.closest(".fila-tipo"));
+  f.scrollBy({ left: Number(b.dataset.scorri) * f.clientWidth * 0.8, behavior: fermo.matches ? "auto" : "smooth" });
+});
+$("#griglia").addEventListener("scroll", (e) => e.target.classList?.contains("fila-lavori") && frecceFila(e.target), true);
+addEventListener("resize", () => $$(".fila-lavori").forEach(frecceFila));
+
 // ---- Clip nei riquadri ---------------------------------------------------------
 // Sul computer la clip parte passando col cursore; sul telefono si anima il
 // riquadro al centro dello schermo. Con "riduci movimento" restano ferme.
@@ -229,12 +260,18 @@ function zoom(id, cambia) {
   });
 }
 
-function apriScheda(id, nuovaVoce) {
+// Frecce della scheda: la lista che si sta guardando; se il lavoro non c'è
+// (es. aperto da un indirizzo), l'ordine di "Tutti i progetti".
+const navDi = (id) => giro(inVista.lista, id, inVista.contesto) || giro(perTipologia(PROGETTI, TIPOLOGIE), id, T.titolo_tutti);
+
+// voce: "nuova" (apre dalla lista), "sostituisci" (frecce: indietro chiude comunque), false (indietro/avanti del browser)
+function apriScheda(id, voce) {
   const p = PER_ID[id];
   if (!p) return;
   aperto = id;
   const mostra = () => {
-    $("#scheda-contenuto").innerHTML = scheda(p, BASE, T, F.temaVersoMacro);
+    $("#scheda-contenuto").innerHTML = scheda(p, BASE, T, F.temaVersoMacro, navDi(id));
+    if (fermo.matches) $$("#scheda-contenuto video[autoplay]").forEach((v) => v.pause());
     if (sovrapposta.hidden) ultimoFocus = document.activeElement;
     sovrapposta.hidden = false;
     sovrapposta.scrollTop = 0;
@@ -243,7 +280,7 @@ function apriScheda(id, nuovaVoce) {
   };
   sovrapposta.hidden ? zoom(id, mostra) : mostra();
   document.title = `${p.titolo} – ${TITOLO.split(" – ")[0]}`;
-  if (nuovaVoce) storia("pushState", { scheda: id }, "", `${BASE}progetti/${id}/`);
+  if (voce) storia(voce === "nuova" ? "pushState" : "replaceState", { scheda: id }, "", `${BASE}progetti/${id}/`);
 }
 
 function nascondiScheda() {
@@ -263,11 +300,20 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("a.card");
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
   e.preventDefault();
-  apriScheda(a.dataset.id, true);
+  apriScheda(a.dataset.id, "nuova");
 });
-$("#chiudi-scheda").addEventListener("click", chiudiScheda);
 sovrapposta.addEventListener("click", (e) => {
   if (e.target === sovrapposta) return chiudiScheda();
+  const speciale = e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0;
+  if (e.target.closest("[data-chiudi]") && !speciale) {
+    e.preventDefault();
+    return chiudiScheda();
+  }
+  const v = e.target.closest("[data-vai]");
+  if (v && !speciale) {
+    e.preventDefault();
+    return apriScheda(v.dataset.vai, "sostituisci");
+  }
   // Temi e ruoli nella scheda: tornano all'archivio filtrato su quella voce.
   const a = e.target.closest("a[data-filtro]");
   if (!a || e.metaKey || e.ctrlKey) return;
@@ -282,6 +328,12 @@ sovrapposta.addEventListener("click", (e) => {
   $("#lavori").scrollIntoView();
 });
 document.addEventListener("keydown", (e) => {
+  // Frecce della tastiera: lavoro prima/dopo nella scheda aperta.
+  if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !sovrapposta.hidden && !e.target.closest("input, select, textarea")) {
+    const v = $(`#scheda-contenuto .scheda-giro [data-vai]:${e.key === "ArrowLeft" ? "first" : "last"}-of-type`);
+    if (v) apriScheda(v.dataset.vai, "sostituisci");
+    return;
+  }
   if (e.key !== "Escape") return;
   if (!sovrapposta.hidden) chiudiScheda();
   else if (pannello.classList.contains("aperto")) apriPannello(false);

@@ -74,6 +74,9 @@ export const segnaposto = (testo, classe = "") =>
 
 function media(p, T, base) {
   if (pieno(p.video)) return `<video class="media" src="${esc(file(p.video, base))}" controls playsinline preload="metadata"></video>`;
+  // Senza video intero: la clip breve parte da sola, muta, in loop (il fotogramma fa da copertina).
+  if (pieno(p.clip))
+    return `<video class="media" src="${esc(file(p.clip, base))}"${pieno(p.immagine) ? ` poster="${esc(file(p.immagine, base))}"` : ""} autoplay muted loop playsinline aria-label="${esc(p.titolo)}"></video>`;
   if (pieno(p.immagine)) return `<img class="media" src="${esc(file(p.immagine, base))}" alt="${esc(p.titolo)}">`;
   return `<div class="media riserva" style="--tinta:${tinta(p.id)}"></div>`;
 }
@@ -105,34 +108,77 @@ export const linkFiltro = (base, chiave, valore) => `${base}?${chiave}=${encodeU
 
 // Contenuto della pagina di un progetto (uguale nella pagina vera e nella
 // scheda che si apre sopra l'archivio). I campi vuoti non compaiono.
-export function scheda(p, base, T, temaVersoMacro) {
+// Ordine di "Tutti i progetti": per tipologia (ordine dei filtri), dentro ogni
+// gruppo per data. Serve anche alle frecce della scheda.
+export function perTipologia(lista, tipologie, verso = "recenti") {
+  const pos = (p) => (tipologie.includes(p.tipologia) ? tipologie.indexOf(p.tipologia) : tipologie.length);
+  return ordina(lista, verso).sort((a, b) => pos(a) - pos(b)); // sort stabile: tiene l'ordine per data
+}
+
+// Dove sta un lavoro nella lista che si sta guardando: prima, dopo (in giro), numero.
+export function giro(lista, id, contesto) {
+  const i = lista.findIndex((p) => p.id === id);
+  if (i < 0) return null;
+  const n = lista.length;
+  return { prima: lista[(i - 1 + n) % n], dopo: lista[(i + 1) % n], n: i + 1, totale: n, contesto };
+}
+
+const due = (n) => String(n).padStart(2, "0");
+const vai = (base, p) => `${esc(base)}progetti/${esc(p.id)}/`;
+
+// Scheda del lavoro (pagina vera e scheda sopra la lista). In alto "Chiudi" e le
+// frecce; poi il video grande; a sinistra i dati, a destra titolo e testi; in
+// fondo "prossimo lavoro". I link: pochi a sinistra, 5 o più sotto "Cosa ho fatto".
+export function scheda(p, base, T, temaVersoMacro, nav = null) {
   const r = [];
+  const link = (p.link || []).filter((l) => l && pieno(l.url));
+  const tanti = link.length >= 5;
+  const frecce =
+    nav && nav.totale > 1
+      ? `<nav class="scheda-giro" aria-label="${esc(T.altri_lavori)}"><span class="scheda-dove"><span class="scheda-contesto">${esc(nav.contesto)} · </span>${due(nav.n)} / ${due(nav.totale)}</span>
+      <a href="${vai(base, nav.prima)}" data-vai="${esc(nav.prima.id)}" aria-label="${esc(T.lavoro_prima(nav.prima.titolo))}">←</a>
+      <a href="${vai(base, nav.dopo)}" data-vai="${esc(nav.dopo.id)}" aria-label="${esc(T.lavoro_dopo(nav.dopo.titolo))}">→</a></nav>`
+      : "";
+  r.push(`<div class="scheda-barra"><a class="chiudi" href="${esc(base)}#lavori" data-chiudi>← ${esc(T.chiudi)}</a>${frecce}</div>`);
   r.push(`<div class="scheda-media">${media(p, T, base)}</div>`);
-  r.push(`<header class="scheda-testa">
-    <h1 id="scheda-titolo">${esc(p.titolo)}</h1>
-    ${pieno(sottotitolo(p)) ? `<p class="scheda-meta">${esc(sottotitolo(p))}</p>` : ""}
-    ${pieno(p.data_testo) ? `<p class="scheda-data">${esc(p.data_testo)}</p>` : ""}
-  </header>`);
-  if (pieno(p.riconoscimenti)) r.push(`<p class="riconoscimenti mano">${esc(p.riconoscimenti)}</p>`);
-  if (pieno(p.abstract)) r.push(`<p class="abstract">${esc(p.abstract)}</p>`);
-  if (pieno(p.cosa_ho_fatto)) r.push(`<section><h2>${esc(T.cosa_ho_fatto)}</h2><p>${esc(p.cosa_ho_fatto)}</p></section>`);
+
+  const testo = [];
+  testo.push(`<h1 id="scheda-titolo">${esc(p.titolo)}</h1>`);
+  if (pieno(p.riconoscimenti)) testo.push(`<p class="riconoscimenti mano">${esc(p.riconoscimenti)}</p>`);
+  if (pieno(p.abstract)) testo.push(`<p class="abstract">${esc(p.abstract)}</p>`);
+  if (pieno(p.cosa_ho_fatto)) testo.push(`<section><h2>${esc(T.cosa_ho_fatto)}</h2><p>${esc(p.cosa_ho_fatto)}</p></section>`);
+  if (tanti)
+    testo.push(`<section class="link-tanti"><h2>${esc(T.link)} · ${link.length}</h2><ol>${link
+      .map((l, i) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span class="n">${due(i + 1)}</span><span class="t">${esc(l.testo || l.url)}</span><span class="f" aria-hidden="true">↗</span></a></li>`)
+      .join("")}</ol></section>`);
+
+  const dati = [];
+  const dato = (titolo, html) => dati.push(`<div><dt>${esc(titolo)}</dt><dd>${html}</dd></div>`);
+  if (pieno(sottotitolo(p))) dato(T.tipologia, esc(sottotitolo(p)));
+  if (pieno(p.data_testo)) dato(T.uscita, esc(p.data_testo));
   // Ruoli: solo il testo. Le famiglie di ruolo stanno solo nei filtri (deciso da Maria).
-  if (pieno(p.ruoli)) r.push(`<section><h2>${esc(T.ruoli)}</h2><p>${p.ruoli.map(esc).join(" · ")}</p></section>`);
-  if (pieno(p.temi)) {
-    r.push(`<section><h2>${esc(T.temi)}</h2><ul class="etichette">${p.temi
+  if (pieno(p.ruoli)) dato(T.ruoli, p.ruoli.map(esc).join(" · "));
+  if (pieno(p.temi))
+    dato(T.temi, `<ul class="etichette">${p.temi
       .map((t) => {
         const m = temaVersoMacro[t];
         return m
           ? `<li><a href="${esc(linkFiltro(base, "tema", m))}" data-filtro="tema" data-valore="${esc(slug(m))}">${esc(t)}</a></li>`
           : `<li><span>${esc(t)}</span></li>`;
       })
-      .join("")}</ul></section>`);
+      .join(" ")}</ul>`);
+  if (pieno(p.partner)) dato(T.partner, p.partner.map(esc).join(" · "));
+  if (link.length && !tanti)
+    dato(T.link, `<ul class="link">${link.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.testo || l.url)}</a></li>`).join("")}</ul>`);
+
+  r.push(`<div class="scheda-corpo"><div class="scheda-testo">${testo.join("\n")}</div>${dati.length ? `<dl class="scheda-dati">${dati.join("")}</dl>` : ""}</div>`);
+
+  if (nav && nav.totale > 1) {
+    const d = nav.dopo;
+    const foto = pieno(d.immagine)
+      ? `<img src="${esc(file(d.immagine, base))}" alt="" loading="lazy">`
+      : `<span class="riserva" style="--tinta:${tinta(d.id)}"></span>`;
+    r.push(`<a class="prossimo" href="${vai(base, d)}" data-vai="${esc(d.id)}"><span class="prossimo-et">${esc(T.prossimo_lavoro)}</span><span class="prossimo-titolo">${esc(d.titolo)}</span><span class="prossimo-foto">${foto}</span><span class="prossimo-freccia" aria-hidden="true">→</span></a>`);
   }
-  if (pieno(p.partner)) r.push(`<section><h2>${esc(T.partner)}</h2><p>${p.partner.map(esc).join(" · ")}</p></section>`);
-  const link = (p.link || []).filter((l) => l && pieno(l.url));
-  if (link.length)
-    r.push(`<section><h2>${esc(T.link)}</h2><ul class="link">${link
-      .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.testo || l.url)}</a></li>`)
-      .join("")}</ul></section>`);
   return r.join("\n");
 }
