@@ -396,3 +396,5 @@ movimento, niente 3D, non copiarlo).
 - Filtri (16/12/2026, Maria): nei preferiti non si vedono (sono solo 7), né
   la riga dei filtri né il tasto "Filtra" del telefono; restano in "Tutti i
   progetti". Titolo della presentazione più piccolo (max 6rem).
+- Filtro tipologia: Maria lo TIENE nel menu di "Tutti i progetti", anche se
+  le file sono già per tipologia (deciso il 16/12/2026).
