@@ -261,8 +261,8 @@ const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito
 ${menu("")}
 <main>
 ${apertura()}
-${presentazione()}
 ${passaggio()}
+${presentazione()}
 ${lavori()}
 </main>
 <div class="sovrapposta" id="sovrapposta" hidden>

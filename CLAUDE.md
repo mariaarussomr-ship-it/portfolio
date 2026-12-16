@@ -379,7 +379,7 @@ movimento, niente 3D, non copiarlo).
   segnaposto per Maria, "autrice e producer" in basso a sinistra. Quando
   arriva il video si usa ancora il vecchio schema a tutto schermo: da
   ripensare con Maria (foto/video fino alle spalle al posto della sagoma).
-- Presentazione (#presentazione) tra apertura e passaggio: titolo grande,
+- Presentazione (#presentazione) tra passaggio e lavori (spostata da Maria): titolo grande,
   breve bio, tasto "Scrivimi". Campi presentazione_titolo e
   presentazione_testo in sito.json (per ora lorem ipsum, da sostituire con
   il testo di Maria: i suoi ruoli e cosa aspettarsi da lei).
