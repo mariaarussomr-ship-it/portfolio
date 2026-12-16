@@ -32,7 +32,7 @@
           giu = y + li.offsetHeight;
           fondo = Math.max(fondo, giu);
           // filo: dalla cima della barra al primo rigo del testo
-          const barra = lt.querySelector(`.barra[data-n="${li.dataset.n}"]`).getBoundingClientRect();
+          const barra = lt.querySelector(`.tratto[data-n="${li.dataset.n}"]`).getBoundingClientRect();
           const testo = li.getBoundingClientRect();
           const x1 = (lato === "lavoro" ? barra.left : barra.right) - box.left;
           const x2 = (lato === "lavoro" ? testo.right + 8 : testo.left - 8) - box.left;

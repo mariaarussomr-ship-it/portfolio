@@ -19,7 +19,10 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fila { transform: none !important; }
+}
 body {
   margin: 0; font: 17px/1.55 var(--serif); color: var(--inchiostro);
   background: var(--carta);
@@ -83,6 +86,32 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
   color: var(--penna-chiara); font-size: 2rem; transform: rotate(-3deg);
 }
 button.audio:hover { background: none; color: var(--sul-video); }
+
+/* ---- Passaggio: due file dritte di fotogrammi che scorrono di lato ---- */
+.passaggio { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; display: grid; gap: 14px; padding: 56px 0 0; }
+.fila { display: flex; gap: 14px; width: max-content; will-change: transform; }
+.fila:nth-child(2) { margin-left: -40vw; }
+.tessera { position: relative; flex: none; height: clamp(90px, 15vw, 210px); aspect-ratio: 16 / 9; border-radius: var(--raggio); overflow: hidden; background: var(--carta-scura); }
+.tessera > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- I miei preferiti: una fila orizzontale ----
+   Telefono: si scorre col dito. Computer: la fila resta ferma sullo schermo
+   e scorre di lato mentre si scende (classe fila-scorre, da archivio.js). */
+.solo-preferiti .conteggio { display: none; }
+.solo-preferiti .barra { margin: 0; }
+.solo-preferiti .griglia {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 22px -18px 0; padding: 0 18px 14px; scroll-padding: 0 18px;
+}
+.solo-preferiti .griglia::-webkit-scrollbar { display: none; }
+.solo-preferiti .card { flex: none; width: 80vw; scroll-snap-align: start; }
+.card-fine {
+  flex: none; width: 62vw; aspect-ratio: 16 / 9; align-self: flex-start; scroll-snap-align: start;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 20px;
+  border: 1px solid var(--inchiostro); border-radius: var(--raggio); background: none; color: var(--inchiostro);
+  font: clamp(1.4rem, 3vw, 2.2rem)/1.1 var(--serif); text-align: left;
+}
+.card-fine:hover { background: var(--inchiostro); color: var(--carta); }
 
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
@@ -240,10 +269,10 @@ a.chiudi { padding: 6px 12px; border: 1px solid var(--inchiostro); border-radius
   .in-scala .asse, .in-scala .barre, .in-scala .fili { display: block; }
   .in-scala .asse span { position: absolute; left: 50%; top: var(--y); transform: translate(-50%, -50%); font: 11px var(--mono); color: var(--grigio); background: var(--carta); padding: 2px 4px; z-index: 1; }
   .in-scala .asse .oggi { color: var(--inchiostro); transform: translate(-50%, -100%); }
-  .barra { position: absolute; top: var(--y); height: var(--h); width: 4px; border-radius: 2px; background: var(--inchiostro); }
-  .barra.lavoro { right: calc(50% + 24px + var(--c) * 8px); }
-  .barra.studio { left: calc(50% + 24px + var(--c) * 8px); background: var(--penna); }
-  .barra.in-corso { background: linear-gradient(to top, var(--inchiostro) 75%, transparent); }
+  .tratto { position: absolute; top: var(--y); height: var(--h); width: 4px; border-radius: 2px; background: var(--inchiostro); }
+  .tratto.lavoro { right: calc(50% + 24px + var(--c) * 8px); }
+  .tratto.studio { left: calc(50% + 24px + var(--c) * 8px); background: var(--penna); }
+  .tratto.in-corso { background: linear-gradient(to top, var(--inchiostro) 75%, transparent); }
   .fili { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .fili path { fill: none; stroke: var(--matita); stroke-width: 1; stroke-dasharray: 2 3; }
   .fili path.studio { stroke: #9fb0ea; }
@@ -257,6 +286,18 @@ a.chiudi { padding: 6px 12px; border: 1px solid var(--inchiostro); border-radius
   .in-scala .studio .sottovoci { border-left-color: #9fb0ea; }
 }
 
+@media (min-width: 900px) {
+  .solo-preferiti .card { width: min(42vw, calc((100vh - 330px) * 16 / 9)); }
+  .card-fine { width: min(30vw, calc((100vh - 330px) * 16 / 9 * .7)); }
+  /* la fila va da bordo a bordo dello schermo; i testi restano allineati al resto */
+  .fila-scorre .lavori-dentro {
+    position: sticky; top: 0; height: 100vh; overflow-x: clip;
+    width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(18px, calc((100vw - 1284px) / 2));
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .fila-scorre .griglia { overflow: visible; scroll-snap-type: none; will-change: transform; }
+}
+
 /* ---- Effetto zoom (View Transitions): il riquadro diventa la scheda, il resto si sfoca ---- */
 ::view-transition-group(zoom) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 html.zooma::view-transition-old(root) { animation: .45s ease both sfoca; }
@@ -268,8 +309,6 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
 @media (min-width: 700px) {
   main, .testata { padding-left: 32px; padding-right: 32px; }
   .griglia { grid-template-columns: repeat(2, 1fr); }
-  .solo-preferiti .card-grande { grid-column: 1 / -1; }
-  .solo-preferiti .card-grande .card-media { aspect-ratio: auto; height: min(56vw, 58vh); }
   .chi-testa { display: grid; grid-template-columns: 340px 1fr; gap: 0 48px; align-items: start; }
   .chi-testa h1 { grid-column: 1 / -1; }
   .chi-testa > .foto { grid-row: span 2; }

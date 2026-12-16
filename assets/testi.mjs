@@ -10,6 +10,8 @@ export const TESTI = {
     titolo_archivio: "Archivio",
     menu_lavori: "Lavori",
     titolo_lavori: "Lavori",
+    titolo_preferiti: "I miei preferiti",
+    titolo_tutti: "Tutti i progetti",
     vedi_tutti: () => "Guarda tutti i progetti",
     vedi_preferiti: () => "Torna ai miei preferiti",
     n_preferiti: (n) => `I miei ${n} preferiti`,

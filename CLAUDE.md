@@ -325,8 +325,18 @@ movimento, niente 3D, non copiarlo).
   il video solo nella pagina principale. Campi nuovi in sito.json:
   "video_verticale" (telefono in verticale) e "saluto_nel_video" (se il saluto
   è già nel video, sul sito resta nascosto ma leggibile da Google).
-- Prossimi: pezzo 2 (file di fotogrammi + preferiti in fila orizzontale),
-  pezzo 3 (tutti i progetti a file per tipologia + scheda con frecce).
+- Prossimo: pezzo 3 (tutti i progetti a file per tipologia + scheda con frecce).
+
+## Pezzo 2 (fatto, 16/12/2026)
+- "Passaggio" (#passaggio, decorativo): due file dritte di fotogrammi (prima i
+  progetti con immagine) che scorrono di lato in versi opposti mentre si scende.
+- "I miei preferiti" (titolo che diventa "Tutti i progetti"): fila
+  orizzontale. Computer: classe fila-scorre, .lavori-dentro resta ferma
+  (sticky) e la fila scorre di lato con lo scorrimento (sezione alta
+  100vh + 0,7 × lunghezza della fila). Telefono e "riduci movimento": si
+  scorre col dito. Ultimo riquadro: "Guarda tutti i progetti →".
+- La barretta della linea del tempo si chiama .tratto (prima .barra, che
+  si scontrava con la barra dei filtri).
 
 ## Immagini e clip dei progetti (16/12/2026)
 - Decisione di Maria: niente locandine né titoli scritti nei riquadri; un

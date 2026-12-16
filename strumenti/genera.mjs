@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TESTI } from "../assets/testi.mjs";
-import { esc, slug, card, scheda, segnaposto, ordina, preparaFiltri, macroTemi, valori, file } from "../assets/render.mjs";
+import { esc, slug, card, scheda, segnaposto, ordina, preparaFiltri, macroTemi, valori, file, tinta } from "../assets/render.mjs";
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(RADICE, "_site");
@@ -82,8 +82,25 @@ function apertura() {
 </section>`;
 }
 
-// Galleria unica dei lavori: all'inizio i preferiti (selezione = true, il primo
-// in grande), un tasto passa a tutti i progetti con filtri e ordine.
+// Passaggio tra l'apertura e i lavori: due file dritte di fotogrammi che
+// scorrono di lato in versi opposti mentre si scende (assets/archivio.js).
+// Solo decorative: i lavori veri sono subito sotto.
+function passaggio() {
+  const tessera = (p) => `<span class="tessera">${pieno(p.immagine) ? `<img src="${esc(file(p.immagine))}" alt="" loading="lazy">` : `<span class="riserva" style="--tinta:${tinta(p.id)}"></span>`}</span>`;
+  // Prima quelli con l'immagine, così si vedono di più; poi gli altri.
+  const tutti = [...progetti.filter((p) => pieno(p.immagine)), ...progetti.filter((p) => !pieno(p.immagine))];
+  const fila = (lista) => `<div class="fila">${[...lista, ...lista].map(tessera).join("")}</div>`;
+  return `<section class="passaggio" id="passaggio" aria-hidden="true">
+  ${fila(tutti.filter((_, i) => i % 2 === 0))}
+  ${fila(tutti.filter((_, i) => i % 2 === 1))}
+</section>`;
+}
+
+// Galleria unica dei lavori: all'inizio i preferiti (selezione = true) in una
+// fila orizzontale (sul computer scorre di lato mentre si scende, sul telefono
+// col dito), poi il tasto per vedere tutti i progetti con filtri e ordine.
+const fineFila = () => `<button type="button" class="card-fine" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>`;
+
 function lavori() {
   const sel = progetti.filter((p) => p.selezione);
   const gruppi = F.gruppi
@@ -98,8 +115,9 @@ function lavori() {
     </div></details>`)
     .join("\n");
   return `<section id="lavori" class="sezione lavori solo-preferiti">
+  <div class="lavori-dentro">
   <div class="lavori-testa">
-    <h2>${T.titolo_lavori}</h2>
+    <h2 id="titolo-lavori">${T.titolo_preferiti}</h2>
     <button type="button" class="tasto-insieme" id="tasto-insieme" aria-pressed="false">${T.vedi_tutti(progetti.length)}</button>
   </div>
   <div class="pannello-filtri" id="pannello-filtri" aria-label="${T.filtra}">
@@ -119,7 +137,9 @@ function lavori() {
     </label>
   </div>
   <div class="griglia" id="griglia">
-    ${sel.map((p, i) => card(p, "", T, { grande: i === 0, n: i + 1 })).join("\n")}
+    ${sel.map((p, i) => card(p, "", T, { n: i + 1 })).join("\n")}
+    ${fineFila()}
+  </div>
   </div>
   <div class="vuoto" id="vuoto" hidden>
     <p>${T.nessun_risultato}</p>
@@ -171,7 +191,7 @@ function lineaDelTempo(voci) {
       <span class="pe">${esc(x.periodo)}</span><span class="durata" style="--d:${Math.max(0.15, x.f - x.a).toFixed(2)}"></span>
       <span class="ru">${String(x.ruolo || "").split("\n").map(esc).join("<br>")}</span>${pieno(x.dove) ? `<span class="do">${esc(x.dove)}</span>` : ""}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}${sotto(x)}
     </span></li>`).join("");
-  const barre = v.map((x, n) => `<i class="barra ${classe(x)}" data-n="${n}" style="--y:${px(x.f)}px;--h:${Math.max(6, px(x.a) - px(x.f))}px;--c:${x.corsia}"></i>`).join("");
+  const barre = v.map((x, n) => `<i class="tratto ${classe(x)}" data-n="${n}" style="--y:${px(x.f)}px;--h:${Math.max(6, px(x.a) - px(x.f))}px;--c:${x.corsia}"></i>`).join("");
   const anni = Array.from({ length: Math.floor(OGGI) - A0 + 1 }, (_, k) => A0 + k)
     .map((a) => `<span style="--y:${px(a)}px">${a}</span>`).join("");
   return `<p class="percorso-testa"><span class="lavoro">${T.lavoro}</span><span class="studio">${T.studio}</span></p>
@@ -216,6 +236,7 @@ const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito
 ${menu("")}
 <main>
 ${apertura()}
+${passaggio()}
 ${lavori()}
 </main>
 <div class="sovrapposta" id="sovrapposta" hidden>

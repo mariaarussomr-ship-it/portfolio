@@ -61,13 +61,15 @@ function aggiorna() {
   const tipologie = F.gruppi.find((g) => g.chiave === "tipo").voci;
   if (tutti) lista.sort((a, b) => tipologie.indexOf(a.tipologia) - tipologie.indexOf(b.tipologia)); // sort stabile: tiene l'ordine per data
   $("#griglia").innerHTML = lista
-    .map((p, i) => `${tutti && p.tipologia !== lista[i - 1]?.tipologia ? `<h3 class="gruppo">${p.tipologia}</h3>` : ""}${card(p, BASE, T, { grande: !tutti && i === 0, n: i + 1 })}`)
-    .join("\n");
+    .map((p, i) => `${tutti && p.tipologia !== lista[i - 1]?.tipologia ? `<h3 class="gruppo">${p.tipologia}</h3>` : ""}${card(p, BASE, T, { n: i + 1 })}`)
+    .join("\n") + (tutti ? "" : `<button type="button" class="card-fine" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>`);
+  $("#titolo-lavori").textContent = tutti ? T.titolo_tutti : T.titolo_preferiti;
   $("#lavori").classList.toggle("solo-preferiti", !tutti);
   const insieme = $("#tasto-insieme");
   insieme.textContent = tutti ? T.vedi_preferiti(PREFERITI.length) : T.vedi_tutti(PROGETTI.length);
   insieme.setAttribute("aria-pressed", tutti);
   insieme.hidden = !PREFERITI.length;
+  requestAnimationFrame(() => misura());
   $("#vuoto").hidden = lista.length > 0;
   $("#conteggio").textContent = tutti ? T.n_progetti(lista.length) : T.n_preferiti(lista.length);
   $$(".mostra").forEach((b) => (b.textContent = T.mostra(tutti ? lista.length : PROGETTI.filter((p) => passa(p)).length)));
@@ -120,13 +122,18 @@ $("#ordina").addEventListener("change", (e) => {
 });
 $$("[data-azzera]").forEach((b) => b.addEventListener("click", azzera));
 // Preferiti ⇄ tutti. Tornando ai preferiti i filtri si azzerano.
-$("#tasto-insieme").addEventListener("click", () => {
+function cambiaInsieme() {
   tutti = !tutti;
   if (!tutti) F.gruppi.forEach((g) => scelte[g.chiave].clear());
   scriviIndirizzo();
   aggiorna();
   const s = $("#lavori");
   if (s.getBoundingClientRect().top < 0) s.scrollIntoView();
+}
+$("#tasto-insieme").addEventListener("click", cambiaInsieme);
+// L'ultimo riquadro della fila dei preferiti: "Guarda tutti i progetti".
+$("#griglia").addEventListener("click", (e) => {
+  if (e.target.closest("[data-tutti]")) cambiaInsieme();
 });
 
 // Sul computer i filtri sono tre menu piccoli: se ne apre uno alla volta.
@@ -300,6 +307,52 @@ if (video) {
   video.addEventListener("click", audio);
   bottone.addEventListener("click", audio);
 }
+
+// ---- Movimento legato allo scorrimento ---------------------------------------
+// 1) Passaggio: le due file di fotogrammi scorrono di lato in versi opposti.
+// 2) Preferiti (solo computer): la sezione diventa alta quanto serve e la fila
+//    resta ferma sullo schermo mentre scorre di lato; finita la fila si va avanti.
+// Chi ha chiesto "riduci movimento" vede tutto fermo (e i preferiti si scorrono
+// di lato come sul telefono).
+const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+const computer = matchMedia("(min-width: 900px)");
+const passaggioSez = $("#passaggio");
+const fileFoto = passaggioSez ? $$(".fila", passaggioSez) : [];
+const lavoriSez = $("#lavori");
+const griglia = $("#griglia");
+function muovi() {
+  const vh = innerHeight;
+  if (passaggioSez && !calmo.matches) {
+    const r = passaggioSez.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); // 0 quando entra dal basso, 1 quando esce in alto
+    fileFoto.forEach((f, i) => {
+      f.style.transform = `translateX(${(i % 2 ? 1 : -1) * (p - 0.5) * 0.5 * innerWidth}px)`;
+    });
+  }
+  if (lavoriSez.classList.contains("fila-scorre")) {
+    const r = lavoriSez.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    griglia.style.transform = `translateX(${-p * (griglia.scrollWidth - griglia.clientWidth)}px)`;
+  }
+}
+function misura() {
+  const attivo = !tutti && computer.matches && !calmo.matches;
+  lavoriSez.classList.toggle("fila-scorre", attivo);
+  griglia.style.transform = "";
+  lavoriSez.style.height = attivo ? `${innerHeight + 0.7 * Math.max(0, griglia.scrollWidth - griglia.clientWidth)}px` : "";
+  muovi();
+}
+let inAttesa = false;
+addEventListener("scroll", () => {
+  if (inAttesa) return;
+  inAttesa = true;
+  requestAnimationFrame(() => {
+    inAttesa = false;
+    muovi();
+  });
+}, { passive: true });
+addEventListener("resize", misura);
+[calmo, computer].forEach((m) => m.addEventListener("change", misura));
 
 leggiIndirizzo();
 aggiorna();

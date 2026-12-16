@@ -83,7 +83,7 @@ const sottotitolo = (p) => (pieno(p.dettaglio) ? p.dettaglio : p.tipologia);
 
 // Colore di riserva per i riquadri senza immagine: sempre uguale per lo stesso progetto.
 const TINTE = ["#6b7a8f", "#8a6f5a", "#5f7a63", "#9a8a6a", "#7a5f6e", "#4f6470", "#a07858", "#6e6a5e"];
-const tinta = (id) => TINTE[[...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % TINTE.length];
+export const tinta = (id) => TINTE[[...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % TINTE.length];
 
 // Riquadro nella galleria dei lavori: immagine o colore di riserva,
 // clip che si anima (se c'è), numero, titolo, data, appunto a mano.
