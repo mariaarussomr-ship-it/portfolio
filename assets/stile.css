@@ -193,59 +193,44 @@ a.chiudi { padding: 6px 10px; border: 1px solid var(--inchiostro); text-decorati
 .do { font-style: italic; color: var(--grigio); font-size: .85em; }
 .no { color: var(--grigio); font-size: .85em; margin-top: 4px; }
 .studio .ru { color: var(--penna); }
-.clienti { display: flex; flex-direction: column; margin-top: 5px; padding-left: 10px; border-left: 1px solid var(--matita); font-size: .85em; }
-.clienti > span { margin-bottom: 3px; }
-.clienti .tit { font-style: italic; }
-.clienti .pe { display: block; margin: 0; }
+.sottovoci { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding-left: 10px; border-left: 1px solid var(--matita); font-size: .85em; }
+.sottovoci .tit { font-size: 1.45rem; }
+.sottovoci .pe { margin: 0; }
 
-/* Telefono: linea verticale, dal più recente */
-.linea-tempo { display: none; }
-.linea-verticale { list-style: none; margin: 18px 0 0; padding: 0 0 0 22px; border-left: 1.5px solid var(--inchiostro); }
-.linea-verticale li { position: relative; display: flex; flex-direction: column; padding: 0 0 24px; }
-.linea-verticale li::before { content: ""; position: absolute; left: -28px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--inchiostro); }
-.linea-verticale li.studio::before { background: var(--penna); }
+/* Il mio percorso: una lista verticale dal più recente.
+   Telefono: una colonna con la linea a sinistra. */
+.percorso-testa { display: none; }
+.linea-tempo { list-style: none; margin: 18px 0 0; padding: 0 0 0 22px; border-left: 1.5px solid var(--inchiostro); }
+.linea-tempo li { position: relative; padding: 0 0 28px; }
+.linea-tempo li:not(.oggi)::before { content: ""; position: absolute; left: -28px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--inchiostro); }
+.linea-tempo li.studio::before { background: var(--penna); }
+.linea-tempo .oggi { font: 11px var(--mono); padding-bottom: 18px; }
+.linea-tempo .anno { display: none; }
+.tappa { display: flex; flex-direction: column; max-width: 420px; }
+.studio .do, .studio .pe { color: #6a7fd0; }
+.durata { display: block; height: 3px; width: calc(var(--d) * 44px); max-width: 100%; margin: 4px 0 7px; border-radius: 2px; background: var(--inchiostro); }
+.studio .durata { background: var(--penna); }
+.durata.in-corso { background: linear-gradient(90deg, var(--inchiostro) 60%, transparent); }
 
-/* Computer: una linea orizzontale, lavoro sopra e studio sotto */
+/* Computer: lavoro a sinistra, studio a destra, anni sulla linea in mezzo */
 @media (min-width: 900px) {
-  .linea-verticale { display: none; }
-  .linea-tempo {
-    --h: 112px; --hs: 136px; --cima: calc(var(--sopra) * var(--h) + 10px);
-    display: block; position: relative; container-type: inline-size;
-    margin: 10px 70px 0 0; padding: var(--cima) 0 calc(var(--sotto) * var(--hs) + 150px); font-size: 14px;
-  }
-  .asse { position: relative; border-top: 1.5px solid var(--inchiostro); }
-  .asse span { position: absolute; left: var(--x); top: 8px; transform: translateX(-50%); font: 11px var(--mono); color: var(--grigio); }
-  .asse .oggi { left: auto; right: -6px; top: -9px; transform: translateX(100%); color: var(--inchiostro); }
-  .punti { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: var(--cima); }
-  .punto { position: absolute; left: var(--x); top: 0; width: 0; }
-  .punto::before { content: ""; position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--inchiostro); z-index: 1; }
-  .punto.studio::before { background: var(--penna); }
-  .punto::after { content: ""; position: absolute; left: 0; border-left: 1px dashed var(--matita); }
-  .punto.lavoro::after { bottom: 0; height: calc((var(--l) - 1) * var(--h) + 16px); }
-  .punto.studio::after { top: 0; height: calc((var(--l) - 1) * var(--hs) + 30px); }
-  .punto .et {
-    position: absolute; left: 0; width: 14cqw; display: flex; flex-direction: column;
-    padding: 2px 0 5px 8px; border-left: 1px dashed var(--matita); background: var(--carta) var(--grana) fixed; background-size: 160px;
-  }
-  .punto.lavoro .et { bottom: calc((var(--l) - 1) * var(--h) + 16px); }
-  .punto.studio .et { top: calc((var(--l) - 1) * var(--hs) + 30px); }
-  /* durata: una barretta da inizio a fine, sotto l'etichetta (sopra per lo studio) */
-  .durata { position: absolute; z-index: 1; left: 0; width: max(4px, calc(var(--d) * 1cqw)); height: 3px; background: var(--inchiostro); }
-  .studio .durata { background: var(--penna); }
-  .lavoro .durata { bottom: calc((var(--l) - 1) * var(--h) + 15px); }
-  .studio .durata { top: calc((var(--l) - 1) * var(--hs) + 27px); }
-  .in-corso .durata { background: linear-gradient(90deg, var(--inchiostro) 70%, transparent); }
-  .studio.in-corso .durata { background: linear-gradient(90deg, var(--penna) 70%, transparent); }
-  .punto .no { display: none; }
-  .punto[tabindex] { cursor: help; }
-  .punto[tabindex]:hover, .punto[tabindex]:focus-visible { z-index: 2; outline: none; }
-  .punto[tabindex]:hover .no, .punto[tabindex]:focus-visible .no { display: block; }
-  .punto[tabindex]:hover .et, .punto[tabindex]:focus-visible .et { width: 20cqw; border-left: 1.5px solid var(--penna); }
-  .punto[tabindex] .et > .pe::after { content: "  +"; white-space: pre; color: var(--penna); }
-  .punti-piccoli i { position: absolute; left: var(--x); top: calc(var(--cima) - 4px); width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--carta); border: 1.5px solid var(--inchiostro); }
-  .legenda { position: absolute; left: 0; bottom: 0; margin: 0; display: flex; gap: 18px; font: 11px var(--mono); color: var(--grigio); }
-  .legenda span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--inchiostro); vertical-align: -1px; }
-  .legenda .studio::before { background: var(--penna); }
+  .percorso-testa { display: grid; grid-template-columns: 1fr 1fr; margin: 28px 0 8px; font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .percorso-testa .lavoro { text-align: right; padding-right: 48px; }
+  .percorso-testa .studio { padding-left: 48px; color: var(--penna); }
+  .linea-tempo { position: relative; margin: 0; padding: 0; border: 0; }
+  .linea-tempo::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--inchiostro); }
+  .linea-tempo .oggi { text-align: center; padding-bottom: 22px; }
+  .linea-tempo .oggi span { position: relative; background: var(--carta); padding: 2px 8px; }
+  .linea-tempo li:not(.oggi) { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 36px; }
+  .linea-tempo li:not(.oggi)::before { left: 50%; margin-left: -4px; top: 5px; width: 11px; height: 11px; }
+  .lavoro .tappa { grid-column: 1; justify-self: end; align-items: flex-end; text-align: right; padding-right: 48px; }
+  .studio .tappa { grid-column: 2; padding-left: 48px; }
+  .linea-tempo .anno { display: block; position: absolute; top: 1px; font: 12px var(--mono); }
+  .lavoro .anno { left: calc(50% + 16px); }
+  .studio .anno { right: calc(50% + 16px); }
+  .lavoro .durata.in-corso { background: linear-gradient(270deg, var(--inchiostro) 60%, transparent); }
+  .lavoro .sottovoci { padding: 0 10px 0 0; border-left: 0; border-right: 1px solid var(--matita); }
+  .studio .sottovoci { border-left-color: #9fb0ea; }
 }
 
 /* ---- Effetto zoom (View Transitions): il riquadro diventa la scheda, il resto si sfoca ---- */

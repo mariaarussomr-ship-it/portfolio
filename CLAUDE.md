@@ -267,7 +267,11 @@ piccole imperfezioni.
   progetti" e la nota a margine ("troppo AI"): Claude propone alternative.
   Ordine tipologie: Documentari, Podcast, Eventi, Campagne. Messaggio
   "nessun risultato": da riscrivere più simpatico (Claude propone).
-- Linea del tempo con barrette inizio→fine: fatta, da confermare.
+- Linea del tempo (16/12/2026, decisa da Maria): VERTICALE anche sul computer,
+  dal più recente in alto; lavoro a sinistra (nero), studio a destra (blu),
+  anni sulla linea in mezzo; note sempre visibili; barretta lunga quanto la
+  durata (1 anno = 44px, sfumata se in corso). Telefono: una colonna. Sostituisce
+  la linea orizzontale a scalini.
 - Materiali in arrivo (rinominati da Maria): immagini/clip per progetto
   (nome file = id del progetto), appunti, calligrafia, video 60 s +
   sottotitoli, foto, oggetti per il collage di "Chi sono".

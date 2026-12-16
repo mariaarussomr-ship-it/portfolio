@@ -42,7 +42,7 @@ export const TESTI = {
     lavoro: "Lavoro",
     studio: "Studio",
     il_mio_percorso: "Il mio percorso",
-    oggi: "oggi →",
+    oggi: "oggi ↑",
     menu_scrivimi: "Scrivimi",
   },
 };

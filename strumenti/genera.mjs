@@ -135,50 +135,28 @@ const anno = (d) => {
 const OGGI = new Date().getFullYear() + new Date().getMonth() / 12;
 
 function lineaDelTempo(voci) {
-  const v = voci.map((x, i) => ({ ...x, a: anno(x.inizio), i })).filter((x) => x.a !== null);
+  // Una sola lista dal più recente. Sul computer: lavoro a sinistra, studio a
+  // destra, anni sulla linea in mezzo (deciso da Maria il 16/12/2026). Sul
+  // telefono: una colonna. Note sempre visibili; la barretta è lunga quanto
+  // è durata la voce (1 anno = 44px), sfumata se è ancora in corso.
+  const v = voci.map((x, i) => ({ ...x, a: anno(x.inizio), i })).filter((x) => x.a !== null).sort((x, y) => y.a - x.a || x.i - y.i);
   if (!v.length) return "";
-  const A0 = Math.floor(Math.min(...v.map((x) => x.a)));
-  const A1 = Math.floor(OGGI) + 1;
-  const pc = (a) => (((a - A0) / (A1 - A0)) * 100).toFixed(2);
-  const LARGA = (A1 - A0) * 0.135; // quanto occupa un'etichetta, in anni
-  // Scalini: ogni voce va al primo livello libero (sopra e sotto separati).
-  const livelli = { Lavoro: [], Studio: [] };
-  [...v].sort((x, y) => x.a - y.a || x.i - y.i).forEach((x) => {
-    const lv = livelli[x.tipo === "Studio" ? "Studio" : "Lavoro"];
-    // Un'etichetta con le sottovoci è più alta: occupa due scalini.
-    const k = (x.sottovoci || []).length ? 2 : 1;
-    const libero = (n) => Array.from({ length: k }, (_, j) => lv[n + j] ?? -Infinity).every((fine) => fine <= x.a);
-    let n = 0;
-    while (!libero(n)) n++;
-    for (let j = 0; j < k; j++) lv[n + j] = Math.max(x.a + LARGA, anno(x.fine) ?? OGGI); // né etichette né barrette si toccano
-    x.livello = n + 1;
-  });
-  // Sottovoci (es. i clienti da freelance): elencate dentro l'etichetta.
-  const clienti = (x) => ((x.sottovoci || []).length
-    ? `<span class="clienti">${pieno(x.titolo_sottovoci) ? `<span class="tit">${esc(x.titolo_sottovoci)}</span>` : ""}${x.sottovoci.map((c) => `<span>${esc([c.ruolo, c.dove].filter(pieno).join(", "))}${pieno(c.periodo) ? ` <span class="pe">${esc(c.periodo)}</span>` : ""}</span>`).join("")}</span>`
+  const sotto = (x) => ((x.sottovoci || []).length
+    ? `<span class="sottovoci">${pieno(x.titolo_sottovoci) ? `<span class="tit mano">${esc(x.titolo_sottovoci)}</span>` : ""}${x.sottovoci.map((c) => `<span>${esc([c.ruolo, c.dove].filter(pieno).join(", "))}${pieno(c.periodo) ? ` <span class="pe">${esc(c.periodo)}</span>` : ""}</span>`).join("")}</span>`
     : "");
-  const etichetta = (x) => `<span class="pe">${esc(x.periodo)}</span><span class="ru">${String(x.ruolo || "").split("\n").map(esc).join("<br>")}</span>${pieno(x.dove) ? `<span class="do">${esc(x.dove)}</span>` : ""}${clienti(x)}`;
-  const punti = v
-    .map((x) => {
-      const studio = x.tipo === "Studio";
-      const fine = Math.min(anno(x.fine) ?? OGGI, A1);
-      const durata = Math.max(0, pc(Math.max(fine, x.a)) - pc(x.a)).toFixed(2);
-      return `<li class="punto ${studio ? "studio" : "lavoro"}${pieno(x.fine) ? "" : " in-corso"}" style="--x:${pc(x.a)}%;--l:${x.livello};--d:${durata}"${pieno(x.nota) ? ' tabindex="0"' : ""}>
-      <span class="durata"></span><span class="et">${etichetta(x)}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}</span></li>`;
-    })
-    .join("");
-  const anni = Array.from({ length: A1 - A0 }, (_, i) => `<span style="--x:${pc(A0 + i)}%">${A0 + i}</span>`).join("");
-  const sopra = Math.max(1, livelli.Lavoro.length), sotto = Math.max(1, livelli.Studio.length);
-  const lista = [...v].sort((x, y) => y.a - x.a || x.i - y.i);
-  return `<div class="linea-tempo" style="--sopra:${sopra};--sotto:${sotto}">
-    <div class="asse"><span class="oggi">${T.oggi}</span>${anni}</div>
-    <ol class="punti">${punti}</ol>
-    <div class="punti-piccoli" aria-hidden="true">${v.flatMap((x) => (x.sottovoci || []).map((c) => anno(c.inizio)).filter((a) => a !== null).map((a) => `<i style="--x:${pc(a)}%"></i>`)).join("")}</div>
-    <p class="legenda"><span class="lavoro">${T.lavoro}</span> <span class="studio">${T.studio}</span></p>
-  </div>
-  <ol class="linea-verticale">${lista
-    .map((x) => `<li class="${x.tipo === "Studio" ? "studio" : "lavoro"}">${etichetta(x)}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}</li>`)
-    .join("")}</ol>`;
+  let prima = null;
+  const righe = v.map((x) => {
+    const y = Math.floor(x.a);
+    const nuovoAnno = y !== prima;
+    prima = y;
+    const durata = Math.max(0.15, (anno(x.fine) ?? OGGI) - x.a).toFixed(2);
+    return `<li class="${x.tipo === "Studio" ? "studio" : "lavoro"}">${nuovoAnno ? `<span class="anno">${y}</span>` : ""}<span class="tappa">
+      <span class="pe">${esc(x.periodo)}</span><span class="durata${pieno(x.fine) ? "" : " in-corso"}" style="--d:${durata}"></span>
+      <span class="ru">${String(x.ruolo || "").split("\n").map(esc).join("<br>")}</span>${pieno(x.dove) ? `<span class="do">${esc(x.dove)}</span>` : ""}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}${sotto(x)}
+    </span></li>`;
+  }).join("");
+  return `<p class="percorso-testa"><span class="lavoro">${T.lavoro}</span><span class="studio">${T.studio}</span></p>
+  <ol class="linea-tempo"><li class="oggi"><span>${T.oggi}</span></li>${righe}</ol>`;
 }
 
 function paginaChiSono() {
