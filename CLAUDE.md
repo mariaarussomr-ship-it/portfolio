@@ -269,9 +269,12 @@ piccole imperfezioni.
   "nessun risultato": da riscrivere più simpatico (Claude propone).
 - Linea del tempo (16/12/2026, decisa da Maria): VERTICALE anche sul computer,
   dal più recente in alto; lavoro a sinistra (nero), studio a destra (blu),
-  anni sulla linea in mezzo; note sempre visibili; barretta lunga quanto la
-  durata (1 anno = 44px, sfumata se in corso). Telefono: una colonna. Sostituisce
-  la linea orizzontale a scalini.
+  note sempre visibili. Sul computer la linea è IN SCALA (1 anno = 190px) con
+  gli anni scritti sulla linea, e ogni voce ha una BARRA VERTICALE dall'inizio
+  alla fine (Maria: l'anno accanto al punto sembrava la fine); voci
+  sovrapposte su barre affiancate; assets/percorso.js mette i testi accanto
+  alla fine della barra senza farli coprire e li collega con un filo.
+  Telefono (e senza script): lista in una colonna con barretta orizzontale.
 - Materiali in arrivo (rinominati da Maria): immagini/clip per progetto
   (nome file = id del progetto), appunti, calligrafia, video 60 s +
   sottotitoli, foto, oggetti per il collage di "Chi sono".

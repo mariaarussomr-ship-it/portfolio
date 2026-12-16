@@ -135,28 +135,46 @@ const anno = (d) => {
 const OGGI = new Date().getFullYear() + new Date().getMonth() / 12;
 
 function lineaDelTempo(voci) {
-  // Una sola lista dal più recente. Sul computer: lavoro a sinistra, studio a
-  // destra, anni sulla linea in mezzo (deciso da Maria il 16/12/2026). Sul
-  // telefono: una colonna. Note sempre visibili; la barretta è lunga quanto
-  // è durata la voce (1 anno = 44px), sfumata se è ancora in corso.
-  const v = voci.map((x, i) => ({ ...x, a: anno(x.inizio), i })).filter((x) => x.a !== null).sort((x, y) => y.a - x.a || x.i - y.i);
+  // Una sola lista dal più recente (deciso da Maria il 16/12/2026).
+  // Telefono: una colonna. Computer: linea verticale IN SCALA (1 anno = ANNO_PX),
+  // con gli anni scritti sulla linea; ogni voce ha una barra verticale che va
+  // dall'inizio alla fine (lavoro a sinistra in nero, studio a destra in blu) e il
+  // testo accanto, con le note sempre visibili. Le voci che si sovrappongono nel
+  // tempo stanno su barre affiancate; assets/percorso.js sistema i testi perché
+  // non si coprano e li collega alla loro barra con un filo.
+  const ANNO_PX = 190;
+  const v = voci.map((x, i) => ({ ...x, a: anno(x.inizio), f: Math.min(anno(x.fine) ?? OGGI, OGGI), i })).filter((x) => x.a !== null).sort((x, y) => y.a - x.a || x.i - y.i);
   if (!v.length) return "";
+  const A0 = Math.floor(Math.min(...v.map((x) => x.a)));
+  const px = (a) => Math.round((OGGI - a) * ANNO_PX);
+  // Corsie: due voci dello stesso lato che si sovrappongono vanno affiancate.
+  for (const lato of ["Lavoro", "Studio"]) {
+    const fine = [];
+    [...v].filter((x) => (x.tipo === "Studio" ? "Studio" : "Lavoro") === lato).sort((x, y) => x.a - y.a).forEach((x) => {
+      let c = 0;
+      while ((fine[c] ?? -Infinity) > x.a + 0.01) c++;
+      fine[c] = x.f;
+      x.corsia = c;
+    });
+  }
   const sotto = (x) => ((x.sottovoci || []).length
     ? `<span class="sottovoci">${pieno(x.titolo_sottovoci) ? `<span class="tit mano">${esc(x.titolo_sottovoci)}</span>` : ""}${x.sottovoci.map((c) => `<span>${esc([c.ruolo, c.dove].filter(pieno).join(", "))}${pieno(c.periodo) ? ` <span class="pe">${esc(c.periodo)}</span>` : ""}</span>`).join("")}</span>`
     : "");
-  let prima = null;
-  const righe = v.map((x) => {
-    const y = Math.floor(x.a);
-    const nuovoAnno = y !== prima;
-    prima = y;
-    const durata = Math.max(0.15, (anno(x.fine) ?? OGGI) - x.a).toFixed(2);
-    return `<li class="${x.tipo === "Studio" ? "studio" : "lavoro"}">${nuovoAnno ? `<span class="anno">${y}</span>` : ""}<span class="tappa">
-      <span class="pe">${esc(x.periodo)}</span><span class="durata${pieno(x.fine) ? "" : " in-corso"}" style="--d:${durata}"></span>
+  const classe = (x) => `${x.tipo === "Studio" ? "studio" : "lavoro"}${pieno(x.fine) ? "" : " in-corso"}`;
+  const righe = v.map((x, n) => `<li class="${classe(x)}" data-y="${px(x.f)}" data-n="${n}"><span class="tappa">
+      <span class="pe">${esc(x.periodo)}</span><span class="durata" style="--d:${Math.max(0.15, x.f - x.a).toFixed(2)}"></span>
       <span class="ru">${String(x.ruolo || "").split("\n").map(esc).join("<br>")}</span>${pieno(x.dove) ? `<span class="do">${esc(x.dove)}</span>` : ""}${pieno(x.nota) ? `<span class="no">${esc(x.nota)}</span>` : ""}${sotto(x)}
-    </span></li>`;
-  }).join("");
+    </span></li>`).join("");
+  const barre = v.map((x, n) => `<i class="barra ${classe(x)}" data-n="${n}" style="--y:${px(x.f)}px;--h:${Math.max(6, px(x.a) - px(x.f))}px;--c:${x.corsia}"></i>`).join("");
+  const anni = Array.from({ length: Math.floor(OGGI) - A0 + 1 }, (_, k) => A0 + k)
+    .map((a) => `<span style="--y:${px(a)}px">${a}</span>`).join("");
   return `<p class="percorso-testa"><span class="lavoro">${T.lavoro}</span><span class="studio">${T.studio}</span></p>
-  <ol class="linea-tempo"><li class="oggi"><span>${T.oggi}</span></li>${righe}</ol>`;
+  <div class="linea-tempo" data-altezza="${px(A0) + 10}">
+    <div class="asse" aria-hidden="true"><span class="oggi" style="--y:0px">${T.oggi}</span>${anni}</div>
+    <div class="barre" aria-hidden="true">${barre}</div>
+    <svg class="fili" aria-hidden="true"></svg>
+    <ol>${righe}</ol>
+  </div>`;
 }
 
 function paginaChiSono() {
@@ -179,6 +197,7 @@ ${menu(base, "chi-sono")}
   </div>
   ${(chi.percorso || []).length ? `<section class="percorso"><h2>${T.il_mio_percorso}</h2>${lineaDelTempo(chi.percorso)}</section>` : ""}
 </main>
+<script src="${base}assets/percorso.js" defer></script>
 </body>
 </html>
 `;
