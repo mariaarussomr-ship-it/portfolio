@@ -387,3 +387,6 @@ movimento, niente 3D, non copiarlo).
   fila dei preferiti e la barra della scheda stanno sotto la testata.
 - DA FARE PIÙ AVANTI: Maria vuole delle animazioni "cool" (es. testi che
   compaiono scorrendo, come nella ref).
+- Filtri (16/12/2026, Maria): nei preferiti non si vedono (sono solo 7), né
+  la riga dei filtri né il tasto "Filtra" del telefono; restano in "Tutti i
+  progetti". Titolo della presentazione più piccolo (max 6rem).

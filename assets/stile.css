@@ -111,7 +111,7 @@ button.audio:hover { background: none; color: var(--sul-video); }
 
 /* ---- Presentazione: ruoli e cosa aspettarsi (come "About me" della ref) ---- */
 .presentazione { text-align: center; padding: 96px 0 40px; }
-.titolone { font-size: clamp(3rem, 13vw, 9.5rem); margin: 0 0 .35em; }
+.titolone { font-size: clamp(2.4rem, 8.5vw, 6rem); margin: 0 0 .4em; }
 .presentazione-testo { max-width: 34em; margin: 0 auto 36px; font: 500 clamp(1.1rem, 2.2vw, 1.45rem)/1.6 var(--serif); }
 .tasto-scrivimi {
   display: inline-block; padding: 12px 30px; border-radius: 999px; background: var(--inchiostro); color: var(--carta);
@@ -130,6 +130,8 @@ button.audio:hover { background: none; color: var(--sul-video); }
    Telefono: si scorre col dito. Computer: la fila resta ferma sullo schermo
    e scorre di lato mentre si scende (classe fila-scorre, da archivio.js). */
 .solo-preferiti .conteggio { display: none; }
+/* nei preferiti (sono pochi) niente filtri: solo in "Tutti i progetti" */
+#lavori.solo-preferiti .pannello-filtri { display: none; }
 .solo-preferiti .barra { margin: 0; }
 .solo-preferiti .griglia {
   display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;

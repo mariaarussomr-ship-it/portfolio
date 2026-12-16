@@ -106,6 +106,7 @@ function aggiorna() {
   $("#n-filtri").textContent = nAttivi();
   $$(".barra [data-azzera]").forEach((b) => (b.hidden = !nAttivi()));
   osservaClip();
+  mostraTasto();
 }
 
 function azzera() {
@@ -217,6 +218,11 @@ function osservaClip() {
 // ---- Pannello dei filtri sul telefono --------------------------------------
 const pannello = $("#pannello-filtri");
 const tasto = $("#tasto-filtra");
+// Il tasto fisso "Filtra" compare solo in "Tutti i progetti" (nei preferiti i filtri non servono)
+// e solo quando l'archivio è sullo schermo.
+let lavoriVisti = !("IntersectionObserver" in window);
+const mostraTasto = () => (tasto.hidden = !(tutti && lavoriVisti));
+mostraTasto();
 const apriPannello = (si) => {
   pannello.classList.toggle("aperto", si);
   document.body.classList.toggle("blocca", si);
@@ -227,8 +233,10 @@ const apriPannello = (si) => {
 tasto.addEventListener("click", () => apriPannello(true));
 // Il tasto fisso compare solo quando l'archivio è sullo schermo.
 if ("IntersectionObserver" in window) {
-  tasto.hidden = true;
-  new IntersectionObserver(([v]) => (tasto.hidden = !v.isIntersecting), { rootMargin: "0px 0px -25% 0px" }).observe($("#lavori"));
+  new IntersectionObserver(([v]) => {
+    lavoriVisti = v.isIntersecting;
+    mostraTasto();
+  }, { rootMargin: "0px 0px -25% 0px" }).observe($("#lavori"));
 }
 $$("[data-chiudi-pannello]").forEach((b) => b.addEventListener("click", () => apriPannello(false)));
 
