@@ -1,12 +1,12 @@
 {
   "titolo": "Chi sono",
   "bio": "Ciao, sono Maria. Sono autrice e producer: scrivo, dirigo e produco documentari, podcast ed eventi, dalla prima idea al montaggio finale e all’amplificazione. Mi interessano le storie che hanno un impatto reale sulla società. Il mio guilty pleasure sono gli Excel in ordine, colpa del mio passato da ingegnera.",
-  "nota_margine": "",
+  "nota_margine": "(sì, anche questo sito è nato da un Excel)",
   "foto": "",
   "percorso": [
     {
       "tipo": "Lavoro",
-      "periodo": "Apr 2025 – oggi",
+      "periodo": "apr 2025 – oggi",
       "inizio": "2025-04",
       "fine": "",
       "ruolo": "Autrice e producer freelance",
@@ -15,7 +15,7 @@
       "titolo_sottovoci": "Collaborazioni",
       "sottovoci": [
         {
-          "periodo": "Apr 2025 – oggi",
+          "periodo": "apr 2025 – oggi",
           "inizio": "2025-04",
           "fine": "",
           "ruolo": "",
@@ -23,7 +23,7 @@
           "nota": ""
         },
         {
-          "periodo": "Giu 2025 – dic 2026",
+          "periodo": "giu 2025 – dic 2026",
           "inizio": "2025-06",
           "fine": "2026-12",
           "ruolo": "",
@@ -31,7 +31,7 @@
           "nota": ""
         },
         {
-          "periodo": "Set – dic 2025",
+          "periodo": "set – dic 2025",
           "inizio": "2025-09",
           "fine": "2025-12",
           "ruolo": "",
@@ -42,7 +42,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Apr 2025 – oggi",
+      "periodo": "apr 2025 – oggi",
       "inizio": "2025-04",
       "fine": "",
       "ruolo": "Socia · Gestione amministrativa e project management",
@@ -53,7 +53,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Gen 2023 – apr 2025",
+      "periodo": "gen 2023 – apr 2025",
       "inizio": "2023-01",
       "fine": "2025-04",
       "ruolo": "Project Manager",
@@ -64,7 +64,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Nov 2022 – gen 2023",
+      "periodo": "nov 2022 – gen 2023",
       "inizio": "2022-11",
       "fine": "2023-01",
       "ruolo": "Head of Content",
@@ -75,7 +75,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Ott 2021 – dic 2022",
+      "periodo": "ott 2021 – dic 2022",
       "inizio": "2021-10",
       "fine": "2022-12",
       "ruolo": "Docente di meccanica",
@@ -86,7 +86,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Set 2021 – mag 2022",
+      "periodo": "set 2021 – mag 2022",
       "inizio": "2021-09",
       "fine": "2022-05",
       "ruolo": "Social Media Manager",
@@ -97,7 +97,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Apr – Ago 2021",
+      "periodo": "apr – ago 2021",
       "inizio": "2021-04",
       "fine": "2021-08",
       "ruolo": "Editor",
@@ -108,7 +108,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Lug 2019 – gen 2020",
+      "periodo": "lug 2019 – gen 2020",
       "inizio": "2019-07",
       "fine": "2020-01",
       "ruolo": "Consulente ERP (tirocinio)",
@@ -119,7 +119,7 @@
     },
     {
       "tipo": "Lavoro",
-      "periodo": "Mag – lug 2017",
+      "periodo": "mag – lug 2017",
       "inizio": "2017-05",
       "fine": "2017-07",
       "ruolo": "Controllo qualità (tirocinio)",
@@ -130,7 +130,7 @@
     },
     {
       "tipo": "Studio",
-      "periodo": "Ottobre 2020 – Aprile 2021",
+      "periodo": "ott 2020 – apr 2021",
       "inizio": "2020-10",
       "fine": "2021-04",
       "ruolo": "Master in Content Creation",
@@ -141,7 +141,7 @@
     },
     {
       "tipo": "Studio",
-      "periodo": "Set 2018 – mar 2020",
+      "periodo": "set 2018 – mar 2020",
       "inizio": "2018-09",
       "fine": "2020-03",
       "ruolo": "Laurea magistrale in Ingegneria della Produzione Industriale e dell'Innovazione Tecnologica",
@@ -150,7 +150,7 @@
       "titolo_sottovoci": "",
       "sottovoci": [
         {
-          "periodo": "Set 2018 – mag 2019",
+          "periodo": "set 2018 – mag 2019",
           "inizio": "2018-09",
           "fine": "2019-05",
           "ruolo": "Bachelor of Business (Honours)",
@@ -161,7 +161,7 @@
     },
     {
       "tipo": "Studio",
-      "periodo": "Set 2015 – lug 2018",
+      "periodo": "set 2015 – lug 2018",
       "inizio": "2015-09",
       "fine": "2018-07",
       "ruolo": "Laurea triennale in Ingegneria della Produzione Industriale",
@@ -170,7 +170,7 @@
       "titolo_sottovoci": "",
       "sottovoci": [
         {
-          "periodo": "Set 2016 – mag 2017",
+          "periodo": "set 2016 – mag 2017",
           "inizio": "2016-09",
           "fine": "2017-05",
           "ruolo": "Higher Certificate in Business",
