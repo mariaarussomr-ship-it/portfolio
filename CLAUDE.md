@@ -69,9 +69,9 @@ all'archivio filtrato.
 - La selezione segue l'ordine del JSON (confermato): Under Pressure in
   grande, poi Far From Any Road, Amal, Una Prigione a Cielo Aperto, Piazza
   Fontana, Gen Soli, A Carte Scoperte.
-- Ruoli cliccabili (confermato): i ruoli dettagliati (es. "Coordinatrice della
-  distribuzione") sono testo; sotto compaiono le famiglie di ruolo
-  cliccabili, che filtrano l'archivio. I temi dettagliati sono cliccabili e
+- Ruoli (deciso da Maria il 16/12/2026): nella scheda solo i ruoli dettagliati
+  come testo; le famiglie di ruolo stanno SOLO nei filtri (sennò sembrano
+  doppie). I temi dettagliati sono cliccabili e
   filtrano per il loro macro-tema.
 
 ## Filtri dell'archivio (la parte più importante)
@@ -263,3 +263,29 @@ piccole imperfezioni.
 - Poi: collage in "Chi sono", la mappa (pezzo 2), caratteri da ripensare.
 - Anteprima privata: artifact "Portfolio Maria Russo – anteprima"
   (copia di _site senza media/ e archivio-desktop/).
+
+## Nuova direzione (decisa con Maria, 16/12/2026) — sostituisce quaderno e mappa
+Riferimento: modello "3D Jack portfolio" di motionsites (solo struttura e
+movimento, niente 3D, non copiarlo).
+- Niente più "quaderno" (via fondo carta e grana) e niente mappa: un sito
+  pulito, fondo bianco, immagini con bordi arrotondati, con gli appunti scritti
+  a mano da Maria in blu. Caratteri attuali per ora.
+- Apertura: video vero di Maria a tutto schermo (60 s, si presenta), con
+  "Ciao, sono Maria" che sta dietro la sua testa: la scritta va messa nel video
+  al montaggio (videomaker/CapCut) o ritagliata da Claude; nel sito resta anche
+  come testo nascosto. Servono versione orizzontale e verticale. Sotto: "Sono
+  autrice e producer" (provvisoria), "tocca per sentirmi".
+- Passaggio: due file DRITTE di fotogrammi che scorrono di lato in versi
+  opposti mentre si scorre (non oblique), poi "Lavori".
+- "I miei preferiti": una fila orizzontale che scorre di lato mentre si
+  scorre in giù (computer); sul telefono si scorre col dito.
+- "Tutti i progetti": file per tipologia che scorrono di lato (tipo Netflix),
+  filtri tenuti (le file vuote spariscono). Da confermare con Maria.
+- Scheda aperta: video grande, titolo, riconoscimenti a mano, abstract, cosa ho
+  fatto; a lato tipologia, uscita, ruoli, temi (cliccabili), partner, link.
+  Frecce per passare al lavoro precedente/successivo e "prossimo lavoro" in
+  fondo (piaciuti). Partner: Maria manderà i LOGHI (da mostrare al posto dei
+  nomi). Appunto a mano solo su alcuni lavori, non su tutti (lo sceglie Maria).
+- "Cosa faccio" (al posto di "Services"): forse più avanti, per ora no.
+- Prima di costruire: Maria sistema i testi in contenuti/testi-del-sito.docx
+  e prepara video e foto.

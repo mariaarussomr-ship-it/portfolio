@@ -115,12 +115,8 @@ export function scheda(p, base, T, temaVersoMacro) {
   if (pieno(p.riconoscimenti)) r.push(`<p class="riconoscimenti mano">${esc(p.riconoscimenti)}</p>`);
   if (pieno(p.abstract)) r.push(`<p class="abstract">${esc(p.abstract)}</p>`);
   if (pieno(p.cosa_ho_fatto)) r.push(`<section><h2>${esc(T.cosa_ho_fatto)}</h2><p>${esc(p.cosa_ho_fatto)}</p></section>`);
-  if (pieno(p.ruoli) || pieno(p.famiglie_ruolo)) {
-    r.push(`<section><h2>${esc(T.ruoli)}</h2>
-      ${pieno(p.ruoli) ? `<p>${p.ruoli.map(esc).join(" · ")}</p>` : ""}
-      ${pieno(p.famiglie_ruolo) ? `<ul class="etichette">${p.famiglie_ruolo.map((f) => `<li><a href="${esc(linkFiltro(base, "ruolo", f))}" data-filtro="ruolo" data-valore="${esc(slug(f))}">${esc(f)}</a></li>`).join("")}</ul>` : ""}
-    </section>`);
-  }
+  // Ruoli: solo il testo. Le famiglie di ruolo stanno solo nei filtri (deciso da Maria).
+  if (pieno(p.ruoli)) r.push(`<section><h2>${esc(T.ruoli)}</h2><p>${p.ruoli.map(esc).join(" · ")}</p></section>`);
   if (pieno(p.temi)) {
     r.push(`<section><h2>${esc(T.temi)}</h2><ul class="etichette">${p.temi
       .map((t) => {
