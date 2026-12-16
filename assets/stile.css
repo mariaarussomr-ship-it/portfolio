@@ -193,6 +193,7 @@ a.chiudi { padding: 6px 10px; border: 1px solid var(--inchiostro); text-decorati
 .studio .ru { color: var(--penna); }
 .clienti { display: flex; flex-direction: column; margin-top: 5px; padding-left: 10px; border-left: 1px solid var(--matita); font-size: .85em; }
 .clienti > span { margin-bottom: 3px; }
+.clienti .tit { font-style: italic; }
 .clienti .pe { display: block; margin: 0; }
 
 /* Telefono: linea verticale, dal più recente */

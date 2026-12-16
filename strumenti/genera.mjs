@@ -67,7 +67,7 @@ function apertura() {
         <video id="video-apertura" src="${esc(file(sito.video))}" autoplay muted loop playsinline>
           ${pieno(sito.sottotitoli) ? `<track kind="subtitles" src="${esc(file(sito.sottotitoli))}" srclang="it" label="Italiano" default>` : ""}
         </video>
-        <button type="button" class="audio" id="audio-apertura">${T.attiva_audio}</button>
+        <button type="button" class="audio mano" id="audio-apertura">${T.tocca_per_sentirmi}</button>
       </div>`
     : `<div class="apertura-video riserva" style="--tinta:#8a7a6a" role="img" aria-label="${T.video}"><span class="mano nota-video">${T.tocca_per_sentirmi}</span></div>`;
   return `<section id="apertura" class="apertura">
@@ -155,7 +155,7 @@ function lineaDelTempo(voci) {
   });
   // Sottovoci (es. i clienti da freelance): elencate dentro l'etichetta.
   const clienti = (x) => ((x.sottovoci || []).length
-    ? `<span class="clienti">${x.sottovoci.map((c) => `<span>${esc([c.ruolo, c.dove].filter(pieno).join(", "))}${pieno(c.periodo) ? ` <span class="pe">${esc(c.periodo)}</span>` : ""}</span>`).join("")}</span>`
+    ? `<span class="clienti">${pieno(x.titolo_sottovoci) ? `<span class="tit">${esc(x.titolo_sottovoci)}</span>` : ""}${x.sottovoci.map((c) => `<span>${esc([c.ruolo, c.dove].filter(pieno).join(", "))}${pieno(c.periodo) ? ` <span class="pe">${esc(c.periodo)}</span>` : ""}</span>`).join("")}</span>`
     : "");
   const etichetta = (x) => `<span class="pe">${esc(x.periodo)}</span><span class="ru">${String(x.ruolo || "").split("\n").map(esc).join("<br>")}</span>${pieno(x.dove) ? `<span class="do">${esc(x.dove)}</span>` : ""}${clienti(x)}`;
   const punti = v

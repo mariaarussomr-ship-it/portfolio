@@ -164,6 +164,10 @@ content:
           - name: nota
             label: Nota
             type: text
+          - name: titolo_sottovoci
+            label: Titolo delle sottovoci
+            type: string
+            description: "Facoltativo, es. Collaborazioni."
           - name: sottovoci
             label: Sottovoci
             type: object
