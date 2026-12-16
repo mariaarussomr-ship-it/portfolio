@@ -106,6 +106,9 @@ Famiglie di ruolo: Produzione, Regia, Scrittura, Coordinamento, Distribuzione.
 ## Ordine
 - Niente timeline (né interruttore "Griglia | Timeline", né timeline
   verticale sul telefono): solo la griglia.
+- "Tutti i progetti" (deciso da Maria il 16/12/2026): raggruppati per
+  tipologia (Documentari, Podcast, Eventi, Campagne, con un titoletto per
+  gruppo); dentro ogni gruppo vale l'ordine per data qui sotto.
 - Sopra l'archivio: ordinamento "Più recenti / Più vecchi", per data
   dell'ultima uscita (data_fine).
 - Se c'è solo l'anno, conta l'anno.
