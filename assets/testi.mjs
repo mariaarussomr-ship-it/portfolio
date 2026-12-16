@@ -29,7 +29,7 @@ export const TESTI = {
     ordina: "Ordina",
     recenti: "Più recenti",
     vecchi: "Più vecchi",
-    nessun_risultato: "Nessun progetto corrisponde a questa combinazione di filtri. Prova a toglierne uno.",
+    nessun_risultato: "Questo lavoro non l'ho ancora fatto. Vuoi farlo con me?",
     chiudi: "Chiudi",
     cosa_ho_fatto: "Cosa ho fatto",
     ruoli: "Ruoli",

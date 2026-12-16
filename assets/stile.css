@@ -105,6 +105,7 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 .voce.vuota .conto { color: var(--matita); }
 .vuoto { padding: 36px 20px; text-align: center; border: 1px dashed var(--matita); }
 .vuoto p { margin: 0 0 14px; font-style: italic; }
+.vuoto-scrivimi { margin-left: 14px; font: 12px var(--mono); color: var(--penna); }
 
 /* Telefono: pannello a tutto schermo che si apre dal tasto fisso */
 .pannello-filtri { display: none; }

@@ -265,7 +265,9 @@ piccole imperfezioni.
   clienti stanno sotto il titolo "Collaborazioni" (campo titolo_sottovoci);
   Collater.al finisce dic 2026. Tolta l'etichetta "Disponibile per nuovi
   progetti" e la nota a margine ("troppo AI"): Claude propone alternative.
-  Nota a margine scelta: "(sì, anche questo sito è nato da un Excel)". Date
+  Nota a margine: NESSUNA (Maria ha scartato tutte le proposte). Messaggio
+  senza risultati: "Questo lavoro non l'ho ancora fatto. Vuoi farlo con me?"
+  + "Azzera filtri" + "Scrivimi". Date
   del percorso: mesi abbreviati e sempre minuscoli (es. "apr – ago 2021").
   Linea del tempo in scala: Maria la tiene per ora ma la trova "un po'
   confusionaria": da ripensare quando si rifà l'aspetto.

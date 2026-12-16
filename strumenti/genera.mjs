@@ -119,6 +119,7 @@ function lavori() {
   <div class="vuoto" id="vuoto" hidden>
     <p>${T.nessun_risultato}</p>
     <button type="button" class="azzera" data-azzera>${T.azzera}</button>
+    <a class="vuoto-scrivimi" href="chi-sono/#scrivimi">${T.menu_scrivimi}</a>
   </div>
   <button type="button" class="tasto-filtra" id="tasto-filtra" aria-controls="pannello-filtri" aria-expanded="false">${T.filtra} (<span id="n-filtri">0</span>)</button>
 </section>`;
