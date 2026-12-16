@@ -328,3 +328,14 @@ movimento, niente 3D, non copiarlo).
 - Prossimi: pezzo 2 (file di fotogrammi + preferiti in fila orizzontale),
   pezzo 3 (tutti i progetti a file per tipologia + scheda con frecce).
 
+## Immagini e clip dei progetti (16/12/2026)
+- Decisione di Maria: niente locandine né titoli scritti nei riquadri; un
+  fotogramma "in cui succede qualcosa" come immagine ferma.
+- File in media/progetti/: <id>.jpg (fotogramma, 1600 px) e <id>-clip.mp4
+  (7 s, senza audio, 960 px, ~0,3–0,9 MB), ricavati da Claude dai trailer di
+  Maria con ffmpeg. Fatti: amal (clip 8–15 s, foto 20 s), european-dives
+  (6–13, 8,4), far-from-any-road (13–20, 15), gen-soli (18–25, 20),
+  i-once-dreamed-about-this-boat (7–14, 0,4). Momenti da confermare con Maria.
+- I trailer interi (30–90 MB) NON vanno su GitHub: per la scheda servono i
+  link YouTube/Vimeo.
+
