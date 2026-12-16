@@ -62,18 +62,23 @@ const menu = (base, qui = "") => `<header class="testata">
 
 // ---- Pagina principale -------------------------------------------------------
 function apertura() {
+  // A tutto schermo: video (orizzontale sul computer, verticale sul telefono),
+  // saluto grande, riga e l'appunto a mano "tocca per ascoltarmi".
+  // Se il saluto è già scritto nel video (dietro la testa di Maria) sul sito
+  // resta solo per Google e per chi usa un lettore di schermo.
+  const saluto = sito.saluto || sito.nome;
   const video = pieno(sito.video)
-    ? `<div class="apertura-video">
-        <video id="video-apertura" src="${esc(file(sito.video))}" autoplay muted loop playsinline>
+    ? `<video id="video-apertura" class="apertura-fondo" src="${esc(file(sito.video))}"${pieno(sito.video_verticale) ? ` data-verticale="${esc(file(sito.video_verticale))}"` : ""} autoplay muted loop playsinline>
           ${pieno(sito.sottotitoli) ? `<track kind="subtitles" src="${esc(file(sito.sottotitoli))}" srclang="it" label="Italiano" default>` : ""}
-        </video>
-        <button type="button" class="audio mano" id="audio-apertura">${T.tocca_per_sentirmi}</button>
-      </div>`
-    : `<div class="apertura-video riserva" style="--tinta:#8a7a6a" role="img" aria-label="${T.video}"><span class="mano nota-video">${T.tocca_per_sentirmi}</span></div>`;
-  return `<section id="apertura" class="apertura">
+        </video>`
+    : `<div class="apertura-fondo riserva" style="--tinta:#7d7468" role="img" aria-label="${T.video}"></div>`;
+  return `<section id="apertura" class="apertura${sito.saluto_nel_video ? " saluto-nel-video" : ""}">
   ${video}
-  <h1>${esc(sito.nome)}</h1>
-  ${pieno(sito.riga) ? `<p class="apertura-riga">${esc(sito.riga)}</p>` : ""}
+  <div class="apertura-testi">
+    <h1 class="saluto">${esc(saluto)}</h1>
+    ${pieno(sito.riga) ? `<p class="apertura-riga">${esc(sito.riga)}</p>` : ""}
+  </div>
+  ${pieno(sito.video) ? `<button type="button" class="audio mano" id="audio-apertura">${T.tocca_per_sentirmi}</button>` : `<span class="audio mano" aria-hidden="true">${T.tocca_per_sentirmi}</span>`}
 </section>`;
 }
 
@@ -121,7 +126,7 @@ function lavori() {
     <button type="button" class="azzera" data-azzera>${T.azzera}</button>
     <a class="vuoto-scrivimi" href="chi-sono/#scrivimi">${T.menu_scrivimi}</a>
   </div>
-  <button type="button" class="tasto-filtra" id="tasto-filtra" aria-controls="pannello-filtri" aria-expanded="false">${T.filtra} (<span id="n-filtri">0</span>)</button>
+  <button type="button" class="tasto-filtra" id="tasto-filtra" hidden aria-controls="pannello-filtri" aria-expanded="false">${T.filtra} (<span id="n-filtri">0</span>)</button>
 </section>`;
 }
 
@@ -207,7 +212,7 @@ ${menu(base, "chi-sono")}
 const datiPerBrowser = JSON.stringify({ progetti, filtri: leggi("filtri.json"), lingua: LINGUA }).replace(/</g, "\\u003c");
 
 const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito.riga : ""}`, descrizione: corto(chi.bio), indirizzo: URL_SITO, base: "" })}
-<body>
+<body class="home">
 ${menu("")}
 <main>
 ${apertura()}

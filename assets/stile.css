@@ -1,25 +1,28 @@
-/* Aspetto del sito: "quaderno di lavorazione".
-   Carta, Libre Caslon per i testi, IBM Plex Mono per i dati, penna blu per gli
-   appunti a mano. Prima il telefono (una colonna), poi gli schermi più larghi. */
+/* Aspetto del sito (nuova direzione, 16/12/2026): pulito, fondo bianco,
+   immagini con i bordi arrotondati, appunti scritti a mano in blu.
+   Libre Caslon per i testi, IBM Plex Mono per i dati.
+   Prima il telefono (una colonna), poi gli schermi più larghi. */
 :root {
-  --carta: #f3efe6;
-  --carta-scura: #e9e3d6;
+  --carta: #fff;
+  --carta-scura: #f1f0ed;
   --inchiostro: #1d1b17;
   --grigio: #6f685c;
-  --matita: #a39b8c;
+  --matita: #c9c5bd;
   --penna: #2346c8;
   --serif: "Libre Caslon Text", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --mano: "Reenie Beanie", "Bradley Hand", cursive;
-  /* grana della carta */
-  --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grana: none; /* niente più carta: fondo bianco */
+  --raggio: 14px;
+  --sul-video: #fff;
+  --penna-chiara: #b9c7ff; /* appunti a mano sopra il video */
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; font: 17px/1.55 var(--serif); color: var(--inchiostro);
-  background: var(--carta) var(--grana) fixed; background-size: 160px;
+  background: var(--carta);
   -webkit-font-smoothing: antialiased;
 }
 body.blocca { overflow: hidden; }
@@ -33,7 +36,7 @@ main { padding: 0 18px 120px; max-width: 1320px; margin: 0 auto; }
 
 button, select {
   font: 12px var(--mono); letter-spacing: .04em; padding: 6px 10px; color: var(--inchiostro);
-  background: transparent; border: 1px solid var(--inchiostro); border-radius: 0; cursor: pointer;
+  background: transparent; border: 1px solid var(--inchiostro); border-radius: 999px; cursor: pointer;
 }
 button:hover { background: var(--inchiostro); color: var(--carta); }
 
@@ -55,24 +58,38 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
   background-image: radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, .22), transparent 60%), var(--grana);
   background-size: auto, 160px;
 }
-.segnaposto { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--carta-scura); color: var(--grigio); border: 1px dashed var(--matita); font: 12px var(--mono); }
-.media { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.segnaposto { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--carta-scura); color: var(--grigio); border-radius: var(--raggio); font: 12px var(--mono); }
+.media { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raggio); overflow: hidden; }
 
-/* ---- Apertura ---- */
-.apertura { padding-top: 12px; }
-.apertura-video { position: relative; aspect-ratio: 16 / 9; margin-bottom: 20px; }
-.apertura-video video { width: 100%; height: 100%; object-fit: cover; }
-.nota-video { position: absolute; left: 14px; bottom: -34px; transform: rotate(-3deg); }
-.apertura h1 { font-size: clamp(3rem, 13vw, 8.5rem); letter-spacing: -.02em; margin: 52px 0 .1em; }
-.apertura-riga { margin: 0; font-size: clamp(1.2rem, 3vw, 1.6rem); font-style: italic; }
-.audio { position: absolute; right: 10px; bottom: 10px; background: var(--carta); }
+/* ---- Apertura: video a tutto schermo ---- */
+/* Sulla pagina principale la testata sta sopra il video, in bianco. */
+.home .testata { position: absolute; top: 0; left: 0; right: 0; z-index: 2; max-width: none; padding: 18px 22px; color: var(--sul-video); }
+.home .testata .menu-scrivimi { color: var(--sul-video); }
+.home .testata nav a:hover { color: var(--sul-video); text-decoration-color: var(--sul-video); }
+.apertura {
+  position: relative; width: 100vw; margin-left: calc(50% - 50vw);
+  height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; color: var(--sul-video);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.apertura-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.apertura::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, .35), transparent 45%); }
+.apertura-testi { position: relative; z-index: 1; padding: 0 22px 84px; }
+.saluto { font-size: clamp(3.2rem, 14vw, 11rem); letter-spacing: -.025em; line-height: .95; margin: 0 0 .15em; }
+.apertura-riga { margin: 0; font-size: clamp(1.2rem, 3vw, 1.7rem); font-style: italic; }
+/* Se il saluto è già scritto nel video (dietro la testa) qui resta nascosto. */
+.saluto-nel-video .saluto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.audio {
+  position: absolute; z-index: 1; right: 22px; bottom: 26px; padding: 0; border: 0; background: none;
+  color: var(--penna-chiara); font-size: 2rem; transform: rotate(-3deg);
+}
+button.audio:hover { background: none; color: var(--sul-video); }
 
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
 .lavori-testa h2 { font-size: clamp(2.6rem, 9vw, 5.5rem); letter-spacing: -.02em; margin: 0; }
 .tasto-insieme {
   border: 0; padding: 4px 0; background: none; font-size: 13px; text-transform: lowercase;
-  border-bottom: 1px solid currentColor; color: var(--penna);
+  border-bottom: 1px solid currentColor; border-radius: 0; color: var(--penna);
 }
 .tasto-insieme:hover { background: none; color: var(--inchiostro); }
 .solo-preferiti .tasto-insieme::after { content: " →"; }
@@ -103,7 +120,7 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 .voce input:checked + .voce-nome { color: var(--penna); }
 .voce.vuota { color: var(--matita); cursor: default; }
 .voce.vuota .conto { color: var(--matita); }
-.vuoto { padding: 36px 20px; text-align: center; border: 1px dashed var(--matita); }
+.vuoto { padding: 36px 20px; text-align: center; background: var(--carta-scura); border-radius: var(--raggio); }
 .vuoto p { margin: 0 0 14px; font-style: italic; }
 .vuoto-scrivimi { margin-left: 14px; font: 12px var(--mono); color: var(--penna); }
 
@@ -130,13 +147,13 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 .griglia .gruppo { grid-column: 1 / -1; margin: 24px 0 -16px; font: 400 1.5rem/1.2 var(--serif, serif); }
 .griglia .gruppo:first-child { margin-top: 0; }
 .card { display: block; text-decoration: none; position: relative; }
-.card-media { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--carta-scura); }
+.card-media { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--carta-scura); border-radius: var(--raggio); }
 .card-media > img, .card-media > .riserva, .card-media > .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .card-media > img, .card-media > .riserva { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .card:hover .card-media > img, .card:hover .card-media > .riserva { transform: scale(1.03); }
 .clip { opacity: 0; transition: opacity .3s; }
 .in-moto .clip { opacity: 1; }
-.num { position: absolute; left: 0; top: 0; padding: 3px 7px; background: var(--carta); font: 11px var(--mono); letter-spacing: .06em; }
+.num { position: absolute; left: 10px; top: 10px; padding: 2px 8px; border-radius: 999px; background: var(--carta); font: 11px var(--mono); letter-spacing: .06em; }
 .play { position: absolute; right: 8px; bottom: 6px; color: var(--carta); font-size: 11px; transition: opacity .3s; }
 .in-moto .play { opacity: 0; }
 .card-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; }
@@ -165,11 +182,11 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 .link a::before { content: "↗ "; color: var(--penna); }
 .torna { margin: 18px 0 0; }
 .chiudi { display: inline-block; font: 12px var(--mono); }
-a.chiudi { padding: 6px 10px; border: 1px solid var(--inchiostro); text-decoration: none; }
+a.chiudi { padding: 6px 12px; border: 1px solid var(--inchiostro); border-radius: 999px; text-decoration: none; }
 
 .sovrapposta { position: fixed; inset: 0; z-index: 30; background: var(--carta) var(--grana); overflow-y: auto; overscroll-behavior: contain; }
 .sovrapposta-pannello { padding: 12px 18px 64px; outline: none; }
-.sovrapposta .chiudi { position: sticky; top: 0; z-index: 1; margin-bottom: 12px; background: var(--carta); }
+.sovrapposta .chiudi { position: sticky; top: 0; z-index: 1; margin-bottom: 12px; background: var(--carta); border-radius: 999px; }
 .sovrapposta .chiudi:hover { background: var(--inchiostro); }
 
 /* ---- Chi sono (pagina a parte) ---- */
@@ -258,7 +275,6 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
   .chi-testa > .foto { grid-row: span 2; }
 }
 @media (min-width: 960px) {
-  .apertura-video { aspect-ratio: 2.2 / 1; }
   /* filtri compatti in una riga: "filtra per tipologia · ruolo · tema" */
   .pannello-filtri, .pannello-filtri.aperto { display: block; position: static; background: none; }
   .pannello-testa, .pannello-piede, .tasto-filtra { display: none; }
@@ -273,10 +289,10 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
   .filtro[open] > summary::after { content: " ▴"; }
   .filtro .voci {
     position: absolute; left: 0; top: calc(100% + 6px); z-index: 15; min-width: 270px;
-    padding: 10px 14px; background: var(--carta) var(--grana); border: 1px solid var(--inchiostro);
+    padding: 10px 14px; background: var(--carta); border: 1px solid var(--inchiostro); border-radius: var(--raggio);
   }
   .filtro + .filtro .voci { left: 12px; }
   .griglia { grid-template-columns: repeat(3, 1fr); }
   .sovrapposta { background: rgba(29, 27, 23, .35); padding: 36px 20px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .sovrapposta-pannello { background: var(--carta) var(--grana); max-width: 920px; margin: 0 auto; padding: 22px 40px 64px; }
+  .sovrapposta-pannello { background: var(--carta); max-width: 920px; margin: 0 auto; padding: 22px 40px 64px; border-radius: calc(var(--raggio) * 1.5); }
 }

@@ -216,13 +216,25 @@ content:
       - name: nome
         label: Nome
         type: string
+      - name: saluto
+        label: Saluto grande
+        type: string
+        description: "Es. Ciao, sono Maria."
       - name: riga
-        label: Riga sotto il nome
+        label: Riga sotto il saluto
         type: string
       - name: video
-        label: Video di apertura
+        label: Video di apertura (orizzontale)
         type: file
-        description: "Parte muto; un tocco attiva l'audio."
+        description: "A tutto schermo. Parte muto; un tocco attiva l'audio."
+      - name: video_verticale
+        label: Video di apertura (verticale, per il telefono)
+        type: file
+        description: "Se manca, anche sul telefono si usa quello orizzontale."
+      - name: saluto_nel_video
+        label: Il saluto è già scritto nel video
+        type: boolean
+        description: "Se sì, sul sito il saluto non si vede (resta solo per Google)."
       - name: sottotitoli
         label: Sottotitoli (file .vtt)
         type: file

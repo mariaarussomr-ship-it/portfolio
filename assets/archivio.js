@@ -190,7 +190,7 @@ tasto.addEventListener("click", () => apriPannello(true));
 // Il tasto fisso compare solo quando l'archivio è sullo schermo.
 if ("IntersectionObserver" in window) {
   tasto.hidden = true;
-  new IntersectionObserver(([v]) => (tasto.hidden = !v.isIntersecting)).observe($("#lavori"));
+  new IntersectionObserver(([v]) => (tasto.hidden = !v.isIntersecting), { rootMargin: "0px 0px -25% 0px" }).observe($("#lavori"));
 }
 $$("[data-chiudi-pannello]").forEach((b) => b.addEventListener("click", () => apriPannello(false)));
 
@@ -287,8 +287,10 @@ window.addEventListener("popstate", (e) => {
 });
 
 // ---- Video di apertura: parte muto, un tocco attiva l'audio ------------------
+// Sul telefono in verticale si usa il video verticale, se c'è.
 const video = $("#video-apertura");
 if (video) {
+  if (video.dataset.verticale && matchMedia("(orientation: portrait)").matches) video.src = video.dataset.verticale;
   const bottone = $("#audio-apertura");
   const audio = () => {
     video.muted = !video.muted;

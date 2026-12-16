@@ -1,7 +1,10 @@
 {
   "nome": "Maria Russo",
+  "saluto": "Ciao, sono Maria",
   "riga": "autrice e producer",
   "video": "",
+  "video_verticale": "",
+  "saluto_nel_video": false,
   "sottotitoli": "",
   "indirizzo_sito": "https://mariaarussomr-ship-it.github.io/portfolio/"
 }

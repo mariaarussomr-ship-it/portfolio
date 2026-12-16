@@ -20,7 +20,7 @@ export const TESTI = {
     filtra_per: "filtra per",
     filtri_attivi: "Filtri attivi",
     togli: (v) => `Togli ${v}`,
-    tocca_per_sentirmi: "↑ tocca per ascoltarmi",
+    tocca_per_sentirmi: "tocca per ascoltarmi",
     vista_mappa: "Mappa",
     vista_griglia: "Griglia",
     azzera: "Azzera filtri",

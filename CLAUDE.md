@@ -316,3 +316,15 @@ movimento, niente 3D, non copiarlo).
 - "Cosa faccio" (al posto di "Services"): forse più avanti, per ora no.
 - Prima di costruire: Maria sistema i testi in contenuti/testi-del-sito.docx
   e prepara video e foto.
+
+## Pezzo 1 della nuova direzione (fatto, 16/12/2026)
+- Fondo bianco, niente grana (--grana: none), immagini con bordi arrotondati
+  (--raggio: 14px), tasti a pillola. Caratteri invariati.
+- Apertura a tutto schermo: saluto grande (sito.json "saluto"), riga, appunto
+  "tocca per ascoltarmi" in blu chiaro sopra il video; testata in bianco sopra
+  il video solo nella pagina principale. Campi nuovi in sito.json:
+  "video_verticale" (telefono in verticale) e "saluto_nel_video" (se il saluto
+  è già nel video, sul sito resta nascosto ma leggibile da Google).
+- Prossimi: pezzo 2 (file di fotogrammi + preferiti in fila orizzontale),
+  pezzo 3 (tutti i progetti a file per tipologia + scheda con frecce).
+
