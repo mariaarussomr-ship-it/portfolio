@@ -78,7 +78,8 @@ function media(p, T, base) {
   return `<div class="media riserva" style="--tinta:${tinta(p.id)}"></div>`;
 }
 
-const sottotitolo = (p) => [p.tipologia, p.dettaglio].filter(pieno).join(" · ");
+// Sotto il titolo solo il dettaglio (deciso da Maria); se è vuoto, la tipologia.
+const sottotitolo = (p) => (pieno(p.dettaglio) ? p.dettaglio : p.tipologia);
 
 // Colore di riserva per i riquadri senza immagine: sempre uguale per lo stesso progetto.
 const TINTE = ["#6b7a8f", "#8a6f5a", "#5f7a63", "#9a8a6a", "#7a5f6e", "#4f6470", "#a07858", "#6e6a5e"];

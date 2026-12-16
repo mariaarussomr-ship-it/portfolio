@@ -23,6 +23,9 @@ Al momento non ho grandi idee su come renderlo graficamente, ma ti inizio a mand
   partner (lista), riconoscimenti, abstract, cosa_ho_fatto, link (lista di
   {testo, url}), immagine, video.
 - I campi vuoti non devono comparire sul sito (niente etichette vuote).
+- Sotto il titolo (griglia e scheda) si vede solo il "dettaglio", scritto da
+  Maria per intero (es. "Documentario Lungometraggio"); se è vuoto (campagne)
+  si vede la tipologia. Deciso da Maria il 16/12/2026.
 - Sul sito si vede sempre data_testo, la data come l'ho scritta io.
 - Riconoscimenti: niente etichetta "Riconoscimenti" e niente icona, solo il
   testo, staccato graficamente dal resto. Gli "Highlights" (es. Tipico Maschio
