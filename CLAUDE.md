@@ -253,9 +253,14 @@ piccole imperfezioni.
   in "Chi sono" quando Maria manda le foto degli oggetti.
 
 ## Da riprendere (fine sessione 14/12/2026)
-- Domande aperte a Maria: Bachelor set 2018 – mag 2019 giusto? Nome esatto
-  "Higher Diploma in Business"? Togliere la nota del freelance che ripete i
-  clienti? Collater.al finisce dic 2026 o è in corso (fine vuota = oggi)?
+- Risposte di Maria (16/12/2026, dal documento dei testi corretto): Bachelor
+  set 2018 – mag 2019, sottovoce della magistrale; "Higher Certificate in
+  Business" (AIT), sottovoce della triennale; nota del freelance tolta, i
+  clienti stanno sotto il titolo "Collaborazioni" (campo titolo_sottovoci);
+  Collater.al finisce dic 2026. Tolta l'etichetta "Disponibile per nuovi
+  progetti" e la nota a margine ("troppo AI"): Claude propone alternative.
+  Ordine tipologie: Documentari, Podcast, Eventi, Campagne. Messaggio
+  "nessun risultato": da riscrivere più simpatico (Claude propone).
 - Linea del tempo con barrette inizio→fine: fatta, da confermare.
 - Materiali in arrivo (rinominati da Maria): immagini/clip per progetto
   (nome file = id del progetto), appunti, calligrafia, video 60 s +
