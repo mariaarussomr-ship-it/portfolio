@@ -346,6 +346,12 @@ movimento, niente 3D, non copiarlo).
   Maria con ffmpeg. Fatti: amal (clip 8–15 s, foto 20 s), european-dives
   (6–13, 8,4), far-from-any-road (13–20, 15), gen-soli (18–25, 20),
   i-once-dreamed-about-this-boat (7–14, 0,4). Momenti da confermare con Maria.
+  Poi (16/12/2026): under-pressure (clip 25–32, foto 30,5; evitati titoli e
+  il logo "Envoyé Spécial"), pulp-podcast (16–23, 16,6), piazza-fontana-
+  storia-di-una-strage (25–32 e foto 30,5: archivio con la sua didascalia di
+  credito), una-prigione-a-cielo-aperto (clip 12–19 checkpoint con
+  sottotitoli; foto 6 s dall'intervista, perché il checkpoint ha scritte),
+  oltre-le-sbarre (23,6–30, foto 25). Il logo "factanza media" resta.
 - I trailer interi (30–90 MB) NON vanno su GitHub: per la scheda servono i
   link YouTube/Vimeo.
 
