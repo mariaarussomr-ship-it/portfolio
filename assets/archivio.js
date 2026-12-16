@@ -382,12 +382,15 @@ function muovi() {
     });
   }
   if (lavoriSez.classList.contains("fila-scorre")) {
+    // la parte ferma sta sotto la testata (alta `alto`): resta ferma finché la sezione la contiene
     const r = lavoriSez.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    const p = Math.min(1, Math.max(0, (alto - r.top) / Math.max(1, r.height - vh + alto)));
     griglia.style.transform = `translateX(${-p * (griglia.scrollWidth - griglia.clientWidth)}px)`;
   }
 }
+let alto = 0; // altezza della testata fissa
 function misura() {
+  alto = $(".testata")?.offsetHeight || 0;
   const attivo = !tutti && computer.matches && !calmo.matches;
   lavoriSez.classList.toggle("fila-scorre", attivo);
   griglia.style.transform = "";

@@ -54,5 +54,6 @@ export const TESTI = {
     il_mio_percorso: "Il mio percorso",
     oggi: "oggi ↑",
     menu_scrivimi: "Scrivimi",
+    qui_maria: "Qui andrà Maria (foto o video fino alle spalle)",
   },
 };

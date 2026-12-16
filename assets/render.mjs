@@ -96,7 +96,7 @@ export function card(p, base, T, { grande = false, n = 0 } = {}) {
     : `<span class="riserva" style="--tinta:${tinta(p.id)}"></span>`;
   const clip = pieno(p.clip) ? `<video class="clip" muted loop playsinline preload="none" data-src="${esc(file(p.clip, base))}"></video>` : "";
   return `<a class="card${grande ? " card-grande" : ""}" href="${esc(base)}progetti/${esc(p.id)}/" data-id="${esc(p.id)}">
-  <span class="card-media">${fondo}${clip}${n ? `<span class="num">${String(n).padStart(2, "0")}</span>` : ""}${clip ? `<span class="play" aria-hidden="true">▶</span>` : ""}</span>
+  <span class="card-media">${fondo}${clip}${clip ? `<span class="play" aria-hidden="true">▶</span>` : ""}</span>
   <span class="card-riga"><span class="card-titolo">${esc(p.titolo)}</span>${pieno(p.data_testo) ? `<span class="card-data">${esc(p.data_testo)}</span>` : ""}</span>
   <span class="card-meta">${esc(sottotitolo(p))}</span>
   ${pieno(p.appunto) ? `<span class="appunto mano">${esc(p.appunto)}</span>` : ""}

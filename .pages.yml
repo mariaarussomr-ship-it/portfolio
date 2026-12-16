@@ -238,6 +238,14 @@ content:
       - name: sottotitoli
         label: Sottotitoli (file .vtt)
         type: file
+      - name: presentazione_titolo
+        label: Presentazione – titolo
+        type: string
+        description: "La parte subito prima dei lavori: i miei ruoli e cosa aspettarsi da me."
+      - name: presentazione_testo
+        label: Presentazione – testo
+        type: text
+        description: "Una breve bio. Se è vuoto la parte non compare."
       - name: indirizzo_sito
         label: Indirizzo del sito
         type: string

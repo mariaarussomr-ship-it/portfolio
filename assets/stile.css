@@ -1,6 +1,7 @@
 /* Aspetto del sito (nuova direzione, 16/12/2026): pulito, fondo bianco,
    immagini con i bordi arrotondati, appunti scritti a mano in blu.
-   Libre Caslon per i testi, IBM Plex Mono per i dati.
+   Kanit per tutto (simile alla ref: titoli larghi e pesanti in maiuscolo),
+   Reenie Beanie per gli appunti a mano.
    Prima il telefono (una colonna), poi gli schermi più larghi. */
 :root {
   --carta: #fff;
@@ -9,8 +10,10 @@
   --grigio: #6f685c;
   --matita: #c9c5bd;
   --penna: #2346c8;
-  --serif: "Libre Caslon Text", Georgia, serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --serif: "Kanit", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Kanit", "Helvetica Neue", Arial, sans-serif;
+  --testata: 56px; /* altezza della testata fissa */
+  --titolo-colore: linear-gradient(180deg, #1d1b17 30%, #77736c);
   --mano: "Reenie Beanie", "Bradley Hand", cursive;
   --grana: none; /* niente più carta: fondo bianco */
   --raggio: 14px;
@@ -24,14 +27,19 @@ html { scroll-behavior: smooth; }
   .fila { transform: none !important; }
 }
 body {
-  margin: 0; font: 17px/1.55 var(--serif); color: var(--inchiostro);
+  margin: 0; font: 300 17px/1.55 var(--serif); color: var(--inchiostro);
   background: var(--carta);
   -webkit-font-smoothing: antialiased;
 }
 body.blocca { overflow: hidden; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 img, video { max-width: 100%; display: block; }
-h1, h2, h3, h4 { font-weight: 400; line-height: 1.1; margin: 0 0 .5em; }
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.1; margin: 0 0 .5em; }
+/* Titoli grandi come nella ref: maiuscolo, molto pesante, sfumatura dal nero al grigio */
+.titolone, .senza-video .saluto, .lavori-testa h2, .chi-testa h1, .scheda-testo h1 {
+  font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92;
+  background: var(--titolo-colore); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 ::selection { background: var(--penna); color: var(--carta); }
 :focus-visible { outline: 2px solid var(--penna); outline-offset: 3px; }
 main { padding: 0 18px 120px; max-width: 1320px; margin: 0 auto; }
@@ -44,16 +52,19 @@ button, select {
 button:hover { background: var(--inchiostro); color: var(--carta); }
 
 /* ---- Testata ---- */
+/* Sempre visibile, anche scendendo. */
 .testata {
-  display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: baseline;
-  padding: 14px 18px; max-width: 1320px; margin: 0 auto;
+  position: sticky; top: 0; z-index: 20; min-height: var(--testata);
+  display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center;
+  padding: 12px max(18px, calc((100vw - 1320px) / 2 + 18px));
+  background: var(--carta);
 }
-.testata-nome { text-decoration: none; font-size: 1.1rem; }
-.testata nav { display: flex; gap: 18px; font: 12px var(--mono); text-transform: lowercase; letter-spacing: .04em; }
+.testata-nome { text-decoration: none; font-size: 1.05rem; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; }
+.testata nav { display: flex; gap: 22px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .testata nav a { text-decoration: none; }
 .testata nav a:hover { color: var(--penna); text-decoration: underline wavy var(--penna); }
 
-.sezione { padding: 64px 0 0; scroll-margin-top: 8px; }
+.sezione { padding: 64px 0 0; scroll-margin-top: var(--testata); }
 
 /* ---- Colore di riserva (finché non ci sono le immagini) ---- */
 .riserva {
@@ -65,13 +76,9 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 .media { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raggio); overflow: hidden; }
 
 /* ---- Apertura: video a tutto schermo ---- */
-/* Sulla pagina principale la testata sta sopra il video, in bianco. */
-.home .testata { position: absolute; top: 0; left: 0; right: 0; z-index: 2; max-width: none; padding: 18px 22px; color: var(--sul-video); }
-.home .testata .menu-scrivimi { color: var(--sul-video); }
-.home .testata nav a:hover { color: var(--sul-video); text-decoration-color: var(--sul-video); }
 .apertura {
   position: relative; width: 100vw; margin-left: calc(50% - 50vw);
-  height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; color: var(--sul-video);
+  height: calc(100vh - var(--testata)); height: calc(100svh - var(--testata)); min-height: 520px; overflow: hidden; color: var(--sul-video);
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 .apertura-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -86,6 +93,31 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
   color: var(--penna-chiara); font-size: 2rem; transform: rotate(-3deg);
 }
 button.audio:hover { background: none; color: var(--sul-video); }
+
+/* Senza video (per ora): saluto in alto al centro, sagoma a mezzo busto davanti
+   (il saluto sta un po' dietro la testa), la riga in basso a sinistra. */
+.senza-video { color: var(--inchiostro); justify-content: flex-start; }
+.senza-video::after { display: none; }
+.senza-video .saluto {
+  position: relative; z-index: 0; margin: 4vh 0 0; padding: 0 12px; text-align: center;
+  font-size: clamp(3.4rem, 17.5vw, 13rem);
+}
+.apertura-figura { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%); height: 62%; aspect-ratio: 400 / 420; }
+.apertura-figura svg { display: block; width: 100%; height: 100%; }
+.senza-video .apertura-riga {
+  position: absolute; z-index: 2; left: 18px; bottom: 22px; max-width: 14em;
+  font: 400 clamp(.85rem, 1.4vw, 1.05rem)/1.45 var(--serif); font-style: normal; text-transform: uppercase; letter-spacing: .08em;
+}
+
+/* ---- Presentazione: ruoli e cosa aspettarsi (come "About me" della ref) ---- */
+.presentazione { text-align: center; padding: 96px 0 40px; }
+.titolone { font-size: clamp(3rem, 13vw, 9.5rem); margin: 0 0 .35em; }
+.presentazione-testo { max-width: 34em; margin: 0 auto 36px; font: 500 clamp(1.1rem, 2.2vw, 1.45rem)/1.6 var(--serif); }
+.tasto-scrivimi {
+  display: inline-block; padding: 12px 30px; border-radius: 999px; background: var(--inchiostro); color: var(--carta);
+  text-decoration: none; font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: .08em;
+}
+.tasto-scrivimi:hover { background: var(--penna); }
 
 /* ---- Passaggio: due file dritte di fotogrammi che scorrono di lato ---- */
 .passaggio { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; display: grid; gap: 14px; padding: 56px 0 0; }
@@ -133,7 +165,7 @@ button.audio:hover { background: none; color: var(--sul-video); }
 
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
-.lavori-testa h2 { font-size: clamp(2.6rem, 9vw, 5.5rem); letter-spacing: -.02em; margin: 0; }
+.lavori-testa h2 { font-size: clamp(2.6rem, 9vw, 6rem); margin: 0; }
 .tasto-insieme {
   border: 0; padding: 4px 0; background: none; font-size: 13px; text-transform: lowercase;
   border-bottom: 1px solid currentColor; border-radius: 0; color: var(--penna);
@@ -200,7 +232,6 @@ button.audio:hover { background: none; color: var(--sul-video); }
 .card:hover .card-media > img, .card:hover .card-media > .riserva { transform: scale(1.03); }
 .clip { opacity: 0; transition: opacity .3s; }
 .in-moto .clip { opacity: 1; }
-.num { position: absolute; left: 10px; top: 10px; padding: 2px 8px; border-radius: 999px; background: var(--carta); font: 11px var(--mono); letter-spacing: .06em; }
 .play { position: absolute; right: 8px; bottom: 6px; color: var(--carta); font-size: 11px; transition: opacity .3s; }
 .in-moto .play { opacity: 0; }
 .card-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; }
@@ -229,7 +260,7 @@ button.audio:hover { background: none; color: var(--sul-video); }
 .scheda-giro a { padding: 4px 9px; border-radius: 999px; text-decoration: none; color: var(--inchiostro); font-size: 14px; }
 .scheda-giro a:hover { background: var(--carta-scura); }
 .scheda-corpo { display: flex; flex-direction: column; gap: 34px; margin-top: 26px; }
-.scheda-testo h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); letter-spacing: -.02em; line-height: 1; margin-bottom: .3em; }
+.scheda-testo h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin-bottom: .3em; }
 .riconoscimenti { margin: 4px 0 24px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); max-width: 34ch; }
 .abstract { font-size: 1.3rem; line-height: 1.45; }
 .scheda section { margin-top: 28px; }
@@ -266,6 +297,7 @@ button.audio:hover { background: none; color: var(--sul-video); }
 .chiudi { display: inline-block; font: 12px var(--mono); }
 a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius: 999px; text-decoration: none; }
 .pagina-progetto main { padding-top: 8px; }
+.pagina-progetto .scheda-barra { top: var(--testata); }
 
 .sovrapposta { position: fixed; inset: 0; z-index: 30; background: var(--carta) var(--grana); overflow-y: auto; overscroll-behavior: contain; }
 .sovrapposta-pannello { padding: 12px 18px 64px; outline: none; }
@@ -280,7 +312,7 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 .email { font-size: clamp(1.1rem, 2.6vw, 1.5rem); text-decoration-color: var(--penna); }
 .email:hover { color: var(--penna); }
 .chi-testa { padding-top: 48px; }
-.chi-testa h1 { font-size: clamp(2.6rem, 9vw, 5.5rem); letter-spacing: -.02em; }
+.chi-testa h1 { font-size: clamp(2.6rem, 9vw, 6rem); }
 .chi-sono .foto { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 20px; }
 .chi-sono .segnaposto.foto { aspect-ratio: 4 / 5; }
 .bio { font-size: 1.25rem; max-width: 60ch; margin-top: 0; }
@@ -360,7 +392,7 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
   .card-fine { width: min(30vw, calc((100vh - 330px) * 16 / 9 * .7)); }
   /* la fila va da bordo a bordo dello schermo; i testi restano allineati al resto */
   .fila-scorre .lavori-dentro {
-    position: sticky; top: 0; height: 100vh; overflow-x: clip;
+    position: sticky; top: var(--testata); height: calc(100vh - var(--testata)); overflow-x: clip;
     width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(18px, calc((100vw - 1284px) / 2));
     display: flex; flex-direction: column; justify-content: center;
   }
@@ -376,7 +408,11 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
 
 /* ---- Schermi più larghi ---- */
 @media (min-width: 700px) {
-  main, .testata { padding-left: 32px; padding-right: 32px; }
+  main { padding-left: 32px; padding-right: 32px; }
+  .testata { padding-left: max(32px, calc((100vw - 1320px) / 2 + 32px)); padding-right: max(32px, calc((100vw - 1320px) / 2 + 32px)); }
+  .senza-video .saluto { font-size: 10.4vw; white-space: nowrap; margin-top: 3vh; }
+  .senza-video .apertura-riga { left: max(32px, calc((100vw - 1320px) / 2 + 32px)); bottom: 32px; }
+  .apertura-figura { height: 72%; }
   .griglia { grid-template-columns: repeat(2, 1fr); }
   .chi-testa { display: grid; grid-template-columns: 340px 1fr; gap: 0 48px; align-items: start; }
   .chi-testa h1 { grid-column: 1 / -1; }

@@ -367,3 +367,23 @@ movimento, niente 3D, non copiarlo).
   Il giro ricomincia dall'inizio. Le frecce della tastiera funzionano.
   Passare da un lavoro all'altro non aggiunge voci alla cronologia: "indietro"
   chiude la scheda.
+
+## Ritocchi dopo il pezzo 3 (chiesti da Maria, 16/12/2026)
+- Niente numeri sui riquadri dei lavori (restano solo nella scheda: "02 / 28").
+- Caratteri simili alla ref (3D Jack): Kanit (300, 400, 500, 800) per tutto,
+  in assets/caratteri; titoli grandi in maiuscolo, 800, sfumati dal nero al
+  grigio (classe .titolone e titoli di pagina). Reenie Beanie per gli appunti.
+  Libre Caslon e IBM Plex Mono tolti (restano nella storia di git).
+- Apertura senza video: "CIAO, SONO MARIA" in maiuscolo, in alto al centro
+  (su una riga sul computer), sagoma a mezzo busto (testa e spalle) come
+  segnaposto per Maria, "autrice e producer" in basso a sinistra. Quando
+  arriva il video si usa ancora il vecchio schema a tutto schermo: da
+  ripensare con Maria (foto/video fino alle spalle al posto della sagoma).
+- Presentazione (#presentazione) tra apertura e passaggio: titolo grande,
+  breve bio, tasto "Scrivimi". Campi presentazione_titolo e
+  presentazione_testo in sito.json (per ora lorem ipsum, da sostituire con
+  il testo di Maria: i suoi ruoli e cosa aspettarsi da lei).
+- Testata sempre visibile (sticky, fondo bianco pieno, --testata 56px); la
+  fila dei preferiti e la barra della scheda stanno sotto la testata.
+- DA FARE PIÙ AVANTI: Maria vuole delle animazioni "cool" (es. testi che
+  compaiono scorrendo, come nella ref).

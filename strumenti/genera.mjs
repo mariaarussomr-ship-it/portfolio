@@ -63,6 +63,21 @@ const menu = (base, qui = "") => `<header class="testata">
 </header>`;
 
 // ---- Pagina principale -------------------------------------------------------
+// Sagoma a mezzo busto (testa e spalle): segnaposto finché non c'è Maria.
+const SAGOMA = `<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><linearGradient id="sagoma-colore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d0c9"/><stop offset="1" stop-color="#b3aea4"/></linearGradient></defs>
+  <path fill="url(#sagoma-colore)" d="M200 26C138 26 112 78 115 136c2 44 22 80 50 98l-3 38c-56 12-118 28-138 82L8 420h384l-16-66c-20-54-82-70-138-82l-3-38c28-18 48-54 50-98 3-58-23-110-85-110Z"/>
+</svg>`;
+
+// Presentazione: i ruoli di Maria e cosa aspettarsi da lei (breve bio), prima dei lavori.
+function presentazione() {
+  if (!pieno(sito.presentazione_testo)) return "";
+  return `<section id="presentazione" class="sezione presentazione">
+  ${pieno(sito.presentazione_titolo) ? `<h2 class="titolone">${esc(sito.presentazione_titolo)}</h2>` : ""}
+  <p class="presentazione-testo">${esc(sito.presentazione_testo)}</p>
+  <a class="tasto-scrivimi" href="chi-sono/#scrivimi">${T.menu_scrivimi}</a>
+</section>`;
+}
 function apertura() {
   // A tutto schermo: video (orizzontale sul computer, verticale sul telefono),
   // saluto grande, riga e l'appunto a mano "tocca per ascoltarmi".
@@ -74,6 +89,14 @@ function apertura() {
           ${pieno(sito.sottotitoli) ? `<track kind="subtitles" src="${esc(file(sito.sottotitoli))}" srclang="it" label="Italiano" default>` : ""}
         </video>`
     : `<div class="apertura-fondo riserva" style="--tinta:#7d7468" role="img" aria-label="${T.video}"></div>`;
+  // Senza video: saluto in maiuscolo in alto al centro (come la ref) e una sagoma
+  // a mezzo busto che fa da segnaposto per Maria (foto o video fino alle spalle).
+  if (!pieno(sito.video))
+    return `<section id="apertura" class="apertura senza-video">
+  <h1 class="saluto">${esc(saluto)}</h1>
+  <div class="apertura-figura" role="img" aria-label="${esc(T.qui_maria)}">${SAGOMA}</div>
+  ${pieno(sito.riga) ? `<p class="apertura-riga">${esc(sito.riga)}</p>` : ""}
+</section>`;
   return `<section id="apertura" class="apertura${sito.saluto_nel_video ? " saluto-nel-video" : ""}">
   ${video}
   <div class="apertura-testi">
@@ -238,6 +261,7 @@ const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito
 ${menu("")}
 <main>
 ${apertura()}
+${presentazione()}
 ${passaggio()}
 ${lavori()}
 </main>
