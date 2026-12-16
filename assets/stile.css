@@ -126,6 +126,8 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 
 /* ---- Griglia dei lavori ---- */
 .griglia { display: grid; grid-template-columns: 1fr; gap: 40px 28px; }
+.griglia .gruppo { grid-column: 1 / -1; margin: 24px 0 -16px; font: 400 1.5rem/1.2 var(--serif, serif); }
+.griglia .gruppo:first-child { margin-top: 0; }
 .card { display: block; text-decoration: none; position: relative; }
 .card-media { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--carta-scura); }
 .card-media > img, .card-media > .riserva, .card-media > .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

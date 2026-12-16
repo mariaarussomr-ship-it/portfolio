@@ -56,7 +56,13 @@ const passa = (p, salta) =>
 
 function aggiorna() {
   const lista = tutti ? ordina(PROGETTI.filter((p) => passa(p)), verso) : PREFERITI;
-  $("#griglia").innerHTML = lista.map((p, i) => card(p, BASE, T, { grande: !tutti && i === 0, n: i + 1 })).join("\n");
+  // "Tutti i progetti": raggruppati per tipologia (ordine di content/filtri.json),
+  // con un titoletto per gruppo; dentro ogni gruppo vale l'ordine scelto.
+  const tipologie = F.gruppi.find((g) => g.chiave === "tipo").voci;
+  if (tutti) lista.sort((a, b) => tipologie.indexOf(a.tipologia) - tipologie.indexOf(b.tipologia)); // sort stabile: tiene l'ordine per data
+  $("#griglia").innerHTML = lista
+    .map((p, i) => `${tutti && p.tipologia !== lista[i - 1]?.tipologia ? `<h3 class="gruppo">${p.tipologia}</h3>` : ""}${card(p, BASE, T, { grande: !tutti && i === 0, n: i + 1 })}`)
+    .join("\n");
   $("#lavori").classList.toggle("solo-preferiti", !tutti);
   const insieme = $("#tasto-insieme");
   insieme.textContent = tutti ? T.vedi_preferiti(PREFERITI.length) : T.vedi_tutti(PROGETTI.length);
