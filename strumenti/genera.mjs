@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TESTI } from "../assets/testi.mjs";
-import { esc, slug, card, scheda, segnaposto, ordina, preparaFiltri, macroTemi, valori, file, tinta, perTipologia, giro } from "../assets/render.mjs";
+import { esc, slug, card, scheda, segnaposto, ordina, preparaFiltri, macroTemi, valori, file, perTipologia, giro } from "../assets/render.mjs";
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(RADICE, "_site");
@@ -57,10 +57,15 @@ ${pieno(immagine) ? `<meta property="og:image" content="${esc(assoluto(immagine)
 </head>`;
 }
 
-const menu = (base, qui = "") => `<header class="testata">
-  <a class="testata-nome" href="${base}">${esc(sito.nome)}</a>
-  <nav aria-label="Sezioni"><a href="${base}#lavori">${T.menu_lavori}</a><a href="${base}chi-sono/"${qui === "chi-sono" ? ' aria-current="page"' : ""}>${T.menu_chi_sono}</a><a class="menu-scrivimi" href="${base}chi-sono/#scrivimi">${T.menu_scrivimi}</a></nav>
+// Menu a bollini, in alto al centro, uguale in tutte le pagine. Sul telefono
+// le voci sono più corte. Nella pagina principale archivio.js segna la voce
+// giusta (tutti / preferiti) e cambia vista senza ricaricare.
+const menu = (base, qui = "") => {
+  const voce = (href, lungo, corto, extra = "") => `<a href="${href}"${extra}><span class="lungo">${lungo}</span>${corto ? `<span class="corto">${corto}</span>` : ""}</a>`;
+  return `<header class="testata">
+  <nav aria-label="Sezioni">${voce(`${base}?tutti#lavori`, T.menu_tutti, T.menu_tutti_corto, ' data-menu="tutti"')}${voce(`${base}#lavori`, T.menu_preferiti, T.menu_preferiti_corto, ' data-menu="preferiti"')}${voce(`${base}chi-sono/`, T.menu_chi_sono, "", qui === "chi-sono" ? ' aria-current="page"' : "")}</nav>
 </header>`;
+};
 
 // ---- Pagina principale -------------------------------------------------------
 // Sagoma a mezzo busto (testa e spalle): segnaposto finché non c'è Maria.
@@ -69,7 +74,40 @@ const SAGOMA = `<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" a
   <path fill="url(#sagoma-colore)" d="M200 26C138 26 112 78 115 136c2 44 22 80 50 98l-3 38c-56 12-118 28-138 82L8 420h384l-16-66c-20-54-82-70-138-82l-3-38c28-18 48-54 50-98 3-58-23-110-85-110Z"/>
 </svg>`;
 
-// Presentazione: i ruoli di Maria e cosa aspettarsi da lei (breve bio), prima dei lavori.
+// Apertura (una volta per visita): a tutto schermo solo il video di Maria, il
+// menu sopra, in basso a sinistra l'audio e in basso a destra "Salta il video".
+// Finito o saltato il video si arriva ai preferiti (assets/archivio.js).
+// Saluto e riga restano nella pagina per Google e per i lettori di schermo.
+const ICONA_AUDIO = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
+  <path class="muto" d="M16 9.5l5 5M21 9.5l-5 5"/>
+  <path class="onde" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/>
+</svg>`;
+function apertura() {
+  const saluto = sito.saluto || sito.nome;
+  const salta = `<a class="salta" id="salta-intro" href="#lavori">${T.salta_video} <span aria-hidden="true">→</span></a>`;
+  // Senza video (per ora): saluto in maiuscolo in alto al centro e una sagoma
+  // a mezzo busto che fa da segnaposto per Maria.
+  if (!pieno(sito.video))
+    return `<section id="apertura" class="apertura senza-video">
+  <h1 class="saluto">${esc(saluto)}</h1>
+  <div class="apertura-figura" role="img" aria-label="${esc(T.qui_maria)}">${SAGOMA}</div>
+  ${pieno(sito.riga) ? `<p class="apertura-riga">${esc(sito.riga)}</p>` : ""}
+  ${salta}
+</section>`;
+  return `<section id="apertura" class="apertura con-video">
+  <video id="video-apertura" class="apertura-fondo" src="${esc(file(sito.video))}"${pieno(sito.video_verticale) ? ` data-verticale="${esc(file(sito.video_verticale))}"` : ""} autoplay muted playsinline>
+    ${pieno(sito.sottotitoli) ? `<track kind="subtitles" src="${esc(file(sito.sottotitoli))}" srclang="it" label="Italiano" default>` : ""}
+  </video>
+  <h1 class="saluto nascosto">${esc(saluto)}</h1>
+  ${pieno(sito.riga) ? `<p class="apertura-riga nascosto">${esc(sito.riga)}</p>` : ""}
+  <button type="button" class="tasto-audio" id="audio-apertura" aria-pressed="false" aria-label="${T.audio_attiva}">${ICONA_AUDIO}</button>
+  ${salta}
+</section>`;
+}
+
+// Presentazione (ruoli e cosa aspettarsi da Maria): tolta dalla pagina
+// principale, andrà in "Chi sono" (pezzo C). Testi in content/sito.json.
 function presentazione() {
   if (!pieno(sito.presentazione_testo)) return "";
   return `<section id="presentazione" class="sezione presentazione">
@@ -78,54 +116,9 @@ function presentazione() {
   <a class="tasto-scrivimi" href="chi-sono/#scrivimi">${T.menu_scrivimi}</a>
 </section>`;
 }
-function apertura() {
-  // A tutto schermo: video (orizzontale sul computer, verticale sul telefono),
-  // saluto grande, riga e l'appunto a mano "tocca per ascoltarmi".
-  // Se il saluto è già scritto nel video (dietro la testa di Maria) sul sito
-  // resta solo per Google e per chi usa un lettore di schermo.
-  const saluto = sito.saluto || sito.nome;
-  const video = pieno(sito.video)
-    ? `<video id="video-apertura" class="apertura-fondo" src="${esc(file(sito.video))}"${pieno(sito.video_verticale) ? ` data-verticale="${esc(file(sito.video_verticale))}"` : ""} autoplay muted loop playsinline>
-          ${pieno(sito.sottotitoli) ? `<track kind="subtitles" src="${esc(file(sito.sottotitoli))}" srclang="it" label="Italiano" default>` : ""}
-        </video>`
-    : `<div class="apertura-fondo riserva" style="--tinta:#7d7468" role="img" aria-label="${T.video}"></div>`;
-  // Senza video: saluto in maiuscolo in alto al centro (come la ref) e una sagoma
-  // a mezzo busto che fa da segnaposto per Maria (foto o video fino alle spalle).
-  if (!pieno(sito.video))
-    return `<section id="apertura" class="apertura senza-video">
-  <h1 class="saluto">${esc(saluto)}</h1>
-  <div class="apertura-figura" role="img" aria-label="${esc(T.qui_maria)}">${SAGOMA}</div>
-  ${pieno(sito.riga) ? `<p class="apertura-riga">${esc(sito.riga)}</p>` : ""}
-</section>`;
-  return `<section id="apertura" class="apertura${sito.saluto_nel_video ? " saluto-nel-video" : ""}">
-  ${video}
-  <div class="apertura-testi">
-    <h1 class="saluto">${esc(saluto)}</h1>
-    ${pieno(sito.riga) ? `<p class="apertura-riga">${esc(sito.riga)}</p>` : ""}
-  </div>
-  ${pieno(sito.video) ? `<button type="button" class="audio mano" id="audio-apertura">${T.tocca_per_sentirmi}</button>` : `<span class="audio mano" aria-hidden="true">${T.tocca_per_sentirmi}</span>`}
-</section>`;
-}
-
-// Passaggio tra l'apertura e i lavori: due file dritte di fotogrammi che
-// scorrono di lato in versi opposti mentre si scende (assets/archivio.js).
-// Solo decorative: i lavori veri sono subito sotto.
-function passaggio() {
-  const tessera = (p) => `<span class="tessera">${pieno(p.immagine) ? `<img src="${esc(file(p.immagine))}" alt="" loading="lazy">` : `<span class="riserva" style="--tinta:${tinta(p.id)}"></span>`}</span>`;
-  // Prima quelli con l'immagine, così si vedono di più; poi gli altri.
-  const tutti = [...progetti.filter((p) => pieno(p.immagine)), ...progetti.filter((p) => !pieno(p.immagine))];
-  const fila = (lista) => `<div class="fila">${[...lista, ...lista].map(tessera).join("")}</div>`;
-  return `<section class="passaggio" id="passaggio" aria-hidden="true">
-  ${fila(tutti.filter((_, i) => i % 2 === 0))}
-  ${fila(tutti.filter((_, i) => i % 2 === 1))}
-</section>`;
-}
 
 // Galleria unica dei lavori: all'inizio i preferiti (selezione = true) in una
-// fila orizzontale (sul computer scorre di lato mentre si scende, sul telefono
-// col dito), poi il tasto per vedere tutti i progetti con filtri e ordine.
-const fineFila = () => `<button type="button" class="card-fine" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>`;
-
+// giostra (assets/archivio.js), poi "Tutti i progetti" con filtri e ordine.
 function lavori() {
   const sel = progetti.filter((p) => p.selezione);
   const gruppi = F.gruppi
@@ -139,7 +132,7 @@ function lavori() {
         .join("\n")}
     </div></details>`)
     .join("\n");
-  return `<section id="lavori" class="sezione lavori solo-preferiti">
+  return `<section id="lavori" class="sezione lavori solo-preferiti" tabindex="-1">
   <div class="lavori-dentro">
   <div class="lavori-testa">
     <h2 id="titolo-lavori">${T.titolo_preferiti}</h2>
@@ -163,7 +156,11 @@ function lavori() {
   </div>
   <div class="griglia" id="griglia">
     ${sel.map((p, i) => card(p, "", T, { n: i + 1 })).join("\n")}
-    ${fineFila()}
+  </div>
+  <div class="giostra-comandi" id="giostra-comandi">
+    <button type="button" class="giostra-freccia" data-giostra="-1" aria-label="${T.indietro}" hidden>←</button>
+    <button type="button" class="giostra-freccia" data-giostra="1" aria-label="${T.avanti}" hidden>→</button>
+    <button type="button" class="giostra-tutti" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>
   </div>
   </div>
   <div class="vuoto" id="vuoto" hidden>
@@ -258,11 +255,10 @@ const datiPerBrowser = JSON.stringify({ progetti, filtri: leggi("filtri.json"), 
 
 const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito.riga : ""}`, descrizione: corto(chi.bio), indirizzo: URL_SITO, base: "" })}
 <body class="home">
+<script>(function(){var h=document.documentElement,vista=0;try{vista=sessionStorage.getItem("intro-vista")}catch(e){}h.classList.add(location.search||location.hash||vista?"senza-intro":"con-intro")})()</script>
 ${menu("")}
 <main>
 ${apertura()}
-${passaggio()}
-${presentazione()}
 ${lavori()}
 </main>
 <div class="sovrapposta" id="sovrapposta" hidden>

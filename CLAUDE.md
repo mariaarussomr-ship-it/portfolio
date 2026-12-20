@@ -385,7 +385,7 @@ movimento, niente 3D, non copiarlo).
   segnaposto per Maria, "autrice e producer" in basso a sinistra. Quando
   arriva il video si usa ancora il vecchio schema a tutto schermo: da
   ripensare con Maria (foto/video fino alle spalle al posto della sagoma).
-- Presentazione (#presentazione) tra passaggio e lavori (spostata da Maria): titolo grande,
+- Presentazione (#presentazione; dal 17/12 tolta dalla home, andrà in Chi sono): titolo grande,
   breve bio, tasto "Scrivimi". Campi presentazione_titolo e
   presentazione_testo in sito.json (per ora lorem ipsum, da sostituire con
   il testo di Maria: i suoi ruoli e cosa aspettarsi da lei).
@@ -404,3 +404,42 @@ movimento, niente 3D, non copiarlo).
   51,15–57,5; under-pressure 6,65–13,65; piazza-fontana 35,95–42,95;
   una-prigione-a-cielo-aperto 2–9. Gen Soli, Pulp, Oltre le sbarre già ok;
   Amal è animazione. I fotogrammi fermi non sono cambiati.
+
+## Storyboard di Maria (17/12/2026) — sostituisce passaggio e presentazione in home
+Riferimenti: due registrazioni (portfolio "alla Martin Cantonny": clic → immagine
+grande a destra e le altre in miniatura a sinistra; giostra "alla by_orb": al
+centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
+- A (fatto, vedi sotto): menu, apertura col video, giostra dei preferiti.
+- B: scheda aperta: il riquadro al centro si ingrandisce e va a destra; a
+  sinistra le miniature degli altri lavori (della lista da cui si arriva). Sotto
+  il video: a sinistra un riquadro con la tipologia; a destra 1ª riga partner ·
+  mesi e anno, 2ª riga ruoli; poi abstract, cosa ho fatto, temi, link. Via le
+  frecce e "prossimo lavoro". Telefono: video sopra, miniature in una striscia.
+- C: "Tutti i progetti" sul computer a griglia (4 per tipologia, 2 righe),
+  sul telefono file da scorrere; "Filtra" in alto a destra che apre un
+  pannello. "Chi sono": video di Maria a sinistra + testo a destra (bio + testo
+  della presentazione) + Scrivimi; sotto la linea del tempo (da ripensare).
+- Il video iniziale si vede una volta per visita; si potrà rivedere in Chi sono.
+
+## Pezzo A (fatto, 17/12/2026)
+- Menu a bollini in alto al centro, fisso, in tutte le pagine (niente nome a
+  sinistra): "Tutti i progetti · I miei preferiti · Chi sono" (telefono:
+  "Progetti · Preferiti · Chi sono"). "Scrivimi" esce dal menu (andrà in Chi
+  sono, pezzo C). In home archivio.js segna la voce attiva e cambia vista
+  senza ricaricare.
+- Apertura (#apertura): strato a tutto schermo sopra la pagina (html.con-intro)
+  con solo il video (muto, non in loop), audio in basso a sinistra (icona),
+  "Salta il video →" in basso a destra. Finito o saltato (anche scorrendo in
+  giù, con ↓ / Esc) sfuma e si arriva ai preferiti; sessionStorage
+  "intro-vista" = una volta per visita. Con un indirizzo con filtri o #ancora
+  non c'è. Saluto e riga restano nascosti per Google. Senza video (per ora):
+  saluto + sagoma + "Salta il video".
+- Tolti dalla home: passaggio (file di fotogrammi) e presentazione (la
+  funzione resta in genera.mjs per Chi sono; testi in sito.json).
+- I miei preferiti = giostra (#griglia.giostra): Under Pressure al centro, a
+  destra il secondo, a sinistra l'ultimo; girano in tondo. Computer: la giostra
+  resta ferma e gira scorrendo la pagina, con una pausa su ogni lavoro.
+  Telefono / riduci movimento: dito, frecce, trackpad, tastiera. Clic su un
+  lavoro di lato → va al centro; su quello al centro → si apre la scheda. La
+  clip di quello al centro parte da sola. Sotto: ← → e "Guarda tutti i
+  progetti →". Il titolo "I miei preferiti" resta solo per i lettori di schermo.

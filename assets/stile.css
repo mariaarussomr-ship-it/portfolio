@@ -24,7 +24,6 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fila { transform: none !important; }
 }
 body {
   margin: 0; font: 300 17px/1.55 var(--serif); color: var(--inchiostro);
@@ -51,18 +50,33 @@ button, select {
 }
 button:hover { background: var(--inchiostro); color: var(--carta); }
 
-/* ---- Testata ---- */
-/* Sempre visibile, anche scendendo. */
+/* ---- Testata: menu a bollini in alto al centro, sempre visibile ---- */
 .testata {
-  position: sticky; top: 0; z-index: 20; min-height: var(--testata);
-  display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center;
-  padding: 12px max(18px, calc((100vw - 1320px) / 2 + 18px));
+  position: sticky; top: 0; z-index: 20; height: var(--testata);
+  display: flex; justify-content: center; align-items: center; padding: 0 10px;
   background: var(--carta);
 }
-.testata-nome { text-decoration: none; font-size: 1.05rem; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; }
-.testata nav { display: flex; gap: 22px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-.testata nav a { text-decoration: none; }
-.testata nav a:hover { color: var(--penna); text-decoration: underline wavy var(--penna); }
+.testata nav { display: flex; gap: 6px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.testata nav a {
+  padding: 8px 15px; border-radius: 999px; background: #efefef; color: var(--inchiostro);
+  text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s;
+}
+.testata nav a:hover { background: #e0e0e0; }
+.testata nav a[aria-current] { background: var(--inchiostro); color: var(--carta); }
+.testata .corto { display: none; }
+@media (max-width: 559px) {
+  .testata nav a { padding: 8px 13px; }
+  .testata .lungo:not(:only-child) { display: none; }
+  .testata .corto { display: inline; }
+}
+/* durante l'apertura il menu sta sopra il video, senza fondo */
+html.con-intro .testata { position: fixed; left: 0; right: 0; z-index: 24; background: none; }
+html.con-intro .testata nav a:not([aria-current]) { background: rgba(236, 236, 236, .85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* testo che si legge solo con i lettori di schermo (e per Google) */
+.nascosto, html.senza-intro .apertura, .solo-preferiti .lavori-testa {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; margin: 0;
+}
 
 .sezione { padding: 64px 0 0; scroll-margin-top: var(--testata); }
 
@@ -75,37 +89,46 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 .segnaposto { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--carta-scura); color: var(--grigio); border-radius: var(--raggio); font: 12px var(--mono); }
 .media { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raggio); overflow: hidden; }
 
-/* ---- Apertura: video a tutto schermo ---- */
+/* ---- Apertura: a tutto schermo solo il video, una volta per visita ----
+   Con lo script è uno strato fisso sopra la pagina (html.con-intro) che poi
+   sfuma (html.intro-esce) e sparisce (html.senza-intro). */
 .apertura {
   position: relative; width: 100vw; margin-left: calc(50% - 50vw);
-  height: calc(100vh - var(--testata)); height: calc(100svh - var(--testata)); min-height: 520px; overflow: hidden; color: var(--sul-video);
-  display: flex; flex-direction: column; justify-content: flex-end;
+  height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; color: var(--sul-video); background: #1d1b17;
 }
+html.con-intro, html.con-intro body { overflow: hidden; }
+html.con-intro .apertura { position: fixed; inset: 0; z-index: 22; width: auto; height: auto; min-height: 0; margin: 0; transition: opacity .6s ease; }
+html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .apertura-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.apertura::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, .35), transparent 45%); }
-.apertura-testi { position: relative; z-index: 1; padding: 0 22px 84px; }
-.saluto { font-size: clamp(3.2rem, 14vw, 11rem); letter-spacing: -.025em; line-height: .95; margin: 0 0 .15em; }
-.apertura-riga { margin: 0; font-size: clamp(1.2rem, 3vw, 1.7rem); font-style: italic; }
-/* Se il saluto è già scritto nel video (dietro la testa) qui resta nascosto. */
-.saluto-nel-video .saluto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.audio {
-  position: absolute; z-index: 1; right: 22px; bottom: 26px; padding: 0; border: 0; background: none;
-  color: var(--penna-chiara); font-size: 2rem; transform: rotate(-3deg);
+.tasto-audio {
+  position: absolute; z-index: 2; left: 18px; bottom: 18px; width: 48px; height: 48px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--inchiostro);
 }
-button.audio:hover { background: none; color: var(--sul-video); }
+.tasto-audio:hover { background: var(--carta); color: var(--inchiostro); }
+.tasto-audio svg { width: 24px; height: 24px; }
+.tasto-audio .onde, .tasto-audio[aria-pressed="true"] .muto { display: none; }
+.tasto-audio[aria-pressed="true"] .onde { display: inline; }
+.salta {
+  position: absolute; z-index: 2; right: 18px; bottom: 18px; padding: 13px 22px; border-radius: 999px;
+  background: var(--inchiostro); color: var(--carta); text-decoration: none;
+  font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .08em;
+}
+.salta:hover { background: var(--penna); }
+.con-video .salta { background: rgba(255, 255, 255, .85); color: var(--inchiostro); }
+.con-video .salta:hover { background: var(--carta); }
 
 /* Senza video (per ora): saluto in alto al centro, sagoma a mezzo busto davanti
    (il saluto sta un po' dietro la testa), la riga in basso a sinistra. */
-.senza-video { color: var(--inchiostro); justify-content: flex-start; }
-.senza-video::after { display: none; }
+.senza-video { color: var(--inchiostro); background: var(--carta); }
 .senza-video .saluto {
-  position: relative; z-index: 0; margin: 4vh 0 0; padding: 0 12px; text-align: center;
+  position: relative; z-index: 0; margin: calc(var(--testata) + 3vh) 0 0; padding: 0 12px; text-align: center;
+  letter-spacing: -.025em; line-height: .95;
   font-size: clamp(3.4rem, 17.5vw, 13rem);
 }
 .apertura-figura { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%); height: 62%; aspect-ratio: 400 / 420; }
 .apertura-figura svg { display: block; width: 100%; height: 100%; }
 .senza-video .apertura-riga {
-  position: absolute; z-index: 2; left: 18px; bottom: 22px; max-width: 14em;
+  position: absolute; z-index: 2; left: 18px; bottom: 84px; max-width: 14em; margin: 0;
   font: 400 clamp(.85rem, 1.4vw, 1.05rem)/1.45 var(--serif); font-style: normal; text-transform: uppercase; letter-spacing: .08em;
 }
 
@@ -118,13 +141,6 @@ button.audio:hover { background: none; color: var(--sul-video); }
   text-decoration: none; font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: .08em;
 }
 .tasto-scrivimi:hover { background: var(--penna); }
-
-/* ---- Passaggio: due file dritte di fotogrammi che scorrono di lato ---- */
-.passaggio { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; display: grid; gap: 14px; padding: 56px 0 0; }
-.fila { display: flex; gap: 14px; width: max-content; will-change: transform; }
-.fila:nth-child(2) { margin-left: -40vw; }
-.tessera { position: relative; flex: none; height: clamp(90px, 15vw, 210px); aspect-ratio: 16 / 9; border-radius: var(--raggio); overflow: hidden; background: var(--carta-scura); }
-.tessera > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---- I miei preferiti: una fila orizzontale ----
    Telefono: si scorre col dito. Computer: la fila resta ferma sullo schermo
@@ -139,13 +155,28 @@ button.audio:hover { background: none; color: var(--sul-video); }
 }
 .solo-preferiti .griglia::-webkit-scrollbar { display: none; }
 .solo-preferiti .card { flex: none; width: 80vw; scroll-snap-align: start; }
-.card-fine {
-  flex: none; width: 62vw; aspect-ratio: 16 / 9; align-self: flex-start; scroll-snap-align: start;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 20px;
-  border: 1px solid var(--inchiostro); border-radius: var(--raggio); background: none; color: var(--inchiostro);
-  font: clamp(1.4rem, 3vw, 2.2rem)/1.1 var(--serif); text-align: left;
+
+/* ---- I miei preferiti: la giostra (assets/archivio.js) ----
+   Un lavoro al centro, più grande, gli altri ai lati; girano in tondo. */
+#griglia.giostra {
+  display: block; position: relative; overflow: hidden; margin: 8px calc(50% - 50vw) 0; padding: 0;
+  scroll-snap-type: none; touch-action: pan-y; --w: 74vw;
 }
-.card-fine:hover { background: var(--inchiostro); color: var(--carta); }
+#griglia.giostra .card {
+  position: absolute; top: 0; left: 50%; width: var(--w); margin-left: calc(var(--w) / -2);
+  transform-origin: 50% 28%; will-change: transform; -webkit-user-select: none; user-select: none;
+}
+#griglia.giostra img { -webkit-user-drag: none; }
+#griglia.giostra .card-riga, #griglia.giostra .card-meta, #griglia.giostra .appunto { transition: opacity .3s; }
+#griglia.giostra .card:not(.al-centro) :is(.card-riga, .card-meta, .appunto) { opacity: 0; }
+.giostra-comandi { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; }
+#lavori:not(.solo-preferiti) .giostra-comandi { display: none; }
+.giostra-freccia { width: 44px; height: 44px; padding: 0; font-size: 16px; }
+.giostra-tutti { padding: 11px 22px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+#lavori:focus { outline: none; }
+/* i preferiti stanno al centro dello schermo (sul computer ci pensa la parte ferma) */
+#lavori.solo-preferiti:not(.fila-scorre) { min-height: calc(100svh - var(--testata)); padding: 24px 0; display: flex; flex-direction: column; justify-content: center; }
+#lavori.fila-scorre { padding-top: 0; }
 
 /* ---- Tutti i progetti: una fila per tipologia che scorre di lato ----
    La fila va da bordo a bordo; il primo riquadro resta allineato al titolo. */
@@ -305,8 +336,6 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 .sovrapposta-pannello { padding: 12px 18px 64px; outline: none; }
 
 /* ---- Chi sono (pagina a parte) ---- */
-.menu-scrivimi { color: var(--penna); }
-.testata nav a[aria-current] { text-decoration: underline; }
 .chi-sono { padding-top: 24px; }
 .scrivimi { padding: 20px 0 28px; border-bottom: 1px solid var(--inchiostro); scroll-margin-top: 8px; }
 .scrivimi-etichetta { margin: 0 0 10px; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--penna); }
@@ -391,14 +420,13 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
   .prossimo-foto { display: block; position: relative; width: 168px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--raggio); background: var(--carta-scura); }
   .prossimo-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .solo-preferiti .card { width: min(42vw, calc((100vh - 330px) * 16 / 9)); }
-  .card-fine { width: min(30vw, calc((100vh - 330px) * 16 / 9 * .7)); }
+  #griglia.giostra { --w: min(52vw, calc((100vh - 290px) * 16 / 9)); }
   /* la fila va da bordo a bordo dello schermo; i testi restano allineati al resto */
   .fila-scorre .lavori-dentro {
     position: sticky; top: var(--testata); height: calc(100vh - var(--testata)); overflow-x: clip;
     width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(18px, calc((100vw - 1284px) / 2));
     display: flex; flex-direction: column; justify-content: center;
   }
-  .fila-scorre .griglia { overflow: visible; scroll-snap-type: none; will-change: transform; }
 }
 
 /* ---- Effetto zoom (View Transitions): il riquadro diventa la scheda, il resto si sfoca ---- */
@@ -411,9 +439,10 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
 /* ---- Schermi più larghi ---- */
 @media (min-width: 700px) {
   main { padding-left: 32px; padding-right: 32px; }
-  .testata { padding-left: max(32px, calc((100vw - 1320px) / 2 + 32px)); padding-right: max(32px, calc((100vw - 1320px) / 2 + 32px)); }
-  .senza-video .saluto { font-size: 10.4vw; white-space: nowrap; margin-top: 3vh; }
-  .senza-video .apertura-riga { left: max(32px, calc((100vw - 1320px) / 2 + 32px)); bottom: 32px; }
+  .senza-video .saluto { font-size: 10.4vw; white-space: nowrap; }
+  .senza-video .apertura-riga { left: max(32px, calc((100vw - 1320px) / 2 + 32px)); bottom: 30px; }
+  .tasto-audio { left: max(32px, calc((100vw - 1320px) / 2 + 32px)); bottom: 28px; }
+  .salta { right: max(32px, calc((100vw - 1320px) / 2 + 32px)); bottom: 28px; }
   .apertura-figura { height: 72%; }
   .griglia { grid-template-columns: repeat(2, 1fr); }
   .chi-testa { display: grid; grid-template-columns: 340px 1fr; gap: 0 48px; align-items: start; }
