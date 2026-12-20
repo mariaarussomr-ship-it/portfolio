@@ -490,7 +490,28 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
 - Filtri di "Tutti i progetti": restano come sono (Maria).
 - Chi sono come nel disegno: niente foto; video di Maria a sinistra (lo stesso
   dell'apertura, con i comandi, così si può rivedere; per ora la sagoma), a
-  destra la bio e la presentazione (presentazione_titolo/testo di sito.json,
-  ancora lorem ipsum), sotto il testo "Scrivimi". Telefono: PRIMA "Scrivimi",
+  destra la bio, sotto il testo "Scrivimi". La presentazione (lorem ipsum)
+  è stata TOLTA il 20/12 (Maria: doppia rispetto alla bio): via anche i campi
+  presentazione_* da sito.json e .pages.yml. Telefono: PRIMA "Scrivimi",
   poi video, poi testo (Maria). Titolo "Chi sono" solo per i lettori di
   schermo (nel disegno non c'è). Linea del tempo invariata (da ripensare).
+
+## Colori delle tipologie (Maria, 20/12/2026)
+- Quattro colori, uno per tipologia, sull'etichetta a sinistra dei riquadri di
+  "Tutti i progetti" e sul riquadro della tipologia nella scheda (attributo
+  data-tipologia): Documentari pesca #f4c6a5, Podcast azzurro #c8d4ff, Eventi
+  giallo #f5df86, Campagne verde #bfe2c6 (in stile.css, facili da cambiare).
+  I filtri restano come sono.
+
+## Animazioni (prima prova, 20/12/2026 — da far vedere a Maria)
+Spunti: sito di Jack (testi che salgono), Cantonny (riquadro che si ingrandisce
+= effetto zoom già fatto), by_orb (giostra). Tutto spento con "riduci movimento".
+- assets/movimento.js (in tutte le pagine): testi e riquadri salgono piano
+  quando entrano nello schermo, uno dopo l'altro (elenco in stile.css,
+  sezione "Movimento", e in movimento.js); il bollino nero del menu scivola
+  sotto la voce scelta. html.anima la mette lo script in testa.
+- Apertura senza video: saluto e sagoma salgono, poi riga, "Salta" e menu.
+- Giostra: dopo l'apertura (e tornando ai preferiti) i lavori arrivano da
+  destra uno dopo l'altro (entraGiostra in archivio.js).
+- Da una pagina all'altra: il menu resta fermo e il resto sfuma
+  (@view-transition).

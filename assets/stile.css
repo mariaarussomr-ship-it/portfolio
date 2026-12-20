@@ -35,7 +35,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 img, video { max-width: 100%; display: block; }
 h1, h2, h3, h4 { font-weight: 500; line-height: 1.1; margin: 0 0 .5em; }
 /* Titoli grandi come nella ref: maiuscolo, molto pesante, sfumatura dal nero al grigio */
-.titolone, .senza-video .saluto, .lavori-testa h2, .chi-testa h1, .scheda-principale h1 {
+.senza-video .saluto, .lavori-testa h2, .chi-testa h1, .scheda-principale h1 {
   font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92;
   background: var(--titolo-colore); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -72,6 +72,13 @@ button:hover { background: var(--inchiostro); color: var(--carta); }
 /* durante l'apertura il menu sta sopra il video, senza fondo */
 html.con-intro .testata { position: fixed; left: 0; right: 0; z-index: 24; background: none; }
 html.con-intro .testata nav a:not([aria-current]) { background: rgba(236, 236, 236, .85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Il bollino nero della voce scelta scivola da una voce all'altra
+   (movimento.js lo aggiunge; senza script resta il fondo nero normale). */
+.testata nav.con-bollino { position: relative; }
+.con-bollino .bollino { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: var(--inchiostro); pointer-events: none; opacity: 0; }
+.con-bollino .bollino.pronto { transition: transform .5s cubic-bezier(.3, .7, .2, 1), width .5s cubic-bezier(.3, .7, .2, 1), opacity .3s; }
+.con-bollino a[aria-current] { background: none; }
+.con-bollino a > span { position: relative; z-index: 1; }
 
 /* testo che si legge solo con i lettori di schermo (e per Google) */
 .nascosto, html.senza-intro .apertura, .solo-preferiti .lavori-testa {
@@ -132,16 +139,6 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
   font: 400 clamp(.85rem, 1.4vw, 1.05rem)/1.45 var(--serif); font-style: normal; text-transform: uppercase; letter-spacing: .08em;
 }
 
-/* ---- Presentazione: ruoli e cosa aspettarsi (come "About me" della ref) ---- */
-.presentazione { text-align: center; padding: 96px 0 40px; }
-.titolone { font-size: clamp(2.4rem, 8.5vw, 6rem); margin: 0 0 .4em; }
-.presentazione-testo { max-width: 34em; margin: 0 auto 36px; font: 500 clamp(1.1rem, 2.2vw, 1.45rem)/1.6 var(--serif); }
-.tasto-scrivimi {
-  display: inline-block; padding: 12px 30px; border-radius: 999px; background: var(--inchiostro); color: var(--carta);
-  text-decoration: none; font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: .08em;
-}
-.tasto-scrivimi:hover { background: var(--penna); }
-
 /* ---- I miei preferiti: senza script una fila che si scorre col dito ---- */
 .solo-preferiti .conteggio { display: none; }
 /* nei preferiti (sono pochi) niente filtri: solo in "Tutti i progetti" */
@@ -189,6 +186,13 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
   font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--inchiostro);
 }
 .card-etichetta + .card-etichetta { white-space: nowrap; }
+/* Un colore per tipologia (anche nel riquadro della scheda). Per cambiarli
+   basta cambiare questi quattro valori. */
+[data-tipologia="documentari"] { --tipo: #f4c6a5; }
+[data-tipologia="podcast"] { --tipo: #c8d4ff; }
+[data-tipologia="eventi"] { --tipo: #f5df86; }
+[data-tipologia="campagne"] { --tipo: #bfe2c6; }
+.card-etichetta[data-tipologia], .scheda-tipo[data-tipologia] { background: var(--tipo, none); border-color: var(--tipo, var(--matita)); }
 
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
@@ -350,8 +354,6 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 .chi-testa .scrivimi { grid-area: scrivimi; }
 .chi-segnaposto { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--raggio); background: #ebe9e4; }
 .chi-segnaposto svg { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 88%; width: auto; }
-.chi-testo .titolone { font-size: clamp(1.8rem, 4vw, 3rem); margin: 32px 0 .3em; }
-.chi-testo .presentazione-testo { margin: 0; max-width: 60ch; font: 300 1.1rem/1.6 var(--serif); }
 .bio { font-size: 1.25rem; max-width: 60ch; margin-top: 0; }
 .nota-margine { font-family: var(--mano); color: var(--penna); font-size: 1.7rem; line-height: 1.05; margin: 0 0 28px; transform: rotate(-1.5deg); max-width: 32ch; }
 .percorso { padding-top: 48px; }
@@ -488,3 +490,39 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
   .filtro + .filtro .voci { left: 12px; }
   .griglia { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---- Movimento -----------------------------------------------------------
+   Niente di questo succede se nel telefono/computer è attivo "riduci movimento".
+   1. Testi e riquadri salgono piano quando entrano nello schermo (sito di Jack).
+      movimento.js aggiunge .visto; html.anima la mette lo script in testa. */
+@media (prefers-reduced-motion: no-preference) {
+  .anima :is(#lavori:not(.solo-preferiti) #griglia > .card, .lavori-testa h2, .scheda-principale > :not(.scheda-media), .miniature li,
+    .chi-video, .chi-testo > *, .chi-testa .scrivimi, .percorso > h2, .linea-tempo ol > li) {
+    transition: opacity .8s ease var(--ritardo, 0ms), translate .9s cubic-bezier(.2, .7, .2, 1) var(--ritardo, 0ms);
+  }
+  .anima :is(#lavori:not(.solo-preferiti) #griglia > .card, .lavori-testa h2, .scheda-principale > :not(.scheda-media), .miniature li,
+    .chi-video, .chi-testo > *, .chi-testa .scrivimi, .percorso > h2, .linea-tempo ol > li):not(.visto) {
+    opacity: 0; translate: 0 32px;
+  }
+
+  /* 2. L'apertura (finché non c'è il video): il saluto e la sagoma salgono,
+        poi compaiono la riga, "Salta il video" e il menu. */
+  html.con-intro .senza-video .saluto { animation: sale 1s cubic-bezier(.2, .7, .2, 1) .15s backwards; }
+  html.con-intro .senza-video .apertura-figura { animation: sale-sagoma 1.3s cubic-bezier(.2, .7, .2, 1) .45s backwards; }
+  html.con-intro .apertura :is(.apertura-riga, .salta) { animation: compare .8s ease 1.2s backwards; }
+  html.con-intro .testata nav { animation: scende .7s cubic-bezier(.2, .7, .2, 1) 1s backwards; }
+
+  /* 3. La giostra: dopo il video i preferiti arrivano da destra, uno dopo
+        l'altro (by_orb). archivio.js mette .entra per un attimo. */
+  #griglia.giostra.entra > .card { animation: giostra-entra 1.1s cubic-bezier(.2, .75, .15, 1) var(--entra, 0ms) backwards; }
+  .giostra-comandi { transition: opacity .6s ease .5s; }
+  #griglia.entra + .giostra-comandi { opacity: 0; transition: none; }
+
+  /* 4. Da una pagina all'altra: il menu resta fermo, il resto sfuma. */
+  @view-transition { navigation: auto; }
+}
+@keyframes sale { from { opacity: 0; translate: 0 40px; } }
+@keyframes sale-sagoma { from { translate: 0 35%; } }
+@keyframes compare { from { opacity: 0; } }
+@keyframes scende { from { opacity: 0; translate: 0 -14px; } }
+@keyframes giostra-entra { from { opacity: 0; translate: 42vw 0; } }

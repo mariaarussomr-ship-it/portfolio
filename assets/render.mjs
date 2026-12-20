@@ -106,7 +106,7 @@ export function cardGriglia(p, base) {
   return `<a class="card card-griglia" href="${esc(base)}progetti/${esc(p.id)}/" data-id="${esc(p.id)}">
   <span class="card-titolo">${esc(p.titolo)}</span>
   <span class="card-media">${fondo}${clip}${clip ? `<span class="play" aria-hidden="true">▶</span>` : ""}</span>
-  <span class="card-etichette"><span class="card-etichetta">${esc(sottotitolo(p))}</span>${anni(p) ? `<span class="card-etichetta">${esc(anni(p))}</span>` : ""}</span>
+  <span class="card-etichette"><span class="card-etichetta" data-tipologia="${esc(slug(p.tipologia || ""))}">${esc(sottotitolo(p))}</span>${anni(p) ? `<span class="card-etichetta">${esc(anni(p))}</span>` : ""}</span>
   ${pieno(p.appunto) ? `<span class="appunto mano">${esc(p.appunto)}</span>` : ""}
 </a>`;
 }
@@ -182,7 +182,7 @@ export function scheda(p, base, T, temaVersoMacro, nav = null) {
   const ruoli = pieno(p.ruoli) ? p.ruoli.map(esc).join(" · ") : "";
   if (pieno(sottotitolo(p)) || chi || ruoli)
     r.push(`<div class="scheda-info">
-    ${pieno(sottotitolo(p)) ? `<p class="scheda-tipo"><span class="nascosto">${esc(T.tipologia)}: </span>${esc(sottotitolo(p))}</p>` : ""}
+    ${pieno(sottotitolo(p)) ? `<p class="scheda-tipo" data-tipologia="${esc(slug(p.tipologia || ""))}"><span class="nascosto">${esc(T.tipologia)}: </span>${esc(sottotitolo(p))}</p>` : ""}
     ${chi || ruoli ? `<div class="scheda-chi">${chi ? `<p>${chi}</p>` : ""}${ruoli ? `<p class="scheda-ruoli"><span class="nascosto">${esc(T.ruoli)}: </span>${ruoli}</p>` : ""}</div>` : ""}
   </div>`);
   if (pieno(p.abstract)) r.push(`<p class="abstract">${esc(p.abstract)}</p>`);

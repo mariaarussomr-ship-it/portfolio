@@ -54,6 +54,8 @@ ${pieno(immagine) ? `<meta property="og:image" content="${esc(assoluto(immagine)
 <meta name="twitter:card" content="${pieno(immagine) ? "summary_large_image" : "summary"}">
 <link rel="stylesheet" href="${base}assets/caratteri.css">
 <link rel="stylesheet" href="${base}assets/stile.css">
+<script>(function(){var h=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("anima");setTimeout(function(){if(!window.movimentoPronto)h.classList.remove("anima")},3000)})()</script>
+<script src="${base}assets/movimento.js" defer></script>
 </head>`;
 }
 
@@ -103,17 +105,6 @@ function apertura() {
   ${pieno(sito.riga) ? `<p class="apertura-riga nascosto">${esc(sito.riga)}</p>` : ""}
   <button type="button" class="tasto-audio" id="audio-apertura" aria-pressed="false" aria-label="${T.audio_attiva}">${ICONA_AUDIO}</button>
   ${salta}
-</section>`;
-}
-
-// Presentazione (ruoli e cosa aspettarsi da Maria): tolta dalla pagina
-// principale, andrà in "Chi sono" (pezzo C). Testi in content/sito.json.
-function presentazione() {
-  if (!pieno(sito.presentazione_testo)) return "";
-  return `<section id="presentazione" class="sezione presentazione">
-  ${pieno(sito.presentazione_titolo) ? `<h2 class="titolone">${esc(sito.presentazione_titolo)}</h2>` : ""}
-  <p class="presentazione-testo">${esc(sito.presentazione_testo)}</p>
-  <a class="tasto-scrivimi" href="chi-sono/#scrivimi">${T.menu_scrivimi}</a>
 </section>`;
 }
 
@@ -227,8 +218,8 @@ function lineaDelTempo(voci) {
 }
 
 // Chi sono (disegno di Maria): niente foto; a sinistra il video di Maria (lo
-// stesso dell'apertura, qui con i comandi: si può rivedere), a destra la bio e
-// la presentazione, sotto "Scrivimi". Sul telefono "Scrivimi" va per primo.
+// stesso dell'apertura, qui con i comandi: si può rivedere), a destra la bio,
+// sotto "Scrivimi". Sul telefono "Scrivimi" va per primo.
 function paginaChiSono() {
   const base = "../";
   const c = chi.contatti || {};
@@ -247,8 +238,6 @@ ${menu(base, "chi-sono")}
     <div class="chi-testo">
       ${pieno(chi.bio) ? `<p class="bio">${esc(chi.bio)}</p>` : ""}
       ${pieno(chi.nota_margine) ? `<aside class="nota-margine">${esc(chi.nota_margine)}</aside>` : ""}
-      ${pieno(sito.presentazione_titolo) ? `<h2 class="titolone">${esc(sito.presentazione_titolo)}</h2>` : ""}
-      ${pieno(sito.presentazione_testo) ? `<p class="presentazione-testo">${esc(sito.presentazione_testo)}</p>` : ""}
     </div>
     ${pieno(c.email) || pieno(c.titolo) ? `<section class="scrivimi" id="scrivimi">
       ${pieno(c.etichetta) ? `<p class="scrivimi-etichetta">${esc(c.etichetta)}</p>` : ""}

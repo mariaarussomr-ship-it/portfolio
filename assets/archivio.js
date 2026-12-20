@@ -395,6 +395,7 @@ function finisciIntro(dolce) {
   if (dolce && !fermo.matches) {
     html.classList.add("intro-esce");
     $("#lavori").focus({ preventScroll: true });
+    if (!tutti) entraGiostra(250);
     setTimeout(chiudi, 900); // la pagina resta ferma ancora un attimo dopo la dissolvenza
   } else chiudi();
 }
@@ -451,6 +452,7 @@ $$("[data-menu]").forEach((a) =>
       aggiorna();
     }
     scriviIndirizzo();
+    if (!tutti) entraGiostra();
     requestAnimationFrame(() => $("#lavori").scrollIntoView());
   })
 );
@@ -505,6 +507,19 @@ function disponi() {
     G.carte.forEach((c, i) => c.classList.toggle("al-centro", i === centro));
     clipGiostra();
   }
+}
+
+// Entrata (spunto by_orb): i preferiti arrivano da destra uno dopo l'altro,
+// da sinistra verso destra. Dopo l'apertura, tornando ai preferiti dal menu e
+// all'arrivo sulla pagina se l'apertura non c'è.
+function entraGiostra(attesa = 0) {
+  if (!G.attiva || fermo.matches) return;
+  G.carte.forEach((c, i) => c.style.setProperty("--entra", `${attesa + (distanza(i) + 2) * 110}ms`));
+  griglia.classList.remove("entra");
+  void griglia.offsetWidth; // fa ripartire l'animazione
+  griglia.classList.add("entra");
+  clearTimeout(G.entrata);
+  G.entrata = setTimeout(() => griglia.classList.remove("entra"), attesa + 1700);
 }
 
 // La clip del lavoro al centro parte da sola (se la giostra si vede).
@@ -610,3 +625,4 @@ computer.addEventListener("change", misura);
 
 leggiIndirizzo();
 aggiorna();
+if (introFinita) entraGiostra();
