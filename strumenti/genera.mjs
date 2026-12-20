@@ -17,7 +17,7 @@ const sito = leggi("sito.json");
 const chi = leggi("chi-sono.json");
 const F = preparaFiltri(leggi("filtri.json"));
 const progetti = leggi("progetti.json").map((p) => ({ ...p, macro_temi: macroTemi(p, F.temaVersoMacro) }));
-// Ordine delle frecce nelle pagine dei progetti: come "Tutti i progetti".
+// Miniature nelle pagine dei progetti: gli altri lavori della stessa tipologia, nell'ordine di "Tutti i progetti".
 const ORDINE_TUTTI = perTipologia(progetti, F.gruppi.find((g) => g.chiave === "tipo").voci);
 
 // Controlli: avvisa se qualcosa nei dati non torna (non blocca il sito).
@@ -285,7 +285,7 @@ function paginaProgetto(p) {
 ${menu(base)}
 <main>
   <article class="scheda">
-${scheda(p, base, T, F.temaVersoMacro, giro(ORDINE_TUTTI, p.id, T.titolo_tutti))}
+${scheda(p, base, T, F.temaVersoMacro, giro(ORDINE_TUTTI.filter((q) => q.tipologia === p.tipologia), p.id, p.tipologia))}
   </article>
 </main>
 <script>matchMedia("(prefers-reduced-motion: reduce)").matches && document.querySelectorAll("video[autoplay]").forEach((v) => (v.removeAttribute("autoplay"), v.pause()));</script>

@@ -55,7 +55,7 @@ function scriviIndirizzo() {
 const passa = (p, salta) =>
   F.gruppi.every((g) => g.chiave === salta || !scelte[g.chiave].size || valori(p, g.campo).some((v) => scelte[g.chiave].has(slug(v))));
 
-// Lista che si sta guardando (serve alle frecce della scheda aperta).
+// Lista che si sta guardando (serve alle miniature della scheda aperta).
 let inVista = { lista: PREFERITI, contesto: T.titolo_preferiti };
 
 function aggiorna() {
@@ -257,12 +257,18 @@ function zoom(id, cambia) {
   });
 }
 
-// Frecce della scheda: la lista che si sta guardando; se il lavoro non c'è
-// (es. aperto da un indirizzo), l'ordine di "Tutti i progetti".
-const navDi = (id) => giro(inVista.lista, id, inVista.contesto) || giro(perTipologia(PROGETTI, TIPOLOGIE), id, T.titolo_tutti);
+// Miniature della scheda: dai preferiti gli altri preferiti; da "Tutti i
+// progetti" (o da un indirizzo) gli altri lavori della stessa tipologia.
+function navDi(id) {
+  const p = PER_ID[id];
+  if (!tutti && PREFERITI.includes(p)) return giro(PREFERITI, id, T.titolo_preferiti);
+  const base = inVista.lista.includes(p) ? inVista.lista : perTipologia(PROGETTI, TIPOLOGIE);
+  return giro(base.filter((q) => q.tipologia === p.tipologia), id, p.tipologia);
+}
 
-// voce: "nuova" (apre dalla lista), "sostituisci" (frecce: indietro chiude comunque), false (indietro/avanti del browser)
-function apriScheda(id, voce) {
+// voce: "nuova" (apre dalla lista), "sostituisci" (miniature: indietro chiude comunque), false (indietro/avanti del browser)
+// da: la miniatura cliccata, che si ingrandisce fino a diventare il video grande
+function apriScheda(id, voce, da = null) {
   const p = PER_ID[id];
   if (!p) return;
   aperto = id;
@@ -275,7 +281,16 @@ function apriScheda(id, voce) {
     document.body.classList.add("blocca");
     $(".sovrapposta-pannello").focus({ preventScroll: true });
   };
-  sovrapposta.hidden ? zoom(id, mostra) : mostra();
+  if (sovrapposta.hidden) zoom(id, mostra);
+  else if (da && document.startViewTransition && !fermo.matches) {
+    da.style.viewTransitionName = "zoom";
+    document.startViewTransition(() => {
+      da.style.viewTransitionName = "";
+      mostra();
+      const g = $("#scheda-contenuto .media");
+      if (g) g.style.viewTransitionName = "zoom";
+    }).finished.finally(() => $$("[style*='view-transition-name']").forEach((el) => (el.style.viewTransitionName = "")));
+  } else mostra();
   document.title = `${p.titolo} – ${TITOLO.split(" – ")[0]}`;
   if (voce) storia(voce === "nuova" ? "pushState" : "replaceState", { scheda: id }, "", `${BASE}progetti/${id}/`);
 }
@@ -283,6 +298,13 @@ function apriScheda(id, voce) {
 function nascondiScheda() {
   if (sovrapposta.hidden) return;
   zoom(aperto, () => {
+    const i = G.carte.findIndex((c) => c.dataset.id === aperto);
+    if (G.attiva && i >= 0) {
+      cancelAnimationFrame(G.anim);
+      G.anim = 0;
+      G.pos = G.meta = i;
+      disponi();
+    }
     sovrapposta.hidden = true;
     document.body.classList.remove("blocca");
     ultimoFocus?.focus({ preventScroll: true });
@@ -310,7 +332,8 @@ sovrapposta.addEventListener("click", (e) => {
   const v = e.target.closest("[data-vai]");
   if (v && !speciale) {
     e.preventDefault();
-    return apriScheda(v.dataset.vai, "sostituisci");
+    if (v.dataset.vai !== aperto) apriScheda(v.dataset.vai, "sostituisci", v.querySelector(".miniatura-foto"));
+    return;
   }
   // Temi e ruoli nella scheda: tornano all'archivio filtrato su quella voce.
   const a = e.target.closest("a[data-filtro]");
@@ -326,10 +349,11 @@ sovrapposta.addEventListener("click", (e) => {
   $("#lavori").scrollIntoView();
 });
 document.addEventListener("keydown", (e) => {
-  // Frecce della tastiera: lavoro prima/dopo nella scheda aperta.
+  // Frecce della tastiera: lavoro prima/dopo tra le miniature della scheda aperta.
   if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !sovrapposta.hidden && !e.target.closest("input, select, textarea")) {
-    const v = $(`#scheda-contenuto .scheda-giro [data-vai]:${e.key === "ArrowLeft" ? "first" : "last"}-of-type`);
-    if (v) apriScheda(v.dataset.vai, "sostituisci");
+    const id = $("#scheda-contenuto .miniature")?.dataset[e.key === "ArrowLeft" ? "prima" : "dopo"];
+    const da = id && $(`#scheda-contenuto .miniatura[data-vai="${CSS.escape(id)}"] .miniatura-foto`);
+    if (id) apriScheda(id, "sostituisci", da);
     return;
   }
   if (!introFinita && (["Escape", "ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.target.closest("button, a")))) {
@@ -422,13 +446,18 @@ $$("[data-menu]").forEach((a) =>
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     finisciIntro(false);
+    if (!sovrapposta.hidden) {
+      sovrapposta.hidden = true;
+      document.body.classList.remove("blocca");
+      document.title = TITOLO;
+    }
     const vuole = a.dataset.menu === "tutti";
     if (vuole !== tutti) {
       tutti = vuole;
       if (!tutti) F.gruppi.forEach((g) => scelte[g.chiave].clear());
-      scriviIndirizzo();
       aggiorna();
     }
+    scriviIndirizzo();
     requestAnimationFrame(() => $("#lavori").scrollIntoView());
   })
 );

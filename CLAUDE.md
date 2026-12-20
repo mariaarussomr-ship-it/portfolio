@@ -458,3 +458,18 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
 - PROVVISORIO (Maria, 20/12/2026): finché progettiamo, l'apertura si vede a
   ogni visita (INTRO_SEMPRE = true in strumenti/genera.mjs). Prima di andare
   online rimetterlo a false (= una volta per visita).
+
+## Pezzo B (fatto, 20/12/2026) — scheda aperta
+- Computer: a sinistra "← Chiudi" e le miniature (2 per riga, con il titolo
+  piccolo; quella del lavoro aperto è contornata), ferme mentre si scende; a
+  destra video grande, titolo, riconoscimenti a mano, poi due riquadri:
+  tipologia (= dettaglio) | partner · data e sotto i ruoli; poi abstract, cosa
+  ho fatto, temi (cliccabili), link (5 o più: elenco numerato su 4 colonne).
+  Telefono: una colonna, miniature in fondo in una striscia da scorrere.
+- Miniature = la lista da cui si arriva: dai preferiti gli altri preferiti; da
+  "Tutti i progetti" (anche filtrati) e nelle pagine vere i lavori della stessa
+  tipologia. Clic su una miniatura: si ingrandisce nel video grande. Le frecce
+  della tastiera passano al lavoro prima/dopo. Tolti frecce e "prossimo lavoro".
+- La scheda sopra la lista sta sotto il menu, che resta visibile: cliccando il
+  menu la scheda si chiude. Chiudendo, la giostra si ferma sull'ultimo lavoro
+  guardato.

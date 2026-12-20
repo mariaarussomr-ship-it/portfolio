@@ -35,7 +35,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 img, video { max-width: 100%; display: block; }
 h1, h2, h3, h4 { font-weight: 500; line-height: 1.1; margin: 0 0 .5em; }
 /* Titoli grandi come nella ref: maiuscolo, molto pesante, sfumatura dal nero al grigio */
-.titolone, .senza-video .saluto, .lavori-testa h2, .chi-testa h1, .scheda-testo h1 {
+.titolone, .senza-video .saluto, .lavori-testa h2, .chi-testa h1, .scheda-principale h1 {
   font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92;
   background: var(--titolo-colore); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -266,31 +266,46 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .card-grande .card-titolo { font-size: clamp(1.5rem, 3.4vw, 2.3rem); }
 
 /* ---- Scheda del progetto (pagina vera e scheda sopra la lista) ----
-   In alto "Chiudi" e le frecce; video grande; testi a destra e dati a sinistra
-   (sul telefono una colonna: prima i testi); in fondo "prossimo lavoro". */
-.scheda { max-width: 1180px; margin: 0 auto; }
-.scheda-barra {
-  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 0; margin-bottom: 6px; background: var(--carta);
-}
-.scheda-barra .chiudi { background: var(--carta); }
+   Telefono: "Chiudi", video, testi e in fondo le miniature degli altri lavori
+   (una striscia da scorrere col dito). Computer: due colonne, vedi sotto. */
+.scheda { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; }
+.scheda-lato { display: contents; }
+.scheda-barra { order: 0; position: sticky; top: 0; z-index: 2; padding: 10px 0; margin-bottom: 6px; background: var(--carta); }
+.scheda-principale { order: 1; min-width: 0; }
+.scheda-altri { order: 2; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--matita); }
+.scheda-barra .chiudi { background: var(--carta); white-space: nowrap; }
 .scheda-barra .chiudi:hover { background: var(--inchiostro); color: var(--carta); }
-.scheda-giro { display: flex; align-items: center; gap: 4px; font: 12px var(--mono); color: var(--grigio); }
-.scheda-dove { margin-right: 8px; white-space: nowrap; }
-.scheda-contesto { display: none; }
-.scheda-barra .chiudi { white-space: nowrap; }
-.scheda-giro a { padding: 4px 9px; border-radius: 999px; text-decoration: none; color: var(--inchiostro); font-size: 14px; }
-.scheda-giro a:hover { background: var(--carta-scura); }
-.scheda-corpo { display: flex; flex-direction: column; gap: 34px; margin-top: 26px; }
-.scheda-testo h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin-bottom: .3em; }
-.riconoscimenti { margin: 4px 0 24px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); max-width: 34ch; }
+.scheda-contesto { margin: 0 0 12px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.miniature {
+  list-style: none; margin: 0 -18px; padding: 0 18px 6px; display: flex; gap: 10px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-padding: 0 18px;
+}
+.miniature::-webkit-scrollbar { display: none; }
+.miniature li { flex: none; width: 40vw; scroll-snap-align: start; }
+.miniatura { display: block; text-decoration: none; }
+.miniatura-foto { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--carta-scura); }
+.miniatura-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.miniatura-titolo { display: block; margin-top: 5px; font: 11px/1.3 var(--mono); color: var(--grigio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.miniatura:hover .miniatura-titolo, .miniatura[aria-current] .miniatura-titolo { color: var(--inchiostro); }
+.miniatura[aria-current] .miniatura-foto { outline: 2px solid var(--inchiostro); outline-offset: 2px; }
+.miniatura:not([aria-current]) .miniatura-foto > * { transition: opacity .2s; }
+.miniatura:not([aria-current]):hover .miniatura-foto > * { opacity: .8; }
+
+.scheda-principale h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin: 24px 0 .2em; }
+.riconoscimenti { margin: 4px 0 18px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); max-width: 34ch; }
+/* i due riquadri sotto il video: tipologia | partner · data, e sotto i ruoli */
+.scheda-info { display: grid; gap: 10px; margin: 18px 0 32px; }
+.scheda-tipo, .scheda-chi { margin: 0; padding: 14px 18px; border-radius: var(--raggio); }
+.scheda-tipo { border: 1px solid var(--inchiostro); font: 500 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; align-self: start; }
+.scheda-chi { background: #f2f2f2; font: 14px/1.55 var(--mono); }
+.scheda-chi p { margin: 0; }
+.scheda-ruoli { color: var(--grigio); }
 .abstract { font-size: 1.3rem; line-height: 1.45; }
+.scheda-principale > p, .scheda-principale > section { max-width: 50em; }
 .scheda section { margin-top: 28px; }
-.scheda h2, .scheda-dati dt { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--grigio); margin: 0 0 8px; }
+.scheda h2 { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--grigio); margin: 0 0 8px; }
 .scheda p { margin: 0 0 10px; }
-.scheda-dati { margin: 0; padding-top: 20px; border-top: 1px solid var(--matita); display: grid; gap: 18px; font: 14px/1.6 var(--mono); }
-.scheda-dati dt { margin-bottom: 3px; }
-.scheda-dati dd { margin: 0; }
 .etichette { list-style: none; padding: 0; margin: 0; }
 .etichette li { display: inline; white-space: nowrap; }
 .etichette li:not(:last-child)::after { content: "\00a0·"; color: var(--grigio); }
@@ -299,30 +314,22 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .link { padding-left: 0; margin: 0; list-style: none; }
 .link a::before { content: "↗ "; color: var(--penna); }
 /* 5 link o più: elenco numerato piccolo (4 colonne sul computer) */
+.link-tanti { max-width: none !important; }
 .link-tanti ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 24px; }
 .link-tanti a { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--carta-scura); text-decoration: none; font-size: 1.05rem; line-height: 1.3; }
 .link-tanti .n { font: 11px var(--mono); color: var(--grigio); }
 .link-tanti .t { flex: 1; }
 .link-tanti .f { color: var(--penna); font-size: 12px; }
 .link-tanti a:hover .t { text-decoration: underline wavy var(--penna) 1px; text-underline-offset: 4px; }
-/* prossimo lavoro */
-.prossimo {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; margin-top: 56px; padding-top: 22px;
-  border-top: 1px solid var(--matita); text-decoration: none;
-}
-.prossimo-et { grid-column: 1 / -1; font: 12px var(--mono); color: var(--grigio); }
-.prossimo-titolo { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
-.prossimo-foto { display: none; }
-.prossimo-freccia { font-size: 1.8rem; transition: transform .3s; }
-.prossimo:hover .prossimo-freccia { transform: translateX(6px); }
-.prossimo:hover .prossimo-titolo { text-decoration: underline wavy var(--penna) 1px; text-underline-offset: 6px; }
 .chiudi { display: inline-block; font: 12px var(--mono); }
 a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius: 999px; text-decoration: none; }
 .pagina-progetto main { padding-top: 8px; }
 .pagina-progetto .scheda-barra { top: var(--testata); }
 
-.sovrapposta { position: fixed; inset: 0; z-index: 30; background: var(--carta) var(--grana); overflow-y: auto; overscroll-behavior: contain; }
-.sovrapposta-pannello { padding: 12px 18px 64px; outline: none; }
+/* la scheda sopra la lista: tutta la pagina sotto il menu, che resta visibile */
+.sovrapposta { position: fixed; top: var(--testata); left: 0; right: 0; bottom: 0; z-index: 30; background: var(--carta); overflow-y: auto; overscroll-behavior: contain; }
+.sovrapposta-pannello { padding: 4px 18px 64px; outline: none; }
+.testata { view-transition-name: testata; } /* durante l'effetto zoom il menu resta fermo */
 
 /* ---- Chi sono (pagina a parte) ---- */
 .chi-sono { padding-top: 24px; }
@@ -391,22 +398,28 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 }
 
 @media (min-width: 700px) {
-  .scheda-contesto { display: inline; }
+  .scheda-info { grid-template-columns: minmax(180px, 260px) 1fr; }
+  .miniature li { width: 24vw; }
+  .sovrapposta-pannello { padding: 14px 32px 72px; }
   .gruppo-lavori { grid-template-columns: repeat(2, 1fr); }
   .link-tanti ol { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 900px) {
   .gruppo-lavori { grid-template-columns: repeat(3, 1fr); }
-  .scheda-corpo { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 0 64px; margin-top: 40px; }
-  .scheda-dati { grid-column: 1; grid-row: 1; align-self: start; padding-top: 14px; border-top: 0; font-size: 13px; }
-  .scheda-testo { grid-column: 2; }
+  /* scheda: a sinistra Chiudi e le miniature (ferme mentre si scende), a destra il lavoro */
+  .scheda { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+  .scheda-lato {
+    display: block; position: sticky; top: 14px; max-height: calc(100vh - var(--testata) - 28px);
+    overflow-y: auto; scrollbar-width: thin; padding: 2px 4px 8px 2px;
+  }
+  .pagina-progetto .scheda-lato { top: calc(var(--testata) + 14px); }
+  .scheda-barra, .pagina-progetto .scheda-barra { position: static; padding: 0 0 22px; margin: 0; }
+  .scheda-altri { margin: 0; padding: 0; border: 0; }
+  .miniature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin: 0; padding: 0; overflow: visible; }
+  .miniature li { width: auto; }
+  .scheda-principale h1 { margin-top: 28px; }
   .link-tanti ol { grid-template-columns: repeat(4, 1fr); }
   .link-tanti a { font-size: .98rem; }
-  .prossimo { grid-template-columns: 1fr auto auto auto; gap: 24px; }
-  .prossimo-et { grid-column: 1; }
-  .prossimo-foto { display: block; position: relative; width: 168px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--raggio); background: var(--carta-scura); }
-  .prossimo-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .solo-preferiti .card { width: min(42vw, calc((100vh - 330px) * 16 / 9)); }
   #griglia.giostra { --w: min(52vw, calc((100vh - 290px) * 16 / 9)); }
 }
 @media (min-width: 1200px) {
@@ -452,6 +465,4 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
   }
   .filtro + .filtro .voci { left: 12px; }
   .griglia { grid-template-columns: repeat(3, 1fr); }
-  .sovrapposta { background: rgba(29, 27, 23, .35); padding: 0 20px 36px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .sovrapposta-pannello { background: var(--carta); max-width: 1240px; margin: 36px auto 0; padding: 18px 48px 56px; border-radius: calc(var(--raggio) * 1.5); }
 }
