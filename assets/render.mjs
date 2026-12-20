@@ -130,8 +130,9 @@ const foto = (q, base) =>
   pieno(q.immagine) ? `<img src="${esc(file(q.immagine, base))}" alt="" loading="lazy">` : `<span class="riserva" style="--tinta:${tinta(q.id)}"></span>`;
 
 // Scheda del lavoro (pagina vera e scheda sopra la lista), come nello storyboard
-// di Maria. Computer: a sinistra "Chiudi" e le miniature degli altri lavori della
-// lista da cui si arriva (ferme mentre si scende); a destra il video grande, il
+// di Maria. Computer: in alto a sinistra "Chiudi", in basso a sinistra le
+// miniature degli altri lavori della lista da cui si arriva (ferme in fondo allo
+// schermo mentre si scende); a destra il video grande, il
 // titolo e sotto due riquadri: tipologia | partner · data e, sotto, i ruoli; poi
 // abstract, cosa ho fatto, temi, link. Telefono: una colonna, miniature in fondo.
 export function scheda(p, base, T, temaVersoMacro, nav = null) {
@@ -141,9 +142,10 @@ export function scheda(p, base, T, temaVersoMacro, nav = null) {
   const altri =
     nav && nav.totale > 1
       ? `<nav class="scheda-altri" aria-label="${esc(T.altri_lavori)}">
-    <p class="scheda-contesto">${esc(nav.contesto)} <span class="gruppo-n">${due(nav.n)} / ${due(nav.totale)}</span></p>
+    <p class="scheda-contesto">${esc(nav.contesto)}</p>
     <ul class="miniature" data-prima="${esc(nav.prima.id)}" data-dopo="${esc(nav.dopo.id)}">${nav.lista
-      .map((q) => `<li><a class="miniatura" href="${vai(base, q)}" data-vai="${esc(q.id)}"${q.id === p.id ? ' aria-current="page"' : ""}><span class="miniatura-foto">${foto(q, base)}</span><span class="miniatura-titolo">${esc(q.titolo)}</span></a></li>`)
+      .filter((q) => q.id !== p.id) // solo gli altri, non quello aperto (Maria)
+      .map((q) => `<li><a class="miniatura" href="${vai(base, q)}" data-vai="${esc(q.id)}" title="${esc(q.titolo)}"><span class="miniatura-foto">${foto(q, base)}</span><span class="miniatura-titolo">${esc(q.titolo)}</span></a></li>`)
       .join("")}</ul>
   </nav>`
       : "";

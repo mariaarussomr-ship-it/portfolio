@@ -460,9 +460,10 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
   online rimetterlo a false (= una volta per visita).
 
 ## Pezzo B (fatto, 20/12/2026) — scheda aperta
-- Computer: a sinistra "← Chiudi" e le miniature (2 per riga, con il titolo
-  piccolo; quella del lavoro aperto è contornata), ferme mentre si scende; a
-  destra video grande, titolo, riconoscimenti a mano, poi due riquadri:
+- Computer (come nel disegno di Maria, corretto il 20/12): in alto a sinistra
+  "← Chiudi", in BASSO a sinistra le miniature piccole (3 per riga, senza
+  titolo: compare passando col cursore), solo GLI ALTRI lavori (non quello
+  aperto); restano ferme in fondo allo schermo mentre si scende; a destra video grande, titolo, riconoscimenti a mano, poi due riquadri:
   tipologia (= dettaglio) | partner · data e sotto i ruoli; poi abstract, cosa
   ho fatto, temi (cliccabili), link (5 o più: elenco numerato su 4 colonne).
   Telefono: una colonna, miniature in fondo in una striscia da scorrere.

@@ -406,18 +406,27 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 }
 @media (min-width: 900px) {
   .gruppo-lavori { grid-template-columns: repeat(3, 1fr); }
-  /* scheda: a sinistra Chiudi e le miniature (ferme mentre si scende), a destra il lavoro */
-  .scheda { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+  /* scheda (disegno di Maria): in alto a sinistra Chiudi, in basso a sinistra le
+     miniature piccole, ferme in fondo allo schermo mentre si scende; a destra il lavoro */
+  .scheda { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 48px; align-items: start; }
   .scheda-lato {
-    display: block; position: sticky; top: 14px; max-height: calc(100vh - var(--testata) - 28px);
-    overflow-y: auto; scrollbar-width: thin; padding: 2px 4px 8px 2px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    position: sticky; top: 14px; height: calc(100vh - var(--testata) - 28px);
+    overflow-y: auto; scrollbar-width: thin; padding: 2px 4px 2px 2px;
   }
   .pagina-progetto .scheda-lato { top: calc(var(--testata) + 14px); }
-  .scheda-barra, .pagina-progetto .scheda-barra { position: static; padding: 0 0 22px; margin: 0; }
+  .scheda-barra, .pagina-progetto .scheda-barra { position: static; padding: 0; margin: 0; }
   .scheda-altri { margin: 0; padding: 0; border: 0; }
-  .miniature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin: 0; padding: 0; overflow: visible; }
+  .miniature { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; overflow: visible; }
   .miniature li { width: auto; }
+  .miniatura-foto { border-radius: 6px; }
+  /* piccole, senza titolo (compare passando col cursore) */
+  .miniatura-titolo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .scheda-principale h1 { margin-top: 28px; }
+  /* sotto la scheda niente margine fuori: così "Chiudi" e le miniature restano sempre sullo schermo */
+  .scheda-principale { padding-bottom: 64px; }
+  .sovrapposta-pannello { padding-bottom: 14px; }
+  .pagina-progetto main { padding-bottom: 0; }
   .link-tanti ol { grid-template-columns: repeat(4, 1fr); }
   .link-tanti a { font-size: .98rem; }
   #griglia.giostra { --w: min(52vw, calc((100vh - 290px) * 16 / 9)); }
