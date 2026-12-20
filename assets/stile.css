@@ -177,13 +177,18 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 /* i preferiti stanno al centro dello schermo */
 #lavori.solo-preferiti { min-height: calc(100svh - var(--testata)); padding: 24px 0; display: flex; flex-direction: column; justify-content: center; }
 
-/* ---- Tutti i progetti: un'unica galleria che scende, divisa per tipologia ----
-   1 colonna sul telefono, poi 2, 3, 4: quanti ne entrano. */
-#lavori:not(.solo-preferiti) .griglia { display: block; }
-.gruppo-tipo + .gruppo-tipo { margin-top: 56px; }
-.griglia .gruppo-tipo .gruppo { margin: 0 0 16px; }
+/* ---- Tutti i progetti: un'unica griglia che scende, senza titoletti ----
+   1 colonna sul telefono, poi 2, 3, 4: quanti ne entrano. Titolo sopra
+   l'immagine, sotto le etichette: tipologia a sinistra, anno a destra. */
+#lavori:not(.solo-preferiti) .griglia { display: grid; grid-template-columns: 1fr; gap: 44px 24px; }
 .gruppo-n { font: 12px var(--mono); color: var(--grigio); vertical-align: middle; margin-left: 4px; }
-.gruppo-lavori { display: grid; grid-template-columns: 1fr; gap: 36px 24px; }
+.card-griglia .card-titolo { display: flex; align-items: flex-end; min-height: 2.5em; margin: 0 0 10px; font-weight: 500; font-size: 1.15rem; line-height: 1.25; }
+.card-etichette { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-top: 10px; }
+.card-etichetta {
+  padding: 4px 10px; border: 1px solid var(--matita); border-radius: 999px;
+  font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--inchiostro);
+}
+.card-etichetta + .card-etichetta { white-space: nowrap; }
 
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
@@ -401,11 +406,11 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
   .scheda-info { grid-template-columns: minmax(180px, 260px) 1fr; }
   .miniature li { width: 24vw; }
   .sovrapposta-pannello { padding: 14px 32px 72px; }
-  .gruppo-lavori { grid-template-columns: repeat(2, 1fr); }
+  #lavori:not(.solo-preferiti) .griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .link-tanti ol { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 900px) {
-  .gruppo-lavori { grid-template-columns: repeat(3, 1fr); }
+  #lavori:not(.solo-preferiti) .griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* scheda (disegno di Maria): in alto a sinistra Chiudi, in basso a sinistra le
      miniature piccole, ferme in fondo allo schermo mentre si scende; a destra il lavoro */
   .scheda { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 48px; align-items: start; }
@@ -432,7 +437,7 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
   #griglia.giostra { --w: min(52vw, calc((100vh - 290px) * 16 / 9)); }
 }
 @media (min-width: 1200px) {
-  .gruppo-lavori { grid-template-columns: repeat(4, 1fr); }
+  #lavori:not(.solo-preferiti) .griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ---- Effetto zoom (View Transitions): il riquadro diventa la scheda, il resto si sfoca ---- */

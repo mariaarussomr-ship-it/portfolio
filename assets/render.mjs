@@ -90,6 +90,27 @@ export const tinta = (id) => TINTE[[...String(id)].reduce((a, c) => (a * 31 + c.
 
 // Riquadro nella galleria dei lavori: immagine o colore di riserva,
 // clip che si anima (se c'è), numero, titolo, data, appunto a mano.
+// Anni del lavoro per l'etichetta: "2026", oppure "2025–2026" se dura più anni.
+export const anni = (p) => {
+  const a = String(p.data_inizio || "").slice(0, 4), b = String(p.data_fine || "").slice(0, 4);
+  return a && b && a !== b ? `${a}–${b}` : b || a;
+};
+
+// Riquadro di "Tutti i progetti" (griglia unica, deciso da Maria il 20/12/2026):
+// titolo sopra l'immagine, sotto le etichette tipologia (a sinistra) e anno (a destra).
+export function cardGriglia(p, base) {
+  const fondo = pieno(p.immagine)
+    ? `<img src="${esc(file(p.immagine, base))}" alt="" loading="lazy">`
+    : `<span class="riserva" style="--tinta:${tinta(p.id)}"></span>`;
+  const clip = pieno(p.clip) ? `<video class="clip" muted loop playsinline preload="none" data-src="${esc(file(p.clip, base))}"></video>` : "";
+  return `<a class="card card-griglia" href="${esc(base)}progetti/${esc(p.id)}/" data-id="${esc(p.id)}">
+  <span class="card-titolo">${esc(p.titolo)}</span>
+  <span class="card-media">${fondo}${clip}${clip ? `<span class="play" aria-hidden="true">▶</span>` : ""}</span>
+  <span class="card-etichette"><span class="card-etichetta">${esc(sottotitolo(p))}</span>${anni(p) ? `<span class="card-etichetta">${esc(anni(p))}</span>` : ""}</span>
+  ${pieno(p.appunto) ? `<span class="appunto mano">${esc(p.appunto)}</span>` : ""}
+</a>`;
+}
+
 export function card(p, base, T, { grande = false, n = 0 } = {}) {
   const fondo = pieno(p.immagine)
     ? `<img src="${esc(file(p.immagine, base))}" alt="" loading="lazy">`

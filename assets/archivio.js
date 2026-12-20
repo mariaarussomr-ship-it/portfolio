@@ -1,6 +1,6 @@
 // Filtri dell'archivio, ordine, scheda del progetto sopra la lista, video di apertura.
 import { TESTI } from "./testi.mjs";
-import { slug, card, scheda, preparaFiltri, valori, perTipologia, giro } from "./render.mjs";
+import { slug, card, cardGriglia, scheda, preparaFiltri, valori, perTipologia, giro } from "./render.mjs";
 
 const DATI = JSON.parse(document.getElementById("dati").textContent);
 const T = TESTI[DATI.lingua] || TESTI.it;
@@ -59,20 +59,13 @@ const passa = (p, salta) =>
 let inVista = { lista: PREFERITI, contesto: T.titolo_preferiti };
 
 function aggiorna() {
-  // "Tutti i progetti": un'unica galleria che scende, divisa per tipologia
-  // (ordine di content/filtri.json); dentro ogni gruppo vale l'ordine scelto.
-  // I gruppi vuoti spariscono.
+  // "Tutti i progetti": un'unica griglia che scende, senza titoletti: prima i
+  // documentari, poi podcast, eventi, campagne (ordine di content/filtri.json),
+  // dentro ogni tipologia vale l'ordine scelto. La tipologia è nell'etichetta.
   const lista = tutti ? perTipologia(PROGETTI.filter((p) => passa(p)), TIPOLOGIE, verso) : PREFERITI;
   inVista = { lista, contesto: tutti ? T.titolo_tutti : T.titolo_preferiti };
   if (tutti) {
-    const file = [];
-    lista.forEach((p, i) => {
-      if (p.tipologia !== lista[i - 1]?.tipologia) file.push({ nome: p.tipologia, card: [] });
-      file.at(-1).card.push(card(p, BASE, T, { n: i + 1 }));
-    });
-    $("#griglia").innerHTML = file
-      .map((f) => `<section class="gruppo-tipo"><h3 class="gruppo">${f.nome} <span class="gruppo-n">${f.card.length}</span></h3><div class="gruppo-lavori">${f.card.join("\n")}</div></section>`)
-      .join("\n");
+    $("#griglia").innerHTML = lista.map((p) => cardGriglia(p, BASE)).join("\n");
   } else {
     $("#griglia").innerHTML = lista.map((p, i) => card(p, BASE, T, { n: i + 1 })).join("\n");
   }

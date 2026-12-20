@@ -2,6 +2,9 @@
 
 Lavoriamo un passo alla volta: prima di ogni passo spiegami cosa farai e
 aspetta il mio ok.
+Prima di costruire ogni pezzo: ricontrollare il disegno/le parole esatte di
+Maria e scriverle in due righe cosa si farà (errore del 20/12: miniature
+messe in alto invece che in basso a sinistra come nel disegno).
 
 ## Chi sono e a chi serve il sito
 Sono Maria Russo, autrice e producer. Il sito deve farmi trovare soprattutto
@@ -474,3 +477,11 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
 - La scheda sopra la lista sta sotto il menu, che resta visibile: cliccando il
   menu la scheda si chiude. Chiudendo, la giostra si ferma sull'ultimo lavoro
   guardato.
+
+## Tutti i progetti = griglia unica (Maria, 20/12/2026)
+- Niente titoletti per tipologia: un'unica griglia (1/2/3/4 colonne) nello
+  stesso ordine (documentari, podcast, eventi, campagne; dentro per data).
+- Riquadro (cardGriglia in render.mjs): titolo SOPRA l'immagine; sotto due
+  etichette a pillola: a SINISTRA la tipologia (= dettaglio), a DESTRA l'anno
+  ("2026" o "2025–2026", dalle date). La tipologia resta nel filtro.
+- La giostra dei preferiti per ora resta com'era (da chiedere se uniformarla).
