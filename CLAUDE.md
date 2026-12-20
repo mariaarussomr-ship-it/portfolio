@@ -523,8 +523,8 @@ Motivo: con il video grande non si capiva che sotto c'era del testo.
   tanti: numerati se più di uno). La colonna resta ferma mentre si scende; se è
   più alta dello spazio, prima scorre con la pagina e si ferma quando si vede
   tutta (--alto-lato da movimento.js). A DESTRA video più piccolo (82%),
-  titolo, appunto (riconoscimenti) su una riga, "Il progetto" (abstract) e
-  "Cosa ho fatto". In FONDO ALLO SCHERMO, sempre visibile, la striscia con gli
+  titolo, appunto (riconoscimenti) su una riga, l'abstract (SENZA titoletto:
+  Maria ha tolto "Il progetto") e "Cosa ho fatto". In FONDO ALLO SCHERMO, sempre visibile, la striscia con gli
   altri lavori (miniature piccole, 120px, con titolo).
 - Telefono: Chiudi, video, titolo, appunto, dati, testi, striscia in fondo.
 - Pulp Podcast: dai titoli dei link tolto " | Pulp Podcast #NN" (Maria ha

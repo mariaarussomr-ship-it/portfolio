@@ -199,7 +199,7 @@ export function scheda(p, base, T, temaVersoMacro, nav = null) {
   r.push(`<div class="scheda-media">${media(p, T, base)}</div>`);
   r.push(`<h1 id="scheda-titolo">${esc(p.titolo)}</h1>`);
   if (pieno(p.riconoscimenti)) r.push(`<p class="riconoscimenti mano">${esc(p.riconoscimenti)}</p>`);
-  if (pieno(p.abstract)) r.push(`<section class="scheda-testo"><h2>${esc(T.il_progetto)}</h2><p class="abstract">${esc(p.abstract)}</p></section>`);
+  if (pieno(p.abstract)) r.push(`<section class="scheda-testo"><p class="abstract">${esc(p.abstract)}</p></section>`);
   if (pieno(p.cosa_ho_fatto)) r.push(`<section class="scheda-testo"><h2>${esc(T.cosa_ho_fatto)}</h2><p>${esc(p.cosa_ho_fatto)}</p></section>`);
 
   return `${lato}\n<div class="scheda-principale">\n${r.join("\n")}\n</div>\n${altri}`;
