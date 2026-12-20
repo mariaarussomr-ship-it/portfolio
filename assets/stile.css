@@ -343,13 +343,24 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 .scrivimi h2 { font-size: clamp(2.2rem, 7vw, 4.6rem); letter-spacing: -.015em; margin: 0 0 14px; }
 .email { font-size: clamp(1.1rem, 2.6vw, 1.5rem); text-decoration-color: var(--penna); }
 .email:hover { color: var(--penna); }
-.chi-testa { padding-top: 48px; }
-.chi-testa h1 { font-size: clamp(2.6rem, 9vw, 6rem); }
-.chi-sono .foto { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 20px; }
-.chi-sono .segnaposto.foto { aspect-ratio: 4 / 5; }
+/* Telefono: Scrivimi, video, testo. Computer: video a sinistra, testo a destra, Scrivimi sotto il testo. */
+.chi-testa { display: grid; gap: 28px; grid-template-areas: "scrivimi" "video" "testo"; }
+.chi-video { grid-area: video; min-width: 0; }
+.chi-testo { grid-area: testo; min-width: 0; }
+.chi-testa .scrivimi { grid-area: scrivimi; }
+.chi-segnaposto { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--raggio); background: #ebe9e4; }
+.chi-segnaposto svg { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 88%; width: auto; }
+.chi-testo .titolone { font-size: clamp(1.8rem, 4vw, 3rem); margin: 32px 0 .3em; }
+.chi-testo .presentazione-testo { margin: 0; max-width: 60ch; font: 300 1.1rem/1.6 var(--serif); }
 .bio { font-size: 1.25rem; max-width: 60ch; margin-top: 0; }
 .nota-margine { font-family: var(--mano); color: var(--penna); font-size: 1.7rem; line-height: 1.05; margin: 0 0 28px; transform: rotate(-1.5deg); max-width: 32ch; }
 .percorso { padding-top: 48px; }
+@media (min-width: 900px) {
+  .chi-sono { padding-top: 40px; }
+  .chi-testa { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "video testo" "video scrivimi"; grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; }
+  .chi-testa .scrivimi { margin-top: 36px; padding: 24px 0 0; border-bottom: 0; border-top: 1px solid var(--inchiostro); }
+  .chi-testa .scrivimi h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+}
 .percorso h2 { font-size: clamp(2rem, 6vw, 3.4rem); }
 .pe { font: 11px var(--mono); color: var(--grigio); margin-bottom: 2px; }
 .ru { line-height: 1.25; }
@@ -456,9 +467,6 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
   .salta { right: max(32px, calc((100vw - 1320px) / 2 + 32px)); bottom: 28px; }
   .apertura-figura { height: 72%; }
   .griglia { grid-template-columns: repeat(2, 1fr); }
-  .chi-testa { display: grid; grid-template-columns: 340px 1fr; gap: 0 48px; align-items: start; }
-  .chi-testa h1 { grid-column: 1 / -1; }
-  .chi-testa > .foto { grid-row: span 2; }
 }
 @media (min-width: 960px) {
   /* filtri compatti in una riga: "filtra per tipologia · ruolo · tema" */

@@ -485,3 +485,12 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
   etichette a pillola: a SINISTRA la tipologia (= dettaglio), a DESTRA l'anno
   ("2026" o "2025–2026", dalle date). La tipologia resta nel filtro.
 - La giostra dei preferiti per ora resta com'era (da chiedere se uniformarla).
+
+## Pezzo C (fatto, 20/12/2026) — Chi sono
+- Filtri di "Tutti i progetti": restano come sono (Maria).
+- Chi sono come nel disegno: niente foto; video di Maria a sinistra (lo stesso
+  dell'apertura, con i comandi, così si può rivedere; per ora la sagoma), a
+  destra la bio e la presentazione (presentazione_titolo/testo di sito.json,
+  ancora lorem ipsum), sotto il testo "Scrivimi". Telefono: PRIMA "Scrivimi",
+  poi video, poi testo (Maria). Titolo "Chi sono" solo per i lettori di
+  schermo (nel disegno non c'è). Linea del tempo invariata (da ripensare).

@@ -226,23 +226,35 @@ function lineaDelTempo(voci) {
   </div>`;
 }
 
+// Chi sono (disegno di Maria): niente foto; a sinistra il video di Maria (lo
+// stesso dell'apertura, qui con i comandi: si può rivedere), a destra la bio e
+// la presentazione, sotto "Scrivimi". Sul telefono "Scrivimi" va per primo.
 function paginaChiSono() {
   const base = "../";
   const c = chi.contatti || {};
+  const video = pieno(sito.video)
+    ? `<video class="media" src="${esc(file(sito.video, base))}" controls playsinline preload="metadata">
+        ${pieno(sito.sottotitoli) ? `<track kind="subtitles" src="${esc(file(sito.sottotitoli, base))}" srclang="it" label="Italiano" default>` : ""}
+      </video>`
+    : `<div class="chi-segnaposto" role="img" aria-label="${esc(T.qui_maria)}">${SAGOMA}</div>`;
   return `${testa({ titolo: `${chi.titolo || T.menu_chi_sono} – ${sito.nome}`, descrizione: corto(chi.bio), indirizzo: `${URL_SITO}chi-sono/`, base, immagine: chi.foto })}
 <body class="pagina-chi-sono">
 ${menu(base, "chi-sono")}
 <main class="chi-sono">
-  ${pieno(c.email) || pieno(c.titolo) ? `<section class="scrivimi" id="scrivimi">
-    ${pieno(c.etichetta) ? `<p class="scrivimi-etichetta">${esc(c.etichetta)}</p>` : ""}
-    ${pieno(c.titolo) ? `<h2>${esc(c.titolo)}</h2>` : ""}
-    ${pieno(c.email) ? `<p><a class="email" href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ""}
-  </section>` : ""}
   <div class="chi-testa">
-    <h1>${esc(chi.titolo)}</h1>
-    ${pieno(chi.foto) ? `<img class="foto" src="${esc(file(chi.foto, base))}" alt="${esc(sito.nome)}">` : segnaposto(T.foto, "foto")}
-    ${pieno(chi.bio) ? `<p class="bio">${esc(chi.bio)}</p>` : ""}
-    ${pieno(chi.nota_margine) ? `<aside class="nota-margine">${esc(chi.nota_margine)}</aside>` : ""}
+    <h1 class="nascosto">${esc(chi.titolo)}</h1>
+    <div class="chi-video">${video}</div>
+    <div class="chi-testo">
+      ${pieno(chi.bio) ? `<p class="bio">${esc(chi.bio)}</p>` : ""}
+      ${pieno(chi.nota_margine) ? `<aside class="nota-margine">${esc(chi.nota_margine)}</aside>` : ""}
+      ${pieno(sito.presentazione_titolo) ? `<h2 class="titolone">${esc(sito.presentazione_titolo)}</h2>` : ""}
+      ${pieno(sito.presentazione_testo) ? `<p class="presentazione-testo">${esc(sito.presentazione_testo)}</p>` : ""}
+    </div>
+    ${pieno(c.email) || pieno(c.titolo) ? `<section class="scrivimi" id="scrivimi">
+      ${pieno(c.etichetta) ? `<p class="scrivimi-etichetta">${esc(c.etichetta)}</p>` : ""}
+      ${pieno(c.titolo) ? `<h2>${esc(c.titolo)}</h2>` : ""}
+      ${pieno(c.email) ? `<p><a class="email" href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ""}
+    </section>` : ""}
   </div>
   ${(chi.percorso || []).length ? `<section class="percorso"><h2>${T.il_mio_percorso}</h2>${lineaDelTempo(chi.percorso)}</section>` : ""}
 </main>
