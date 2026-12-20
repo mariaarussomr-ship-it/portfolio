@@ -50,6 +50,7 @@ export const TESTI = {
     uscita: "Uscita",
     prossimo_lavoro: "prossimo lavoro",
     altri_lavori: "Altri lavori",
+    il_progetto: "Il progetto",
     lavoro_prima: (t) => `Lavoro precedente: ${t}`,
     lavoro_dopo: (t) => `Lavoro successivo: ${t}`,
     indietro: "Indietro",

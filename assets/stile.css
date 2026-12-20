@@ -275,16 +275,22 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .card-grande .card-titolo { font-size: clamp(1.5rem, 3.4vw, 2.3rem); }
 
 /* ---- Scheda del progetto (pagina vera e scheda sopra la lista) ----
-   Telefono: "Chiudi", video, testi e in fondo le miniature degli altri lavori
-   (una striscia da scorrere col dito). Computer: due colonne, vedi sotto. */
+   Opzione 4 scelta da Maria (20/12). Telefono: una colonna: "Chiudi", video,
+   titolo, appunto, dati (tipologia, uscita, partner, ruoli, temi, link), testi e
+   in fondo la striscia degli altri lavori da scorrere col dito.
+   Computer: vedi sotto (dati a sinistra, striscia ferma in fondo allo schermo). */
 .scheda { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; }
-.scheda-lato { display: contents; }
+.scheda-lato, .scheda-principale { display: contents; }
 .scheda-barra { order: 0; position: sticky; top: 0; z-index: 2; padding: 10px 0; margin-bottom: 6px; background: var(--carta); }
-.scheda-principale { order: 1; min-width: 0; }
-.scheda-altri { order: 2; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--matita); }
+.scheda-media { order: 1; }
+.scheda-principale h1 { order: 2; }
+.riconoscimenti { order: 3; }
+.scheda-dati { order: 4; margin: 18px 0 8px; }
+.scheda-testo { order: 5; }
+.scheda-altri { order: 6; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--matita); }
 .scheda-barra .chiudi { background: var(--carta); white-space: nowrap; }
 .scheda-barra .chiudi:hover { background: var(--inchiostro); color: var(--carta); }
-.scheda-contesto { margin: 0 0 12px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.scheda-contesto { margin: 0 0 10px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--grigio); }
 .miniature {
   list-style: none; margin: 0 -18px; padding: 0 18px 6px; display: flex; gap: 10px;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
@@ -296,25 +302,31 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .miniatura-foto { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--carta-scura); }
 .miniatura-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .miniatura-titolo { display: block; margin-top: 5px; font: 11px/1.3 var(--mono); color: var(--grigio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.miniatura:hover .miniatura-titolo, .miniatura[aria-current] .miniatura-titolo { color: var(--inchiostro); }
-.miniatura[aria-current] .miniatura-foto { outline: 2px solid var(--inchiostro); outline-offset: 2px; }
-.miniatura:not([aria-current]) .miniatura-foto > * { transition: opacity .2s; }
-.miniatura:not([aria-current]):hover .miniatura-foto > * { opacity: .8; }
+.miniatura:hover .miniatura-titolo { color: var(--inchiostro); }
+.miniatura .miniatura-foto > * { transition: opacity .2s; }
+.miniatura:hover .miniatura-foto > * { opacity: .8; }
 
 .scheda-principale h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin: 24px 0 .2em; }
-.riconoscimenti { margin: 4px 0 18px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); max-width: 34ch; }
-/* i due riquadri sotto il video: tipologia | partner · data, e sotto i ruoli */
-.scheda-info { display: grid; gap: 10px; margin: 18px 0 32px; }
-.scheda-tipo, .scheda-chi { margin: 0; padding: 14px 18px; border-radius: var(--raggio); }
-.scheda-tipo { border: 1px solid var(--inchiostro); font: 500 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; align-self: start; }
-.scheda-chi { background: #f2f2f2; font: 14px/1.55 var(--mono); }
-.scheda-chi p { margin: 0; }
-.scheda-ruoli { color: var(--grigio); }
-.abstract { font-size: 1.3rem; line-height: 1.45; }
-.scheda-principale > p, .scheda-principale > section { max-width: 50em; }
+.riconoscimenti { margin: 4px 0 18px; font-size: 1.75rem; line-height: 1.05; transform: rotate(-1.2deg); transform-origin: left; }
+/* dati: tipologia (pillola col colore della tipologia), poi uscita, partner, ruoli, temi, link */
+.scheda-tipo {
+  display: inline-block; margin: 0 0 18px; padding: 7px 14px; border: 1px solid var(--inchiostro); border-radius: 999px;
+  font: 500 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+}
+.scheda-voce { margin: 0 0 14px; font: 14px/1.5 var(--mono); }
+.scheda-voce h2 { margin-bottom: 2px; }
+.scheda-voce p { margin: 0; }
+.scheda-link { margin: 2px 0 0; padding: 0 0 0 22px; font-size: 13px; line-height: 1.35; }
+.scheda-link li { margin: 0 0 4px; }
+.scheda-link li::marker { color: var(--grigio); font-size: 11px; }
+.scheda-link a, .scheda-voce .link a { color: var(--inchiostro); text-decoration: underline; text-decoration-color: var(--matita); text-underline-offset: 3px; }
+.scheda-link a:hover, .scheda-voce .link a:hover { text-decoration-color: var(--penna); }
+.abstract { font-size: 1.15rem; line-height: 1.55; }
+.scheda-testo { max-width: 50em; }
 .scheda section { margin-top: 28px; }
 .scheda h2 { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--grigio); margin: 0 0 8px; }
 .scheda p { margin: 0 0 10px; }
+.scheda-testo p { font-size: 1.08rem; line-height: 1.6; }
 .etichette { list-style: none; padding: 0; margin: 0; }
 .etichette li { display: inline; white-space: nowrap; }
 .etichette li:not(:last-child)::after { content: "\00a0·"; color: var(--grigio); }
@@ -322,14 +334,6 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .etichette a:hover { text-decoration: underline wavy; }
 .link { padding-left: 0; margin: 0; list-style: none; }
 .link a::before { content: "↗ "; color: var(--penna); }
-/* 5 link o più: elenco numerato piccolo (4 colonne sul computer) */
-.link-tanti { max-width: none !important; }
-.link-tanti ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 24px; }
-.link-tanti a { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--carta-scura); text-decoration: none; font-size: 1.05rem; line-height: 1.3; }
-.link-tanti .n { font: 11px var(--mono); color: var(--grigio); }
-.link-tanti .t { flex: 1; }
-.link-tanti .f { color: var(--penna); font-size: 12px; }
-.link-tanti a:hover .t { text-decoration: underline wavy var(--penna) 1px; text-underline-offset: 4px; }
 .chiudi { display: inline-block; font: 12px var(--mono); }
 a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius: 999px; text-decoration: none; }
 .pagina-progetto main { padding-top: 8px; }
@@ -416,37 +420,35 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 }
 
 @media (min-width: 700px) {
-  .scheda-info { grid-template-columns: minmax(180px, 260px) 1fr; }
   .miniature li { width: 24vw; }
   .sovrapposta-pannello { padding: 14px 32px 72px; }
   #lavori:not(.solo-preferiti) .griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .link-tanti ol { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 900px) {
   #lavori:not(.solo-preferiti) .griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* scheda (disegno di Maria): in alto a sinistra Chiudi, in basso a sinistra le
-     miniature piccole, ferme in fondo allo schermo mentre si scende; a destra il lavoro */
-  .scheda { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 48px; align-items: start; }
-  .scheda-lato {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-    position: sticky; top: 14px; height: calc(100vh - var(--testata) - 28px);
-    overflow-y: auto; scrollbar-width: thin; padding: 2px 4px 2px 2px;
-  }
-  .pagina-progetto .scheda-lato { top: calc(var(--testata) + 14px); }
+  /* scheda, opzione 4 (Maria, 20/12): a sinistra Chiudi e i dati, fermi mentre si
+     scende; a destra video più piccolo, titolo, appunto e testi; in fondo allo
+     schermo, sempre visibile, la striscia con gli altri lavori. */
+  .scheda { --striscia: 128px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0 56px; align-items: start; padding-bottom: calc(var(--striscia) + 24px); }
+  /* ferma mentre si scende; se è più alta dello spazio (tanti link), prima scorre
+     con la pagina e si ferma quando si vede tutta (--alto-lato lo mette movimento.js) */
+  .scheda-lato { display: block; position: sticky; top: min(14px, calc(100vh - var(--testata) - var(--striscia) - 14px - var(--alto-lato, 0px))); }
+  .pagina-progetto .scheda-lato { top: min(calc(var(--testata) + 8px), calc(100vh - var(--striscia) - 14px - var(--alto-lato, 0px))); }
+  .scheda-principale { display: block; min-width: 0; }
   .scheda-barra, .pagina-progetto .scheda-barra { position: static; padding: 0; margin: 0; }
-  .scheda-altri { margin: 0; padding: 0; border: 0; }
-  .miniature { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; overflow: visible; }
-  .miniature li { width: auto; }
+  .scheda-dati { margin: 30px 0 0; }
+  .scheda-media { width: 82%; }
+  .scheda-principale h1 { margin-top: 26px; }
+  .scheda-altri {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0;
+    padding: 10px 32px 12px; background: var(--carta); border-top: 1px solid #e4e4e4;
+  }
+  .scheda-contesto { margin-bottom: 6px; }
+  .miniature { margin: 0; padding: 0 0 2px; gap: 12px; scroll-padding: 0; }
+  .miniature li { width: 120px; }
   .miniatura-foto { border-radius: 6px; }
-  /* piccole, senza titolo (compare passando col cursore) */
-  .miniatura-titolo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .scheda-principale h1 { margin-top: 28px; }
-  /* sotto la scheda niente margine fuori: così "Chiudi" e le miniature restano sempre sullo schermo */
-  .scheda-principale { padding-bottom: 64px; }
-  .sovrapposta-pannello { padding-bottom: 14px; }
+  .sovrapposta-pannello { padding-bottom: 0; }
   .pagina-progetto main { padding-bottom: 0; }
-  .link-tanti ol { grid-template-columns: repeat(4, 1fr); }
-  .link-tanti a { font-size: .98rem; }
   #griglia.giostra { --w: min(52vw, calc((100vh - 290px) * 16 / 9)); }
 }
 @media (min-width: 1200px) {
@@ -496,11 +498,11 @@ html.zooma::view-transition-new(root) { animation: .45s .15s ease both appare; }
    1. Testi e riquadri salgono piano quando entrano nello schermo (sito di Jack).
       movimento.js aggiunge .visto; html.anima la mette lo script in testa. */
 @media (prefers-reduced-motion: no-preference) {
-  .anima :is(#lavori:not(.solo-preferiti) #griglia > .card, .lavori-testa h2, .scheda-principale > :not(.scheda-media), .miniature li,
+  .anima :is(#lavori:not(.solo-preferiti) #griglia > .card, .lavori-testa h2, .scheda-principale > :not(.scheda-media), .scheda-dati > *, .miniature li,
     .chi-video, .chi-testo > *, .chi-testa .scrivimi, .percorso > h2, .linea-tempo ol > li) {
     transition: opacity .8s ease var(--ritardo, 0ms), translate .9s cubic-bezier(.2, .7, .2, 1) var(--ritardo, 0ms);
   }
-  .anima :is(#lavori:not(.solo-preferiti) #griglia > .card, .lavori-testa h2, .scheda-principale > :not(.scheda-media), .miniature li,
+  .anima :is(#lavori:not(.solo-preferiti) #griglia > .card, .lavori-testa h2, .scheda-principale > :not(.scheda-media), .scheda-dati > *, .miniature li,
     .chi-video, .chi-testo > *, .chi-testa .scrivimi, .percorso > h2, .linea-tempo ol > li):not(.visto) {
     opacity: 0; translate: 0 32px;
   }

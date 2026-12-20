@@ -146,7 +146,6 @@ export function giro(lista, id, contesto) {
 }
 
 const vai = (base, p) => `${esc(base)}progetti/${esc(p.id)}/`;
-const due = (n) => String(n).padStart(2, "0");
 const foto = (q, base) =>
   pieno(q.immagine) ? `<img src="${esc(file(q.immagine, base))}" alt="" loading="lazy">` : `<span class="riserva" style="--tinta:${tinta(q.id)}"></span>`;
 
@@ -158,8 +157,9 @@ const foto = (q, base) =>
 // abstract, cosa ho fatto, temi, link. Telefono: una colonna, miniature in fondo.
 export function scheda(p, base, T, temaVersoMacro, nav = null) {
   const link = (p.link || []).filter((l) => l && pieno(l.url));
-  const tanti = link.length >= 5;
 
+  // Striscia in fondo: gli altri lavori della lista da cui si arriva (sul
+  // computer resta ferma in fondo allo schermo; sul telefono è in fondo alla scheda).
   const altri =
     nav && nav.totale > 1
       ? `<nav class="scheda-altri" aria-label="${esc(T.altri_lavori)}">
@@ -170,38 +170,37 @@ export function scheda(p, base, T, temaVersoMacro, nav = null) {
       .join("")}</ul>
   </nav>`
       : "";
-  const lato = `<div class="scheda-lato"><div class="scheda-barra"><a class="chiudi" href="${esc(base)}#lavori" data-chiudi>← ${esc(T.chiudi)}</a></div>${altri}</div>`;
 
-  const r = [];
-  r.push(`<div class="scheda-media">${media(p, T, base)}</div>`);
-  r.push(`<h1 id="scheda-titolo">${esc(p.titolo)}</h1>`);
-  if (pieno(p.riconoscimenti)) r.push(`<p class="riconoscimenti mano">${esc(p.riconoscimenti)}</p>`);
-  // I due riquadri sotto il video
-  const chi = [(p.partner || []).filter(pieno).map(esc).join(" · "), pieno(p.data_testo) ? esc(p.data_testo) : ""].filter(Boolean).join(" · ");
+  // Colonna di sinistra (opzione 4 scelta da Maria il 20/12): Chiudi, poi
+  // tipologia, uscita, partner, ruoli, temi e link.
+  const voce = (et, v, cl = "") => `<div class="scheda-voce${cl}"><h2>${esc(et)}</h2>${v}</div>`;
+  const d = [];
+  if (pieno(sottotitolo(p))) d.push(`<p class="scheda-tipo" data-tipologia="${esc(slug(p.tipologia || ""))}"><span class="nascosto">${esc(T.tipologia)}: </span>${esc(sottotitolo(p))}</p>`);
+  if (pieno(p.data_testo)) d.push(voce(T.uscita, `<p>${esc(p.data_testo)}</p>`));
+  if (pieno(p.partner)) d.push(voce(T.partner, `<p>${p.partner.filter(pieno).map(esc).join(" · ")}</p>`));
   // Ruoli: solo il testo. Le famiglie di ruolo stanno solo nei filtri (deciso da Maria).
-  const ruoli = pieno(p.ruoli) ? p.ruoli.map(esc).join(" · ") : "";
-  if (pieno(sottotitolo(p)) || chi || ruoli)
-    r.push(`<div class="scheda-info">
-    ${pieno(sottotitolo(p)) ? `<p class="scheda-tipo" data-tipologia="${esc(slug(p.tipologia || ""))}"><span class="nascosto">${esc(T.tipologia)}: </span>${esc(sottotitolo(p))}</p>` : ""}
-    ${chi || ruoli ? `<div class="scheda-chi">${chi ? `<p>${chi}</p>` : ""}${ruoli ? `<p class="scheda-ruoli"><span class="nascosto">${esc(T.ruoli)}: </span>${ruoli}</p>` : ""}</div>` : ""}
-  </div>`);
-  if (pieno(p.abstract)) r.push(`<p class="abstract">${esc(p.abstract)}</p>`);
-  if (pieno(p.cosa_ho_fatto)) r.push(`<section><h2>${esc(T.cosa_ho_fatto)}</h2><p>${esc(p.cosa_ho_fatto)}</p></section>`);
+  if (pieno(p.ruoli)) d.push(voce(T.ruoli, `<p>${p.ruoli.map(esc).join(", ")}</p>`));
   if (pieno(p.temi))
-    r.push(`<section><h2>${esc(T.temi)}</h2><ul class="etichette">${p.temi
+    d.push(voce(T.temi, `<ul class="etichette">${p.temi
       .map((t) => {
         const m = temaVersoMacro[t];
         return m
           ? `<li><a href="${esc(linkFiltro(base, "tema", m))}" data-filtro="tema" data-valore="${esc(slug(m))}">${esc(t)}</a></li>`
           : `<li><span>${esc(t)}</span></li>`;
       })
-      .join(" ")}</ul></section>`);
-  if (tanti)
-    r.push(`<section class="link-tanti"><h2>${esc(T.link)} · ${link.length}</h2><ol>${link
-      .map((l, i) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span class="n">${due(i + 1)}</span><span class="t">${esc(l.testo || l.url)}</span><span class="f" aria-hidden="true">↗</span></a></li>`)
-      .join("")}</ol></section>`);
+      .join(" ")}</ul>`));
+  if (link.length > 1)
+    d.push(voce(`${T.link} · ${link.length}`, `<ol class="scheda-link">${link.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.testo || l.url)}</a></li>`).join("")}</ol>`));
   else if (link.length)
-    r.push(`<section><h2>${esc(T.link)}</h2><ul class="link">${link.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.testo || l.url)}</a></li>`).join("")}</ul></section>`);
+    d.push(voce(T.link, `<ul class="link"><li><a href="${esc(link[0].url)}" target="_blank" rel="noopener">${esc(link[0].testo || link[0].url)}</a></li></ul>`));
+  const lato = `<div class="scheda-lato"><div class="scheda-barra"><a class="chiudi" href="${esc(base)}#lavori" data-chiudi>← ${esc(T.chiudi)}</a></div>${d.length ? `<div class="scheda-dati">${d.join("\n")}</div>` : ""}</div>`;
 
-  return `${lato}\n<div class="scheda-principale">\n${r.join("\n")}\n</div>`;
+  const r = [];
+  r.push(`<div class="scheda-media">${media(p, T, base)}</div>`);
+  r.push(`<h1 id="scheda-titolo">${esc(p.titolo)}</h1>`);
+  if (pieno(p.riconoscimenti)) r.push(`<p class="riconoscimenti mano">${esc(p.riconoscimenti)}</p>`);
+  if (pieno(p.abstract)) r.push(`<section class="scheda-testo"><h2>${esc(T.il_progetto)}</h2><p class="abstract">${esc(p.abstract)}</p></section>`);
+  if (pieno(p.cosa_ho_fatto)) r.push(`<section class="scheda-testo"><h2>${esc(T.cosa_ho_fatto)}</h2><p>${esc(p.cosa_ho_fatto)}</p></section>`);
+
+  return `${lato}\n<div class="scheda-principale">\n${r.join("\n")}\n</div>\n${altri}`;
 }

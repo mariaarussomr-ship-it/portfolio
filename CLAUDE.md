@@ -462,7 +462,7 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
   ogni visita (INTRO_SEMPRE = true in strumenti/genera.mjs). Prima di andare
   online rimetterlo a false (= una volta per visita).
 
-## Pezzo B (fatto, 20/12/2026) — scheda aperta
+## Pezzo B (fatto, 20/12/2026) — scheda aperta (SUPERATO: vedi "Scheda, opzione 4")
 - Computer (come nel disegno di Maria, corretto il 20/12): in alto a sinistra
   "← Chiudi", in BASSO a sinistra le miniature piccole (3 per riga, senza
   titolo: compare passando col cursore), solo GLI ALTRI lavori (non quello
@@ -515,3 +515,18 @@ Spunti: sito di Jack (testi che salgono), Cantonny (riquadro che si ingrandisce
   destra uno dopo l'altro (entraGiostra in archivio.js).
 - Da una pagina all'altra: il menu resta fermo e il resto sfuma
   (@view-transition).
+
+## Scheda aperta, opzione 4 (scelta da Maria, 20/12/2026) — sostituisce il pezzo B
+Motivo: con il video grande non si capiva che sotto c'era del testo.
+- Computer: a SINISTRA "← Chiudi" e i dati: tipologia (pillola col colore),
+  Uscita, Partner, Ruoli, Temi (cliccabili), Link (TUTTI a sinistra, anche se
+  tanti: numerati se più di uno). La colonna resta ferma mentre si scende; se è
+  più alta dello spazio, prima scorre con la pagina e si ferma quando si vede
+  tutta (--alto-lato da movimento.js). A DESTRA video più piccolo (82%),
+  titolo, appunto (riconoscimenti) su una riga, "Il progetto" (abstract) e
+  "Cosa ho fatto". In FONDO ALLO SCHERMO, sempre visibile, la striscia con gli
+  altri lavori (miniature piccole, 120px, con titolo).
+- Telefono: Chiudi, video, titolo, appunto, dati, testi, striscia in fondo.
+- Pulp Podcast: dai titoli dei link tolto " | Pulp Podcast #NN" (Maria ha
+  detto che può darne di più brevi, con solo il nome dell'ospite).
+- Miniature: Maria potrebbe volerle ancora più piccole ("ti dirò").

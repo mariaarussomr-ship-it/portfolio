@@ -1,5 +1,6 @@
 // Movimento, in tutte le pagine:
 // - il bollino nero del menu scivola sotto la voce scelta;
+// - nella scheda di un lavoro misura la colonna di sinistra (per lo stile);
 // - testi e riquadri salgono piano quando entrano nello schermo, un poco uno
 //   dopo l'altro (lo spunto è il sito di Jack). Cosa sale lo dice stile.css
 //   (sezione "Movimento"); qui lo stesso elenco serve per osservarli.
@@ -31,12 +32,28 @@
     document.fonts?.ready.then(metti);
   }
 
+  // ---- Scheda di un lavoro: l'altezza della colonna di sinistra serve allo
+  // stile per farla fermare quando si vede tutta (vedi .scheda-lato in stile.css) ----
+  const lati = new WeakSet();
+  const misuraLato = new ResizeObserver((voci) =>
+    voci.forEach((v) => v.target.style.setProperty("--alto-lato", `${v.target.offsetHeight}px`))
+  );
+  const cercaLati = () =>
+    document.querySelectorAll(".scheda-lato").forEach((el) => {
+      if (lati.has(el)) return;
+      lati.add(el);
+      misuraLato.observe(el);
+    });
+  cercaLati();
+  new MutationObserver(cercaLati).observe(document.body, { childList: true, subtree: true });
+
   // ---- Testi e riquadri che salgono ----
   if (!html.classList.contains("anima")) return;
   const SALE = [
     "#lavori:not(.solo-preferiti) #griglia > .card",
     ".lavori-testa h2",
     ".scheda-principale > :not(.scheda-media)",
+    ".scheda-dati > *",
     ".miniature li",
     ".chi-video",
     ".chi-testo > *",
