@@ -252,11 +252,15 @@ ${menu(base, "chi-sono")}
 `;
 }
 
+// Mentre progettiamo il sito l'apertura si vede a ogni visita (chiesto da Maria
+// il 20/12/2026). Prima di andare online: false = una volta per visita.
+const INTRO_SEMPRE = true;
+
 const datiPerBrowser = JSON.stringify({ progetti, filtri: leggi("filtri.json"), lingua: LINGUA }).replace(/</g, "\\u003c");
 
 const home = `${testa({ titolo: `${sito.nome}${pieno(sito.riga) ? " – " + sito.riga : ""}`, descrizione: corto(chi.bio), indirizzo: URL_SITO, base: "" })}
 <body class="home">
-<script>(function(){var h=document.documentElement,vista=0;try{vista=sessionStorage.getItem("intro-vista")}catch(e){}h.classList.add(location.search||location.hash||vista?"senza-intro":"con-intro")})()</script>
+<script>(function(){var h=document.documentElement,vista=0;try{vista=${INTRO_SEMPRE ? 0 : 'sessionStorage.getItem("intro-vista")'}}catch(e){}h.classList.add(location.search||location.hash||vista?"senza-intro":"con-intro")})()</script>
 ${menu("")}
 <main>
 ${apertura()}

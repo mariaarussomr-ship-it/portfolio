@@ -455,3 +455,6 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
   titoletti per tipologia (Documentari, Podcast, Eventi, Campagne): 1 colonna
   sul telefono, 2 da 700px, 3 da 900px, 4 da 1200px. Sostituisce il punto
   "4 per tipologia, 2 righe" del pezzo C.
+- PROVVISORIO (Maria, 20/12/2026): finché progettiamo, l'apertura si vede a
+  ogni visita (INTRO_SEMPRE = true in strumenti/genera.mjs). Prima di andare
+  online rimetterlo a false (= una volta per visita).
