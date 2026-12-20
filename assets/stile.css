@@ -142,9 +142,7 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 }
 .tasto-scrivimi:hover { background: var(--penna); }
 
-/* ---- I miei preferiti: una fila orizzontale ----
-   Telefono: si scorre col dito. Computer: la fila resta ferma sullo schermo
-   e scorre di lato mentre si scende (classe fila-scorre, da archivio.js). */
+/* ---- I miei preferiti: senza script una fila che si scorre col dito ---- */
 .solo-preferiti .conteggio { display: none; }
 /* nei preferiti (sono pochi) niente filtri: solo in "Tutti i progetti" */
 #lavori.solo-preferiti .pannello-filtri { display: none; }
@@ -172,29 +170,20 @@ html.intro-esce .apertura { opacity: 0; pointer-events: none; }
 .giostra-comandi { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; }
 #lavori:not(.solo-preferiti) .giostra-comandi { display: none; }
 .giostra-freccia { width: 44px; height: 44px; padding: 0; font-size: 16px; }
-.giostra-tutti { padding: 11px 22px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.giostra-tutti, .rivedi { padding: 11px 22px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.rivedi { border-color: transparent; color: var(--grigio); }
+.rivedi:hover { background: none; color: var(--inchiostro); border-color: var(--inchiostro); }
 #lavori:focus { outline: none; }
-/* i preferiti stanno al centro dello schermo (sul computer ci pensa la parte ferma) */
-#lavori.solo-preferiti:not(.fila-scorre) { min-height: calc(100svh - var(--testata)); padding: 24px 0; display: flex; flex-direction: column; justify-content: center; }
-#lavori.fila-scorre { padding-top: 0; }
+/* i preferiti stanno al centro dello schermo */
+#lavori.solo-preferiti { min-height: calc(100svh - var(--testata)); padding: 24px 0; display: flex; flex-direction: column; justify-content: center; }
 
-/* ---- Tutti i progetti: una fila per tipologia che scorre di lato ----
-   La fila va da bordo a bordo; il primo riquadro resta allineato al titolo. */
-#lavori:not(.solo-preferiti) .griglia { display: block; --bordo: 18px; }
-.fila-tipo + .fila-tipo { margin-top: 48px; }
-.fila-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.griglia .fila-testa .gruppo { margin: 0; }
+/* ---- Tutti i progetti: un'unica galleria che scende, divisa per tipologia ----
+   1 colonna sul telefono, poi 2, 3, 4: quanti ne entrano. */
+#lavori:not(.solo-preferiti) .griglia { display: block; }
+.gruppo-tipo + .gruppo-tipo { margin-top: 56px; }
+.griglia .gruppo-tipo .gruppo { margin: 0 0 16px; }
 .gruppo-n { font: 12px var(--mono); color: var(--grigio); vertical-align: middle; margin-left: 4px; }
-.frecce { display: none; gap: 6px; }
-.frecce button { width: 38px; height: 38px; padding: 0; border-radius: 999px; font-size: 15px; }
-.frecce button:disabled { opacity: .3; cursor: default; }
-.fila-tipo.corta .frecce { visibility: hidden; }
-.fila-lavori {
-  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-  margin: 16px calc(50% - 50vw) 0; padding: 0 var(--bordo) 8px; scroll-padding: 0 var(--bordo);
-}
-.fila-lavori::-webkit-scrollbar { display: none; }
-.fila-lavori .card { flex: none; width: 78vw; scroll-snap-align: start; }
+.gruppo-lavori { display: grid; grid-template-columns: 1fr; gap: 36px 24px; }
 
 /* ---- Lavori: testa, filtri, barra ---- */
 .lavori-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 12px; }
@@ -403,13 +392,11 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
 
 @media (min-width: 700px) {
   .scheda-contesto { display: inline; }
-  #lavori:not(.solo-preferiti) .griglia { --bordo: max(32px, calc((100vw - 1320px) / 2 + 32px)); }
-  .fila-lavori .card { width: 44vw; }
+  .gruppo-lavori { grid-template-columns: repeat(2, 1fr); }
   .link-tanti ol { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 900px) {
-  .frecce { display: flex; }
-  .fila-lavori .card { width: calc((min(100vw, 1320px) - 64px - 40px) / 3.25); }
+  .gruppo-lavori { grid-template-columns: repeat(3, 1fr); }
   .scheda-corpo { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 0 64px; margin-top: 40px; }
   .scheda-dati { grid-column: 1; grid-row: 1; align-self: start; padding-top: 14px; border-top: 0; font-size: 13px; }
   .scheda-testo { grid-column: 2; }
@@ -421,12 +408,9 @@ a.chiudi { padding: 6px 14px; border: 1px solid var(--inchiostro); border-radius
   .prossimo-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .solo-preferiti .card { width: min(42vw, calc((100vh - 330px) * 16 / 9)); }
   #griglia.giostra { --w: min(52vw, calc((100vh - 290px) * 16 / 9)); }
-  /* la fila va da bordo a bordo dello schermo; i testi restano allineati al resto */
-  .fila-scorre .lavori-dentro {
-    position: sticky; top: var(--testata); height: calc(100vh - var(--testata)); overflow-x: clip;
-    width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(18px, calc((100vw - 1284px) / 2));
-    display: flex; flex-direction: column; justify-content: center;
-  }
+}
+@media (min-width: 1200px) {
+  .gruppo-lavori { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ---- Effetto zoom (View Transitions): il riquadro diventa la scheda, il resto si sfoca ---- */

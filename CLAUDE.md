@@ -443,3 +443,15 @@ centro più grande, ai lati si intravedono). Costruzione in tre pezzi:
   lavoro di lato → va al centro; su quello al centro → si apre la scheda. La
   clip di quello al centro parte da sola. Sotto: ← → e "Guarda tutti i
   progetti →". Il titolo "I miei preferiti" resta solo per i lettori di schermo.
+
+## Ritocchi dopo il pezzo A (chiesti da Maria, 20/12/2026)
+- Giostra: anche sul computer non gira più scorrendo la pagina; si gira col
+  trackpad (gesto di lato, ovunque nella zona dei preferiti), col mouse
+  trascinando, con le frecce e la tastiera. Sempre in avanti in tondo: dopo
+  l'ultimo torna il primo (mai all'indietro).
+- Apertura: non si chiude più scorrendo (Maria non faceva in tempo a vederla);
+  solo "Salta il video", Esc o ↓. Sotto la giostra c'è "↺ Rivedi il video".
+- Tutti i progetti: un'unica galleria che scende (niente file di lato), con i
+  titoletti per tipologia (Documentari, Podcast, Eventi, Campagne): 1 colonna
+  sul telefono, 2 da 700px, 3 da 900px, 4 da 1200px. Sostituisce il punto
+  "4 per tipologia, 2 righe" del pezzo C.

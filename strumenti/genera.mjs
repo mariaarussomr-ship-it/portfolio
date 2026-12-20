@@ -161,6 +161,7 @@ function lavori() {
     <button type="button" class="giostra-freccia" data-giostra="-1" aria-label="${T.indietro}" hidden>←</button>
     <button type="button" class="giostra-freccia" data-giostra="1" aria-label="${T.avanti}" hidden>→</button>
     <button type="button" class="giostra-tutti" data-tutti>${T.vedi_tutti()} <span aria-hidden="true">→</span></button>
+    <button type="button" class="rivedi" data-rivedi hidden><span aria-hidden="true">↺</span> ${T.rivedi_video}</button>
   </div>
   </div>
   <div class="vuoto" id="vuoto" hidden>

@@ -11,6 +11,7 @@ export const TESTI = {
     menu_preferiti: "I miei preferiti",
     menu_preferiti_corto: "Preferiti",
     salta_video: "Salta il video",
+    rivedi_video: "Rivedi il video",
     audio_attiva: "Attiva l'audio",
     audio_togli: "Togli l'audio",
     titolo_selezione: "La mia selezione",

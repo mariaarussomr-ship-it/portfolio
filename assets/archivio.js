@@ -59,8 +59,9 @@ const passa = (p, salta) =>
 let inVista = { lista: PREFERITI, contesto: T.titolo_preferiti };
 
 function aggiorna() {
-  // "Tutti i progetti": una fila per tipologia (ordine di content/filtri.json)
-  // che scorre di lato; dentro ogni fila vale l'ordine scelto. Le file vuote spariscono.
+  // "Tutti i progetti": un'unica galleria che scende, divisa per tipologia
+  // (ordine di content/filtri.json); dentro ogni gruppo vale l'ordine scelto.
+  // I gruppi vuoti spariscono.
   const lista = tutti ? perTipologia(PROGETTI.filter((p) => passa(p)), TIPOLOGIE, verso) : PREFERITI;
   inVista = { lista, contesto: tutti ? T.titolo_tutti : T.titolo_preferiti };
   if (tutti) {
@@ -70,9 +71,8 @@ function aggiorna() {
       file.at(-1).card.push(card(p, BASE, T, { n: i + 1 }));
     });
     $("#griglia").innerHTML = file
-      .map((f) => `<section class="fila-tipo"><div class="fila-testa"><h3 class="gruppo">${f.nome} <span class="gruppo-n">${f.card.length}</span></h3><span class="frecce"><button type="button" data-scorri="-1" aria-label="${T.indietro}">←</button><button type="button" data-scorri="1" aria-label="${T.avanti}">→</button></span></div><div class="fila-lavori">${f.card.join("\n")}</div></section>`)
+      .map((f) => `<section class="gruppo-tipo"><h3 class="gruppo">${f.nome} <span class="gruppo-n">${f.card.length}</span></h3><div class="gruppo-lavori">${f.card.join("\n")}</div></section>`)
       .join("\n");
-    requestAnimationFrame(() => $$(".fila-lavori").forEach(frecceFila));
   } else {
     $("#griglia").innerHTML = lista.map((p, i) => card(p, BASE, T, { n: i + 1 })).join("\n");
   }
@@ -152,6 +152,7 @@ $("#giostra-comandi").addEventListener("click", (e) => {
   if (e.target.closest("[data-tutti]")) cambiaInsieme();
   const b = e.target.closest("[data-giostra]");
   if (b) sposta(Number(b.dataset.giostra));
+  if (e.target.closest("[data-rivedi]")) rivediIntro();
 });
 
 // Sul computer i filtri sono tre menu piccoli: se ne apre uno alla volta.
@@ -169,23 +170,6 @@ menuFiltri.forEach((d) =>
 document.addEventListener("click", (e) => {
   if (largo.matches && !e.target.closest("#filtri")) menuFiltri.forEach((d) => (d.open = false));
 });
-
-// ---- File per tipologia: frecce per scorrere di lato (spente agli estremi) ----
-function frecceFila(f) {
-  const [indietro, avanti] = $$("[data-scorri]", f.parentElement);
-  const fine = f.scrollWidth - f.clientWidth;
-  indietro.disabled = f.scrollLeft <= 2;
-  avanti.disabled = f.scrollLeft >= fine - 2;
-  f.parentElement.classList.toggle("corta", fine <= 2);
-}
-$("#griglia").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-scorri]");
-  if (!b) return;
-  const f = $(".fila-lavori", b.closest(".fila-tipo"));
-  f.scrollBy({ left: Number(b.dataset.scorri) * f.clientWidth * 0.8, behavior: fermo.matches ? "auto" : "smooth" });
-});
-$("#griglia").addEventListener("scroll", (e) => e.target.classList?.contains("fila-lavori") && frecceFila(e.target), true);
-addEventListener("resize", () => $$(".fila-lavori").forEach(frecceFila));
 
 // ---- Clip nei riquadri ---------------------------------------------------------
 // Sul computer la clip parte passando col cursore; sul telefono si anima il
@@ -369,12 +353,13 @@ window.addEventListener("popstate", (e) => {
 
 // ---- Apertura: una volta per visita ------------------------------------------
 // Il video parte muto; l'icona in basso a sinistra (o un tocco sul video)
-// attiva l'audio. Quando finisce, o con "Salta il video" (anche scorrendo in
-// giù o con la tastiera), l'apertura sfuma e si arriva ai preferiti.
+// attiva l'audio. Quando finisce, o con "Salta il video" (o Esc / ↓), l'apertura
+// sfuma e si arriva ai preferiti. Sotto la giostra "Rivedi il video" la riapre.
 // Se si arriva da un indirizzo con filtri o un'ancora, l'apertura non c'è.
 const html = document.documentElement;
 const video = $("#video-apertura");
 let introFinita = !html.classList.contains("con-intro");
+$("[data-rivedi]").hidden = !introFinita;
 function finisciIntro(dolce) {
   if (introFinita) return;
   introFinita = true;
@@ -388,6 +373,7 @@ function finisciIntro(dolce) {
     scrollTo(0, 0);
     misura();
     clipGiostra();
+    $("[data-rivedi]").hidden = false;
   };
   if (dolce && !fermo.matches) {
     html.classList.add("intro-esce");
@@ -415,10 +401,20 @@ $("#salta-intro")?.addEventListener("click", (e) => {
   e.preventDefault();
   finisciIntro(true);
 });
-addEventListener("wheel", (e) => !introFinita && e.deltaY > 4 && finisciIntro(true), { passive: true });
-let ditoY = null;
-addEventListener("touchstart", (e) => (ditoY = e.touches[0].clientY), { passive: true });
-addEventListener("touchmove", (e) => !introFinita && ditoY !== null && ditoY - e.touches[0].clientY > 40 && finisciIntro(true), { passive: true });
+function rivediIntro() {
+  if (!introFinita) return;
+  introFinita = false;
+  html.classList.remove("senza-intro");
+  html.classList.add("con-intro", "intro-esce"); // parte trasparente e compare
+  scrollTo(0, 0);
+  clipGiostra();
+  if (video) {
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("intro-esce")));
+  $("#salta-intro").focus({ preventScroll: true });
+}
 
 // Menu: "Tutti i progetti" e "I miei preferiti" cambiano vista senza ricaricare.
 $$("[data-menu]").forEach((a) =>
@@ -439,18 +435,15 @@ $$("[data-menu]").forEach((a) =>
 
 // ---- I miei preferiti: la giostra ---------------------------------------------
 // Il primo preferito al centro, più grande; a destra il secondo, a sinistra
-// l'ultimo: girano in tondo, senza una fine. Sul computer la giostra resta
-// ferma sullo schermo e gira mentre si scende (classe fila-scorre), fermandosi
-// un attimo su ogni lavoro. Sul telefono (e con "riduci movimento") si gira
-// con il dito, le frecce, il trackpad o la tastiera.
+// l'ultimo: girano in tondo, senza una fine (dopo l'ultimo torna il primo,
+// sempre nello stesso verso). Si gira col dito, trascinando col mouse, col
+// trackpad (di lato), con le frecce sotto o con quelle della tastiera.
 // Clic su un lavoro di lato: va al centro; clic su quello al centro: si apre.
-const calmo = fermo;
 const computer = matchMedia("(min-width: 900px)");
 const lavoriSez = $("#lavori");
 const griglia = $("#griglia");
 const G = { attiva: false, carte: [], pos: 0, meta: 0, anim: 0, centro: -1, trascinato: false };
 const giro0 = (k) => ((k % G.carte.length) + G.carte.length) % G.carte.length;
-const conLaPagina = () => lavoriSez.classList.contains("fila-scorre");
 const passoGiostra = () => (G.carte[0]?.offsetWidth || 0) * 0.9 + (computer.matches ? 28 : 14);
 // distanza (in lavori) del riquadro i dal centro, tra -n/2 e n/2
 const distanza = (i) => {
@@ -500,13 +493,6 @@ function clipGiostra() {
 
 function vai(k) {
   if (!G.attiva) return;
-  if (conLaPagina()) {
-    // sul computer la giostra segue la pagina: si scorre fino a quel lavoro
-    const n = G.carte.length;
-    const r = lavoriSez.getBoundingClientRect();
-    const top = scrollY + r.top - alto + (giro0(k) / (n - 1)) * (r.height - innerHeight + alto);
-    return scrollTo({ top, behavior: fermo.matches ? "auto" : "smooth" });
-  }
   G.meta = k;
   if (fermo.matches) {
     G.pos = G.meta = giro0(k);
@@ -527,12 +513,12 @@ function scivola() {
 }
 const sposta = (verso) => vai(Math.round(G.meta) + verso);
 // va al riquadro i per la strada più corta
-const vaiA = (i) => vai(conLaPagina() ? i : Math.round(G.pos + distanza(i)));
+const vaiA = (i) => vai(Math.round(G.pos + distanza(i)));
 
 // Col dito (o trascinando col mouse)
 let presa = null;
 griglia.addEventListener("pointerdown", (e) => {
-  if (!G.attiva || conLaPagina() || e.button !== 0) return;
+  if (!G.attiva || e.button !== 0) return;
   presa = { x: e.clientX, pos: G.pos, via: false, id: e.pointerId };
 });
 griglia.addEventListener("pointermove", (e) => {
@@ -576,61 +562,29 @@ griglia.addEventListener("focusin", (e) => {
   const c = e.target.closest?.(".card");
   if (G.attiva && c && !c.classList.contains("al-centro") && c.matches(":focus-visible")) vaiA(G.carte.indexOf(c));
 });
-// Trackpad: scorrimento di lato
-let ruota = 0, ruotaFerma = 0;
-griglia.addEventListener("wheel", (e) => {
-  if (!G.attiva || conLaPagina() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+// Trackpad: il gesto di lato fa girare la giostra seguendo le dita; quando
+// le dita si fermano, il lavoro più vicino va al centro.
+let ruotaFine = 0;
+lavoriSez.addEventListener("wheel", (e) => {
+  if (!G.attiva || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
   e.preventDefault();
-  if (Date.now() < ruotaFerma) return;
-  ruota += e.deltaX;
-  if (Math.abs(ruota) > 50) {
-    sposta(ruota > 0 ? 1 : -1);
-    ruota = 0;
-    ruotaFerma = Date.now() + 450;
-  }
+  cancelAnimationFrame(G.anim);
+  G.anim = 0;
+  G.pos = G.meta = G.pos + Math.max(-60, Math.min(60, e.deltaX)) / passoGiostra();
+  disponi();
+  clearTimeout(ruotaFine);
+  ruotaFine = setTimeout(() => vai(Math.round(G.pos)), 120);
 }, { passive: false });
 
-// Sul computer: la giostra gira con lo scorrimento della pagina, con una
-// piccola pausa su ogni lavoro (ferma da 0,25 a 0,75 del tratto).
-const pausa = (x) => {
-  const k = Math.floor(x), f = x - k;
-  const s = Math.min(1, Math.max(0, (f - 0.25) / 0.5));
-  return k + s * s * (3 - 2 * s);
-};
-function muovi() {
-  if (!G.attiva || !conLaPagina()) return;
-  const r = lavoriSez.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, (alto - r.top) / Math.max(1, r.height - innerHeight + alto)));
-  const x = p * (G.carte.length - 1);
-  G.meta = Math.round(x);
-  G.pos = pausa(x);
-  disponi();
-}
-let alto = 0; // altezza della testata fissa
 function misura() {
-  alto = $(".testata")?.offsetHeight || 0;
-  const attivo = G.attiva && computer.matches && !calmo.matches;
-  lavoriSez.classList.toggle("fila-scorre", attivo);
-  if (G.attiva) {
-    griglia.style.height = "";
-    griglia.style.height = Math.max(...G.carte.map((c) => c.offsetHeight)) + "px";
-    if (!attivo && !G.anim) G.pos = G.meta = giro0(Math.round(G.pos));
-  }
-  lavoriSez.style.height = attivo ? `${Math.round(innerHeight * (1 + (G.carte.length - 1) * 0.55))}px` : "";
+  if (!G.attiva) return;
+  griglia.style.height = "";
+  griglia.style.height = Math.max(...G.carte.map((c) => c.offsetHeight)) + "px";
+  if (!G.anim) G.pos = G.meta = giro0(Math.round(G.pos));
   disponi();
-  muovi();
 }
-let inAttesa = false;
-addEventListener("scroll", () => {
-  if (inAttesa) return;
-  inAttesa = true;
-  requestAnimationFrame(() => {
-    inAttesa = false;
-    muovi();
-  });
-}, { passive: true });
 addEventListener("resize", misura);
-[calmo, computer].forEach((m) => m.addEventListener("change", misura));
+computer.addEventListener("change", misura);
 
 leggiIndirizzo();
 aggiorna();
