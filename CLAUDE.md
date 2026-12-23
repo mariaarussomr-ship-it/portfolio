@@ -530,3 +530,13 @@ Motivo: con il video grande non si capiva che sotto c'era del testo.
 - Pulp Podcast: dai titoli dei link tolto " | Pulp Podcast #NN" (Maria ha
   detto che può darne di più brevi, con solo il nome dell'ospite).
 - Miniature: Maria potrebbe volerle ancora più piccole ("ti dirò").
+
+## Tavola di progettazione (23/12/2026)
+- Maria vuole più controllo sul disegno: tavola "Portfolio Maria Russo – tavola"
+  (canvas Claude Design, slug d8a06629-3054-4093-a8a4-3ad7a9e5586f) con le 5
+  schermate del computer (Apertura, I miei preferiti, Tutti i progetti, Scheda
+  aperta = Under Pressure, Chi sono), con testi e foto veri presi dai JSON.
+- Maria modifica a mano (testi, posizioni, colori, foto, foglietti, commenti);
+  poi Claude RILEGGE la tavola (read_file sui file project/*.dc.html) e porta le
+  modifiche nel sito vero. Le animazioni non si vedono sulla tavola.
+- Il telefono si potrà aggiungere dopo, se Maria lo chiede.
