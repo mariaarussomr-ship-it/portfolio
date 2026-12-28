@@ -50,7 +50,7 @@ Come si usa:
 
 | periodo | tappa | foto o documenti | già caricate |
 | --- | --- | --- | --- |
-| dic 2026 | Partecipazione al corso “L'arte del reportage” – Internazionale | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/chi-sono/linea-del-tempo/2026-12-partecipazione-al-corso-l-arte-del-reportage) | — |
+| dic 2026 | Partecipazione al corso “L'arte del reportage” – Internazionale | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/chi-sono/linea-del-tempo/2026-12-partecipazione-al-corso-l-arte-del-reportage) | ✅ 1 file |
 | apr 2025 – oggi | Autrice e producer freelance | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/chi-sono/linea-del-tempo/2025-04-autrice-e-producer-freelance) | — |
 | apr 2025 – oggi | Socia · Gestione amministrativa e project management – Ad Astra Dischi | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/chi-sono/linea-del-tempo/2025-04-socia-gestione-amministrativa-e-project-management) | — |
 | gen 2023 – apr 2025 | Project Manager – Factanza Media | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/chi-sono/linea-del-tempo/2023-01-project-manager) | — |
