@@ -592,3 +592,6 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   Linea del tempo come la ref di Maria: linea al centro, tappe alternate a destra
   e sinistra, foto dalla parte opposta del testo; data in un ovale. Le tappe senza
   foto: solo testo, al centro sulla linea (non tutte avranno foto).
+- "cosa ho fatto" (Maria, 28/12/2026): per le 6 campagne senza testo (Levi's,
+  Arnette Main 27, AW LAB, Arnette Framed 3.0, Samsung Black Friday, Samsung
+  Summer) resta vuoto: nella pagina del progetto quella voce NON compare.
