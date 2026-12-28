@@ -599,3 +599,8 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   materiali/ (branch nuovo-sito), una sottocartella per progetto e per tappa di
   chi sono; i link dei video li scrive in materiali/elenco.md. Quando dice "ho
   caricato": git pull, sistemare i file sulla tavola e per il sito (non in chat).
+- Effetto allo scorrimento (Maria, 28/12/2026, dalla ref video kuli): mentre si
+  scorre (su e giù) immagini e riquadri si "sgranano" in puntini, anche un po'
+  oltre i bordi; più veloce = più sgranato; da fermi tornano nitidi. Testo
+  sempre fermo. Spento con "riduci movimento". DA FARE sul sito vero (non sulla
+  tavola, niente pagina di prova).
