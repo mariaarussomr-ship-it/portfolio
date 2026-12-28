@@ -71,3 +71,42 @@
   });
   });
 })();
+
+// Filtri di "tutti i progetti": tipologia / ruolo / tema, a tendina.
+// La voce scelta resta nera e le altre diventano grigie; un secondo clic la toglie.
+(function () {
+  var box = document.querySelector(".filtri"); if (!box) return;
+  var schede = [].slice.call(document.querySelectorAll(".griglia .scheda"));
+  var scelte = {}, aperta = null;
+  function chiudi() { if (aperta) { aperta.querySelector(".voci").hidden = true; aperta.querySelector(".apri").setAttribute("aria-expanded", "false"); aperta = null; } }
+  function aggiorna() {
+    var n = 0;
+    schede.forEach(function (s) {
+      var ok = Object.keys(scelte).every(function (g) { return (s.dataset[g] || "").split("|").indexOf(scelte[g]) >= 0; });
+      s.hidden = !ok; if (ok) n++;
+    });
+    document.querySelector(".conta .n").textContent = n;
+    document.querySelector(".nessuno").hidden = n > 0;
+    box.classList.toggle("con-scelta", Object.keys(scelte).length > 0);
+    box.querySelectorAll(".filtro").forEach(function (f) {
+      var g = f.dataset.gruppo, v = scelte[g];
+      f.classList.toggle("attivo", !!v);
+      f.querySelector(".scelta").textContent = v ? v.toLowerCase() : "";
+      f.querySelector(".voci").classList.toggle("con-scelta", !!v);
+      f.querySelectorAll("[data-voce]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.voce === v)); });
+    });
+  }
+  box.addEventListener("click", function (e) {
+    var apri = e.target.closest(".apri"), voce = e.target.closest("[data-voce]");
+    if (apri) {
+      var f = apri.closest(".filtro"), era = aperta === f; chiudi();
+      if (!era) { f.querySelector(".voci").hidden = false; apri.setAttribute("aria-expanded", "true"); aperta = f; }
+    } else if (voce) {
+      var g = voce.closest(".filtro").dataset.gruppo;
+      if (scelte[g] === voce.dataset.voce) delete scelte[g]; else scelte[g] = voce.dataset.voce;
+      chiudi(); aggiorna();
+    }
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".filtro")) chiudi(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
+})();

@@ -52,3 +52,30 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .domanda{margin:0;font-size:clamp(38px,4vw,58px);line-height:1}
 .scrivimi{margin:90px 0 0;font-size:clamp(34px,3.5vw,50px)}
 .scrivimi a{margin-left:24px}
+
+/* ---------- tutti i progetti ---------- */
+.tutti-i-progetti{max-width:1320px;margin:0 auto;padding:0 60px 80px}
+.tutti-i-progetti h1{margin:36px 0 40px;text-align:center;font-size:clamp(56px,5.8vw,84px)}
+.barra-filtri{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mano);font-size:28px;margin-bottom:36px;position:relative;z-index:5}
+.filtri{display:flex;gap:16px;align-items:baseline}
+.filtro{position:relative}
+.filtro button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;line-height:1.1}
+.apri .scelta:not(:empty){color:var(--inchiostro)}
+.apri .scelta:not(:empty)::before{content:": "}
+.filtro.attivo .apri{color:var(--inchiostro)}
+.filtri.con-scelta .filtro:not(.attivo) .apri{color:var(--grigio)}
+.apri:hover{color:var(--rosso)!important}
+.voci{position:absolute;left:0;top:100%;margin:6px 0 0;padding:10px 16px 12px;list-style:none;background:var(--carta) url(carta.png);border:1px solid var(--linea);min-width:12em;box-shadow:0 8px 22px rgba(40,30,20,.12);font-size:25px}
+.voci li{white-space:nowrap}
+.voci button{color:var(--inchiostro)}
+.voci.con-scelta button{color:var(--grigio)}
+.voci.con-scelta button[aria-pressed="true"]{color:var(--inchiostro)}
+.voci button:hover{color:var(--rosso)}
+.conta{font-size:24px;color:var(--scuro)}
+.griglia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
+.griglia .nome{display:block;font-family:var(--mano);font-size:18.8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.griglia .etichette{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-family:var(--mano);font-size:16px;color:var(--scuro)}
+.griglia .scheda:hover .nome{color:var(--rosso)}
+.griglia .scheda[hidden]{display:none}
+.nessuno{text-align:center;font-size:30px;color:var(--scuro);margin-top:40px}
+@media (max-width:1100px){.griglia{grid-template-columns:repeat(3,minmax(0,1fr))}}

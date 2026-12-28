@@ -3,13 +3,16 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { esc, file, tinta } from "../assets/render.mjs";
+import { esc, file, tinta, anni, perTipologia, preparaFiltri, macroTemi } from "../assets/render.mjs";
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(RADICE, "_site");
 const leggi = (f) => JSON.parse(readFileSync(join(RADICE, "content", f), "utf8"));
 const sito = leggi("sito.json");
-const progetti = leggi("progetti.json");
+const F = preparaFiltri(leggi("filtri.json"));
+const progetti = leggi("progetti.json").map((p) => ({ ...p, macro_temi: macroTemi(p, F.temaVersoMacro) }));
+const TIPI = F.gruppi[0].voci;
+const low = (s) => String(s || "").toLowerCase();
 const FOTO = existsSync(join(RADICE, "content", "foto.json")) ? leggi("foto.json") : { progetti: {}, chi_sono: {} };
 const fotoDi = (p) => (FOTO.progetti[p.id] || []).filter((f) => !f.pdf);
 
@@ -98,10 +101,45 @@ ${EMAIL ? `<p class="scrivimi">scrivimi! <a href="mailto:${esc(EMAIL)}">${esc(EM
 `;
 }
 
+// TUTTI I PROGETTI: titolo a mano centrato, filtri tipologia / ruolo / tema a tendina, griglia 16:9
+function tutti() {
+  const base = "../";
+  const lista = perTipologia(progetti, TIPI);
+  const barra = `<span class="barra" aria-hidden="true">/</span>`;
+  const tendina = (g, nome) => `<div class="filtro" data-gruppo="${g.chiave}">
+<button type="button" class="apri" aria-expanded="false">${nome}<span class="scelta"></span> <span class="freccia" aria-hidden="true">⌄</span></button>
+<ul class="voci" hidden>${g.voci.map((v) => `<li><button type="button" data-voce="${esc(v)}">${esc(low(v))}</button></li>`).join("")}</ul>
+</div>`;
+  const nomi = { tipo: "tipologia", ruolo: "ruolo", tema: "tema" };
+  const scheda = (p) => `<a class="scheda" href="${p.id}/?da=tutti" data-tipo="${esc(p.tipologia)}" data-ruolo="${esc((p.famiglie_ruolo || []).join("|"))}" data-tema="${esc((p.macro_temi || []).join("|"))}">
+<span class="nome">${esc(p.titolo)}</span>
+${riquadro(p, base)}
+<span class="etichette"><span>${esc(low(p.dettaglio || p.tipologia))}</span><span>${esc(anni(p))}</span></span>
+</a>`;
+  return `${testa("Tutti i progetti – " + (sito.nome || "Maria Russo"), base)}
+<body class="pagina-tutti">
+${menu("tutti", base)}
+<main class="tutti-i-progetti">
+<h1>tutti i progetti</h1>
+<div class="barra-filtri">
+<div class="filtri">${F.gruppi.map((g) => tendina(g, nomi[g.chiave])).join(barra)}</div>
+<span class="conta"><span class="n">${lista.length}</span> progetti</span>
+</div>
+<div class="griglia">
+${lista.map(scheda).join("\n")}
+</div>
+<p class="nessuno mano" hidden>nessun progetto con questi filtri</p>
+</main>
+</body>
+</html>
+`;
+}
+
 // ---------- uscita ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const d of ["sito", "caratteri"]) cpSync(join(RADICE, "assets", d), join(OUT, "assets", d), { recursive: true });
 if (existsSync(join(RADICE, "media"))) cpSync(join(RADICE, "media"), join(OUT, "media"), { recursive: true });
 scrivi("index.html", home());
+scrivi("progetti/index.html", tutti());
 console.log("Sito generato in _site/");
