@@ -158,9 +158,11 @@ function lettore(p, base) {
     : v ? `https://player.vimeo.com/video/${v}?autoplay=1&muted=1&loop=1&background=1` : "";
   if (src) return `<span class="riquadro video"><iframe data-src="${src}" title="${esc(p.titolo)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></span>`;
   const foto = fotoDi(p);
-  if (foto.length < 2) return riquadro(p, base);
+  // podcast senza video, solo con la copertina: riquadro quadrato (deciso da Maria il 28/12/2026)
+  const q = p.tipologia === "Podcast" && foto.length ? " data-quadrato" : "";
+  if (foto.length < 2) return riquadro(p, base, q);
   // senza video ma con più foto (campagne, eventi): foto grande e sotto le altre, si cliccano
-  return `<div class="galleria">${riquadro(p, base, ' data-grande')}<div class="miniature">${foto.map((f, i) => `<button type="button" data-foto="${file(f.src, base)}"${i === 0 ? ' aria-pressed="true"' : ""}><img src="${file(f.src, base)}" alt="" loading="lazy"></button>`).join("")}</div></div>`;
+  return `<div class="galleria"${q}>${riquadro(p, base, ' data-grande' + q)}<div class="miniature">${foto.map((f, i) => `<button type="button" data-foto="${file(f.src, base)}"${i === 0 ? ' aria-pressed="true"' : ""}><img src="${file(f.src, base)}" alt="" loading="lazy"></button>`).join("")}</div></div>`;
 }
 
 // PAGINA DEL PROGETTO: a tutto schermo. Titolo a mano, testi a sinistra, video a destra,

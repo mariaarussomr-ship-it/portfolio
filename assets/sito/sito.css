@@ -105,3 +105,5 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .miniature button[aria-pressed="true"],.miniature button:hover{opacity:1}
 .miniature img{width:100%;height:100%;object-fit:cover;display:block}
 .fine{text-align:center;padding:40px 0 80px;font-family:var(--mano);font-size:32px}
+.vista .riquadro[data-quadrato]{aspect-ratio:1/1;width:min(100%,62vh)}
+.galleria[data-quadrato] .miniature button{width:72px;aspect-ratio:1/1}
