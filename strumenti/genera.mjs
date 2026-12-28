@@ -166,13 +166,15 @@ function lettore(p, base) {
 // PAGINA DEL PROGETTO: a tutto schermo. Titolo a mano, testi a sinistra, video a destra,
 // in alto a destra le 4 categorie (quella del progetto in nero; nascoste se si arriva dalla selezione).
 // Scorrendo arriva il progetto dopo (sito.js), fino alla fine.
+// cliccando una categoria si apre il primo progetto di quella categoria (come da "tutti i progetti")
+const PRIMO = Object.fromEntries(TIPI.map((t) => [t, (perTipologia(progetti, TIPI).find((x) => x.tipologia === t) || {}).id]));
 function schermo(p, base) {
   const voce = (et, v) => (v ? `<div class="voce"><span class="et">${et}</span>${v}</div>` : "");
   const barra = `<span class="barra" aria-hidden="true">/</span>`;
   return `<section class="schermo" data-id="${p.id}" data-titolo="${esc(p.titolo)}">
 <header class="testata">
 <h1>${esc(p.titolo)}</h1>
-<nav class="categorie" aria-label="Categorie">${TIPI.map((t) => `<a href="${base}progetti/?tipo=${encodeURIComponent(t)}"${t === p.tipologia ? ' aria-current="true"' : ""}>${esc(low(t))}</a>`).join(barra)}</nav>
+<nav class="categorie" aria-label="Categorie">${TIPI.map((t) => `<a href="${base}progetti/${PRIMO[t] || ""}${PRIMO[t] ? "/?da=tutti" : ""}"${t === p.tipologia ? ' aria-current="true"' : ""}>${esc(low(t))}</a>`).join(barra)}</nav>
 </header>
 <div class="corpo">
 <div class="testi">

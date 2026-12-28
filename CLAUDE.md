@@ -626,6 +626,7 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Anteprima per Maria: artifact "Sito Maria Russo – anteprima nuova",
   slug 5ad3eb22-0f0f-41a2-9d79-f6043148851b (pubblicare _site con publish_files;
   guardare le foto nuove prima di caricarle; niente PDF non letti).
+- Pagina progetto: cliccando una categoria in alto a destra si apre il PRIMO progetto di quella categoria (come da tutti i progetti), non la lista.
 - Home: dopo "scrivo e produco" e in "non sai come …" si vede UNA parola che cambia (niente elenco sotto).
 - Passi: 1 base (fatto) → 2 home (fatto, posti dei riquadri in POSTI di genera.mjs) → 3 tutti i progetti (fatto: filtri a tendina, voce scelta nera, altre grigie, secondo clic la toglie) → 4 pagina progetto → 5 chi sono
   → 6 telefono e font di Maria. Un passo alla volta, con il suo ok.
