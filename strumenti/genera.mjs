@@ -94,7 +94,7 @@ ${inFila.length ? `<div class="in-fila">${inFila.map((p) => scheda(p)).join("\n"
 </section>
 <section id="contatti" class="contatti">
 <p class="domanda">non sai come <span class="parola" data-parole="scrivere|produrre">scrivere</span> la tua prossima storia?</p>
-${EMAIL ? `<p class="scrivimi">scrivimi! <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>` : ""}
+${EMAIL ? `<p class="scrivimi">scrivimi! <button type="button" class="copia" data-copia="${esc(EMAIL)}">${esc(EMAIL)}</button><span class="copiata" role="status" aria-live="polite"></span></p>` : ""}
 </section>
 </body>
 </html>

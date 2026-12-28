@@ -66,8 +66,8 @@
     if (fermo) return;
     setInterval(function () {
       el.classList.add("via");
-      setTimeout(function () { i = (i + 1) % parole.length; el.textContent = parole[i]; el.classList.remove("via"); }, 350);
-    }, 2000);
+      setTimeout(function () { i = (i + 1) % parole.length; el.textContent = parole[i]; el.classList.remove("via"); }, 200);
+    }, 1200);
   });
   });
 })();
@@ -119,9 +119,8 @@
   var da = /[?&]da=selezione/.test(location.search) ? "selezione" : "tipo";
   var ordine = JSON.parse(fila.dataset.ordine)[da];
   var primo = fila.querySelector(".schermo").dataset.id;
-  var k = ordine.indexOf(primo);
-  // dopo quello scelto vengono gli altri, e poi si riparte dall'inizio della lista fino a quello prima
-  var resto = ordine.slice(k + 1).concat(ordine.slice(0, Math.max(k, 0))), carica = false;
+  // prima quello scelto, poi tutti gli altri nell'ordine della lista
+  var resto = ordine.filter(function (x) { return x !== primo; }), carica = false;
   var q = location.search;
 
   function avvia(sez) {                       // video: parte solo quando si vede
@@ -196,5 +195,19 @@
     if (!lente.open || lista.length < 2) return;
     if (e.key === "ArrowLeft") lente.querySelector(".prima").click();
     if (e.key === "ArrowRight") lente.querySelector(".dopo").click();
+  });
+})();
+
+// Cliccando la mail la copia (non apre il programma della posta) e lo dice.
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".copia"); if (!b) return;
+    var testo = b.dataset.copia, msg = b.parentNode.querySelector(".copiata");
+    function fatto() { if (!msg) return; msg.textContent = "mail copiata!"; msg.classList.add("si"); clearTimeout(msg.t); msg.t = setTimeout(function () { msg.classList.remove("si"); }, 2200); }
+    function vecchio() {
+      var t = document.createElement("textarea"); t.value = testo; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); try { document.execCommand("copy"); fatto(); } catch (x) {} t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(testo).then(fatto, vecchio); else vecchio();
   });
 })();

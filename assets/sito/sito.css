@@ -11,10 +11,11 @@ h1,h2,h3{font-family:var(--mano);font-weight:400;margin:0;line-height:1}
 /* menu: home / tutti i progetti / la mia selezione / chi sono / contatti */
 .menu{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:22px 20px 0;font-family:var(--mano);font-size:24px;line-height:1}
 .menu a{text-decoration:none;color:var(--inchiostro)}
-.menu.scelto a{color:var(--grigio)}
-.menu.scelto a[aria-current]{color:var(--inchiostro)}
 .menu a:hover{color:var(--rosso)}
 .menu .barra{color:#b9b1a5}
+/* la voce scelta (menu e categorie) ha intorno un cerchio rosso fatto a mano; le altre restano nere */
+.menu a[aria-current],.categorie a[aria-current]{position:relative}
+.menu a[aria-current]::after,.categorie a[aria-current]::after{content:"";position:absolute;inset:-8px -9px -7px -9px;background:url(cerchio.svg) center/100% 100% no-repeat;pointer-events:none}
 
 /* foto: bordo netto e grana da pellicola sopra */
 .riquadro{position:relative;display:block;aspect-ratio:16/9;background:#ddd5c8}
@@ -31,10 +32,10 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .home h1{font-size:clamp(64px,8.4vw,120px);text-align:center;margin-top:70px}
 .sorriso{width:.62em;height:.62em;vertical-align:-.05em;margin-left:.08em}
 .faccio{display:flex;justify-content:center;gap:14px;margin:18px 0 0;font-family:var(--mano);font-size:clamp(32px,3.1vw,44px);line-height:1}
-.parola{display:inline-block;text-align:left;transition:opacity .35s}
+.parola{display:inline-block;text-align:left;transition:opacity .2s}
 .parola.via{opacity:0}
 .inizio{text-align:center;padding:0 24px}
-.video-home{position:relative;width:min(758px,62vw);aspect-ratio:16/9;margin:36px auto 0;background:#ddd5c8;color:var(--scuro);font-size:26px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-home{position:relative;width:min(92vw,calc((100vh - 70px)*16/9));aspect-ratio:16/9;margin:36px auto 0;background:#ddd5c8;color:var(--scuro);font-size:26px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .video-home video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .giu{margin:60px 60px 0;border-top:1px solid var(--linea);text-align:center;font-size:34px;color:var(--scuro);font-family:var(--mano)}
 .progetti{padding-bottom:40px}
@@ -51,7 +52,11 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .contatti{margin:0 60px;border-top:1px solid var(--linea);min-height:760px;padding:80px 0 160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:var(--mano)}
 .domanda{margin:0;font-size:clamp(38px,4vw,58px);line-height:1}
 .scrivimi{margin:90px 0 0;font-size:clamp(34px,3.5vw,50px)}
-.scrivimi a{margin-left:24px}
+.scrivimi{position:relative}
+.copia{margin-left:24px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.copia:hover{color:var(--rosso)}
+.copiata{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);font-size:.6em;color:var(--rosso);opacity:0;transition:opacity .25s;white-space:nowrap;pointer-events:none}
+.copiata.si{opacity:1}
 
 /* ---------- tutti i progetti ---------- */
 .tutti-i-progetti{max-width:1320px;margin:0 auto;padding:0 60px 80px}
@@ -87,8 +92,7 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .testata{display:flex;justify-content:space-between;align-items:baseline;gap:30px;flex-wrap:wrap}
 .testata h1{font-size:clamp(52px,5.3vw,76px)}
 .categorie{display:flex;gap:12px;font-family:var(--mano);font-size:26px}
-.categorie a{text-decoration:none;color:var(--grigio)}
-.categorie a[aria-current]{color:var(--inchiostro)}
+.categorie a{text-decoration:none;color:var(--inchiostro)}
 .categorie a:hover{color:var(--rosso)}
 .da-selezione .categorie{visibility:hidden}
 .corpo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:56px;margin-top:40px;align-items:start}
