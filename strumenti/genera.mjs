@@ -113,7 +113,7 @@ function tutti() {
   const nomi = { tipo: "tipologia", ruolo: "ruolo", tema: "tema" };
   const scheda = (p) => `<a class="scheda" href="${p.id}/?da=tutti" data-tipo="${esc(p.tipologia)}" data-ruolo="${esc((p.famiglie_ruolo || []).join("|"))}" data-tema="${esc((p.macro_temi || []).join("|"))}">
 <span class="nome">${esc(p.titolo)}</span>
-${riquadro(p, base)}
+${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}
 <span class="etichette"><span>${esc(low(p.dettaglio || p.tipologia))}</span><span>${esc(anni(p))}</span></span>
 </a>`;
   return `${testa("Tutti i progetti – " + (sito.nome || "Maria Russo"), base)}
@@ -149,6 +149,8 @@ const VIDEO = {};
     if (u) { const p = progetti.find((x) => x.titolo === t); if (p) VIDEO[p.id] = u[0]; }
   }
 }
+// podcast senza video, solo con la copertina: riquadro quadrato, nella pagina e in "tutti i progetti"
+const soloCopertina = (p) => p.tipologia === "Podcast" && !(VIDEO[p.id] || p.video) && fotoDi(p).length > 0;
 const youtube = (u) => (String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
 const vimeo = (u) => (String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
 function lettore(p, base) {
