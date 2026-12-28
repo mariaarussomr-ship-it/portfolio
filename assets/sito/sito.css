@@ -79,3 +79,29 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .griglia .scheda[hidden]{display:none}
 .nessuno{text-align:center;font-size:30px;color:var(--scuro);margin-top:40px}
 @media (max-width:1100px){.griglia{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- pagina del progetto ---------- */
+.schermo{min-height:calc(100vh - 46px);padding:24px 60px 40px}
+.schermo+.schermo{border-top:1px solid var(--linea);position:relative}
+.schermo+.schermo::before{content:"↓";position:absolute;left:0;right:0;top:-2px;text-align:center;font-family:var(--mano);font-size:30px;color:var(--scuro);line-height:1}
+.testata{display:flex;justify-content:space-between;align-items:baseline;gap:30px;flex-wrap:wrap}
+.testata h1{font-size:clamp(52px,5.3vw,76px)}
+.categorie{display:flex;gap:12px;font-family:var(--mano);font-size:26px}
+.categorie a{text-decoration:none;color:var(--grigio)}
+.categorie a[aria-current]{color:var(--inchiostro)}
+.categorie a:hover{color:var(--rosso)}
+.da-selezione .categorie{visibility:hidden}
+.corpo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:56px;margin-top:40px;align-items:start}
+.testi{font-size:15px;line-height:1.45}
+.voce{margin:0 0 12px}
+.et{display:block;font-family:var(--mano);font-size:23px;line-height:1;color:var(--scuro)}
+.abstract{margin:18px 0 14px}
+.link a{display:inline-block;margin-right:14px}
+.vista .riquadro{width:100%}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.appunto{margin:14px 0 0;color:var(--rosso);font-family:var(--mano);font-size:27px;line-height:1.05}
+.miniature{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.miniature button{padding:0;border:0;background:none;cursor:pointer;width:96px;aspect-ratio:16/9;opacity:.55}
+.miniature button[aria-pressed="true"],.miniature button:hover{opacity:1}
+.miniature img{width:100%;height:100%;object-fit:cover;display:block}
+.fine{text-align:center;padding:40px 0 80px;font-family:var(--mano);font-size:32px}

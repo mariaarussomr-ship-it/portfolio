@@ -110,3 +110,57 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".filtro")) chiudi(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
 })();
+
+// Pagina del progetto: scorrendo arriva il progetto dopo, fino alla fine.
+// Da "i miei progetti" (?da=selezione) l'ordine è quello della selezione di Maria,
+// altrimenti i progetti della stessa tipologia, nell'ordine di "tutti i progetti".
+(function () {
+  var fila = document.querySelector(".fila"); if (!fila) return;
+  var da = /[?&]da=selezione/.test(location.search) ? "selezione" : "tipo";
+  var ordine = JSON.parse(fila.dataset.ordine)[da];
+  var primo = fila.querySelector(".schermo").dataset.id;
+  var resto = ordine.slice(ordine.indexOf(primo) + 1), carica = false;
+  var q = location.search;
+
+  function avvia(sez) {                       // video: parte solo quando si vede
+    sez.querySelectorAll("iframe[data-src]").forEach(function (f) { vedi.observe(f); });
+    var g = sez.querySelector(".galleria");
+    if (g) g.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-foto]"); if (!b) return;
+      g.querySelector("[data-grande] .foto").src = b.dataset.foto;
+      g.querySelectorAll("[data-foto]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+    qui.observe(sez);
+  }
+  var vedi = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.src = e.target.dataset.src; e.target.removeAttribute("data-src"); vedi.unobserve(e.target); } });
+  }, { rootMargin: "200px" });
+  var qui = new IntersectionObserver(function (es) {   // l'indirizzo e il titolo seguono il progetto che si vede
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var s = e.target; document.title = s.dataset.titolo + " – Maria Russo";
+      try { history.replaceState(null, "", "../" + s.dataset.id + "/" + q); } catch (x) {}
+    });
+  }, { threshold: 0.5 });
+  function prossimo() {
+    if (carica) return;
+    if (!resto.length) { if (!fila.querySelector(".fine")) { fila.insertAdjacentHTML("beforeend", '<p class="fine"><a href="../">tutti i progetti</a></p>'); } return; }
+    carica = true;
+    var id = resto.shift();
+    fetch("../" + id + "/").then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, "text/html"), s = d.querySelector(".schermo");
+      if (s) { s = document.importNode(s, true); fila.appendChild(s); avvia(s); }
+      carica = false; controlla();
+    }).catch(function () { carica = false; });
+  }
+  function controlla() { if (fila.getBoundingClientRect().bottom < innerHeight * 2.2) prossimo(); }
+  avvia(fila.querySelector(".schermo"));
+  addEventListener("scroll", controlla, { passive: true }); controlla();
+})();
+
+// "tutti i progetti" aperto da una categoria (?tipo=Podcast): filtro già scelto.
+(function () {
+  var t = new URLSearchParams(location.search).get("tipo"); if (!t) return;
+  var b = document.querySelector('.filtro[data-gruppo="tipo"] [data-voce="' + t.replace(/"/g, "") + '"]');
+  if (b) b.click();
+})();

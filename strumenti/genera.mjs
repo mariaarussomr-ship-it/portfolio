@@ -135,6 +135,78 @@ ${lista.map(scheda).join("\n")}
 `;
 }
 
+// Link dei video: li scrive Maria nella colonna "link del video" di materiali/elenco.md
+const VIDEO = {};
+{
+  const md = existsSync(join(RADICE, "materiali", "elenco.md")) ? readFileSync(join(RADICE, "materiali", "elenco.md"), "utf8") : "";
+  let dentro = false, col = -1;
+  for (const r of md.split("\n")) {
+    if (r.startsWith("## ")) { dentro = r.trim() === "## Progetti"; col = -1; continue; }
+    if (!dentro || !r.startsWith("|")) continue;
+    const c = r.trim().replace(/^\||\|$/g, "").split("|").map((x) => x.trim());
+    if (col < 0) { col = c.indexOf("link del video"); continue; }
+    const t = c[0], u = (c[col] || "").match(/https?:\/\/\S+/);
+    if (u) { const p = progetti.find((x) => x.titolo === t); if (p) VIDEO[p.id] = u[0]; }
+  }
+}
+const youtube = (u) => (String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+const vimeo = (u) => (String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
+function lettore(p, base) {
+  const u = VIDEO[p.id] || p.video;
+  const y = u && youtube(u), v = u && vimeo(u);
+  const src = y ? `https://www.youtube-nocookie.com/embed/${y}?autoplay=1&mute=1&loop=1&playlist=${y}&controls=0&rel=0&playsinline=1&modestbranding=1`
+    : v ? `https://player.vimeo.com/video/${v}?autoplay=1&muted=1&loop=1&background=1` : "";
+  if (src) return `<span class="riquadro video"><iframe data-src="${src}" title="${esc(p.titolo)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></span>`;
+  const foto = fotoDi(p);
+  if (foto.length < 2) return riquadro(p, base);
+  // senza video ma con più foto (campagne, eventi): foto grande e sotto le altre, si cliccano
+  return `<div class="galleria">${riquadro(p, base, ' data-grande')}<div class="miniature">${foto.map((f, i) => `<button type="button" data-foto="${file(f.src, base)}"${i === 0 ? ' aria-pressed="true"' : ""}><img src="${file(f.src, base)}" alt="" loading="lazy"></button>`).join("")}</div></div>`;
+}
+
+// PAGINA DEL PROGETTO: a tutto schermo. Titolo a mano, testi a sinistra, video a destra,
+// in alto a destra le 4 categorie (quella del progetto in nero; nascoste se si arriva dalla selezione).
+// Scorrendo arriva il progetto dopo (sito.js), fino alla fine.
+function schermo(p, base) {
+  const voce = (et, v) => (v ? `<div class="voce"><span class="et">${et}</span>${v}</div>` : "");
+  const barra = `<span class="barra" aria-hidden="true">/</span>`;
+  return `<section class="schermo" data-id="${p.id}" data-titolo="${esc(p.titolo)}">
+<header class="testata">
+<h1>${esc(p.titolo)}</h1>
+<nav class="categorie" aria-label="Categorie">${TIPI.map((t) => `<a href="${base}progetti/?tipo=${encodeURIComponent(t)}"${t === p.tipologia ? ' aria-current="true"' : ""}>${esc(low(t))}</a>`).join(barra)}</nav>
+</header>
+<div class="corpo">
+<div class="testi">
+${voce("tipologia", esc(low(p.dettaglio || p.tipologia)))}
+${voce("uscita", esc(low(p.data_testo)))}
+${voce("partner", (p.partner || []).map(esc).join(" · "))}
+${voce("ruoli", (p.ruoli || []).map((r) => esc(low(r))).join(", "))}
+${voce("temi", (p.temi || []).map((r) => esc(low(r))).join(" · "))}
+${p.abstract ? `<p class="abstract">${esc(p.abstract)}</p>` : ""}
+${p.cosa_ho_fatto ? `<div class="voce cosa"><span class="et">cosa ho fatto</span>${esc(p.cosa_ho_fatto)}</div>` : ""}
+${(p.link || []).length ? `<div class="voce"><span class="et">link</span><span class="link">${p.link.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(low(l.testo))}</a>`).join("")}</span></div>` : ""}
+</div>
+<div class="vista">
+${lettore(p, base)}
+${p.riconoscimenti ? `<p class="appunto">${esc(low(p.riconoscimenti))}</p>` : ""}
+</div>
+</div>
+</section>`;
+}
+function paginaProgetto(p) {
+  const base = "../../";
+  const ordine = { selezione: progetti.filter((x) => x.selezione).map((x) => x.id), tipo: perTipologia(progetti, TIPI).filter((x) => x.tipologia === p.tipologia).map((x) => x.id) };
+  return `${testa(p.titolo + " – " + (sito.nome || "Maria Russo"), base, p.abstract || "")}
+<script>if(/[?&]da=selezione/.test(location.search))document.documentElement.classList.add("da-selezione")</script>
+<body class="pagina-progetto">
+${menu("", base)}
+<main class="fila" data-ordine='${JSON.stringify(ordine).replace(/'/g, "&#39;")}'>
+${schermo(p, base)}
+</main>
+</body>
+</html>
+`;
+}
+
 // ---------- uscita ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -142,4 +214,5 @@ for (const d of ["sito", "caratteri"]) cpSync(join(RADICE, "assets", d), join(OU
 if (existsSync(join(RADICE, "media"))) cpSync(join(RADICE, "media"), join(OUT, "media"), { recursive: true });
 scrivi("index.html", home());
 scrivi("progetti/index.html", tutti());
+progetti.forEach((p) => scrivi(`progetti/${p.id}/index.html`, paginaProgetto(p)));
 console.log("Sito generato in _site/");
