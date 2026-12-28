@@ -589,3 +589,6 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   (trascritta dal foglio di Maria, confermata da lei). Sotto "cosa ho fatto
   finora" con la linea del tempo: a ogni tappa Maria aggiungerà foto e documenti
   cliccabili e ingrandibili. Dimensioni dei testi come nelle altre pagine.
+  Linea del tempo come la ref di Maria: linea al centro, tappe alternate a destra
+  e sinistra, foto dalla parte opposta del testo; data in un ovale. Le tappe senza
+  foto: solo testo, al centro sulla linea (non tutte avranno foto).
