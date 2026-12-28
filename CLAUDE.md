@@ -586,6 +586,6 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Chi sono (Maria, 28/12/2026, dal suo disegno): a sinistra una polaroid con
   sotto il bottone "ri-guarda il video" (al clic parte il video); a destra
   "Ciao, sono Maria!" a mano come in home e la bio NUOVA in carattere normale
-  (trascritta dal foglio di Maria: da farle confermare). Sotto "cosa ho fatto
+  (trascritta dal foglio di Maria, confermata da lei). Sotto "cosa ho fatto
   finora" con la linea del tempo: a ogni tappa Maria aggiungerà foto e documenti
   cliccabili e ingrandibili. Dimensioni dei testi come nelle altre pagine.
