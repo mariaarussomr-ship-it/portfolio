@@ -109,3 +109,50 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .galleria[data-quadrato] .miniature button{width:72px;aspect-ratio:1/1}
 .griglia .riquadro[data-quadrato]{aspect-ratio:1/1;width:56.25%;margin:0 auto}
 .griglia{align-items:start}
+
+/* ---------- chi sono ---------- */
+.chi-sono{max-width:1320px;margin:0 auto;padding:0 60px 100px}
+.presentazione{display:grid;grid-template-columns:340px minmax(0,1fr);gap:72px;align-items:start;padding:60px 0 70px}
+.lato-foto{text-align:center}
+.polaroid{display:inline-block;background:#fbf9f4;padding:16px 16px 58px;box-shadow:0 2px 6px rgba(40,30,20,.18),0 12px 24px rgba(40,30,20,.10);transform:rotate(-2deg)}
+.polaroid .riquadro,.polaroid .vuota{width:280px;height:280px;aspect-ratio:auto}
+.polaroid .vuota{display:flex;align-items:center;justify-content:center;background:#ddd5c8;color:var(--scuro);font-size:24px}
+.riquadro.libero{aspect-ratio:auto}
+.riquadro.libero .foto{position:static;display:block;width:100%;height:auto}
+.polaroid .riquadro.libero .foto{width:100%;height:100%;object-fit:cover}
+.riguarda{display:block;margin:28px auto 0;padding:6px 18px;border:1px solid var(--inchiostro);background:none;font-size:26px;line-height:1.1;color:var(--inchiostro);cursor:pointer}
+.riguarda:hover{color:var(--rosso);border-color:var(--rosso)}
+.chi-sono h1{margin:0 0 24px;font-size:clamp(56px,5.3vw,76px)}
+.bio{margin:0;max-width:62ch;font-size:17px;line-height:1.6}
+.percorso{border-top:1px solid var(--linea);padding-top:44px}
+.percorso h2{margin:0 0 30px;font-size:46px}
+.linea{list-style:none;margin:0;padding:0;position:relative;font-size:16px;line-height:1.5}
+.linea::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--inchiostro)}
+.tappa{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;padding:26px 0;position:relative}
+.punto{justify-self:center;width:11px;height:11px;border-radius:50%;background:var(--inchiostro);position:relative;z-index:1}
+.tappa-testo{display:flex;flex-direction:column;max-width:400px}
+.tappa.sx .tappa-testo{text-align:right;justify-self:end;align-items:flex-end}
+.tappa.dx .tappa-testo{text-align:left;justify-self:start;align-items:flex-start}
+.tappa.sola{display:flex;justify-content:center}
+.tappa.sola .tappa-testo{text-align:center;align-items:center;background:var(--carta) url(carta.png);padding:8px 18px;position:relative;z-index:1;max-width:420px}
+.data{display:inline-block;padding:2px 12px;border:1px solid var(--inchiostro);border-radius:999px;font-family:var(--mano);font-size:22px;line-height:1.1;background:var(--carta)}
+.ruolo{font-weight:500;margin-top:10px;white-space:pre-line}
+.tappa .nota{color:var(--scuro);font-size:14px;margin-top:2px}
+.tappa-vista{width:100%;max-width:400px;display:flex;flex-direction:column;gap:8px}
+.tappa.sx .tappa-vista{justify-self:start}
+.tappa.dx .tappa-vista{justify-self:end}
+.ingrandisci{position:relative;padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%}
+.quante{position:absolute;right:8px;bottom:6px;font-family:var(--mano);font-size:22px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.documento{font-family:var(--mano);font-size:22px}
+.lente{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;overflow:hidden}
+.lente::backdrop{background:rgba(30,24,18,.82)}
+.lente[open]{display:flex;align-items:center;justify-content:center}
+.lente .dentro{max-width:86vw;max-height:86vh;display:flex}
+.lente .dentro img,.lente .dentro video,.lente .dentro iframe{max-width:86vw;max-height:86vh;display:block}
+.lente .dentro iframe{width:min(86vw,152vh);aspect-ratio:16/9;border:0}
+.lente button{position:absolute;background:none;border:0;color:#f3eee6;font-size:34px;cursor:pointer}
+.lente button:hover{color:#fff}
+.lente .chiudi{top:18px;right:28px;font-size:30px}
+.lente .prima{left:24px;top:50%}
+.lente .dopo{right:24px;top:50%}
+.lente .prima[hidden],.lente .dopo[hidden]{display:none}

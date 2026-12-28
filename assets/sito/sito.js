@@ -164,3 +164,35 @@
   var b = document.querySelector('.filtro[data-gruppo="tipo"] [data-voce="' + t.replace(/"/g, "") + '"]');
   if (b) b.click();
 })();
+
+// Chi sono: foto e documenti della linea del tempo si ingrandiscono; "ri-guarda il video" apre il video.
+(function () {
+  var lente = document.querySelector(".lente"); if (!lente) return;
+  var dentro = lente.querySelector(".dentro"), lista = [], i = 0;
+  function mostra() {
+    dentro.innerHTML = ""; var img = new Image(); img.src = lista[i]; img.alt = ""; dentro.appendChild(img);
+    lente.querySelector(".prima").hidden = lente.querySelector(".dopo").hidden = lista.length < 2;
+  }
+  function apri() { if (lente.showModal) lente.showModal(); else lente.setAttribute("open", ""); }
+  function chiudi() { dentro.innerHTML = ""; if (lente.close) lente.close(); else lente.removeAttribute("open"); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".ingrandisci");
+    if (b) { lista = JSON.parse(b.dataset.foto); i = 0; mostra(); apri(); return; }
+    var v = e.target.closest(".riguarda");
+    if (v && v.dataset.video) {
+      var u = v.dataset.video, y = (u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+      dentro.innerHTML = y ? '<iframe src="https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>' : '<video src="' + u + '" controls autoplay playsinline></video>';
+      lente.querySelector(".prima").hidden = lente.querySelector(".dopo").hidden = true; apri();
+    }
+  });
+  lente.querySelector(".chiudi").addEventListener("click", chiudi);
+  lente.querySelector(".prima").addEventListener("click", function () { i = (i - 1 + lista.length) % lista.length; mostra(); });
+  lente.querySelector(".dopo").addEventListener("click", function () { i = (i + 1) % lista.length; mostra(); });
+  lente.addEventListener("click", function (e) { if (e.target === lente) chiudi(); });
+  lente.addEventListener("close", function () { dentro.innerHTML = ""; });
+  document.addEventListener("keydown", function (e) {
+    if (!lente.open || lista.length < 2) return;
+    if (e.key === "ArrowLeft") lente.querySelector(".prima").click();
+    if (e.key === "ArrowRight") lente.querySelector(".dopo").click();
+  });
+})();

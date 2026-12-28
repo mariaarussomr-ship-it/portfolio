@@ -213,6 +213,78 @@ ${schermo(p, base)}
 `;
 }
 
+// CHI SONO: a sinistra la polaroid con "ri-guarda il video", a destra "Ciao, sono Maria!" e la bio;
+// sotto "cosa ho fatto finora": linea al centro, tappe alternate con la foto dall'altra parte;
+// le tappe senza foto hanno solo il testo, al centro. Foto e documenti si cliccano e si ingrandiscono.
+const nomeCartella = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function materialiTappa(v) {
+  const pre = `linea-del-tempo/${v.inizio}-`, nome = nomeCartella(v.ruolo);
+  const k = Object.keys(FOTO.chi_sono || {}).find((k) => k.startsWith(pre) && nome.startsWith(k.slice(pre.length)));
+  return k ? FOTO.chi_sono[k] : [];
+}
+function chiSono() {
+  const base = "../";
+  const mia = (Object.entries(FOTO.chi_sono || {}).find(([k]) => k.startsWith("la-mia-foto")) || [])[1] || [];
+  const polaroid = mia.find((f) => !f.pdf);
+  const voci = chi.percorso.map((v, i) => ({ ...v, i })).sort((a, b) => Number(b.inizio.replace("-", "")) - Number(a.inizio.replace("-", "")) || a.i - b.i);
+  const sotto = (v) => (v.sottovoci || []).length
+    ? `<span class="nota">${v.titolo_sottovoci ? esc(v.titolo_sottovoci) + ": " : ""}${v.sottovoci.map((x) => esc([x.ruolo, x.dove].filter(Boolean).join(" – ")) + (x.periodo ? ` (${esc(x.periodo)})` : "")).join(" · ")}</span>`
+    : "";
+  const testo = (v) => `<div class="tappa-testo">
+<span class="data">${esc(v.periodo)}</span>
+<span class="ruolo">${esc(v.ruolo)}</span>
+${v.dove ? `<span>${esc(v.dove)}</span>` : ""}
+${v.nota ? `<span class="nota">${esc(v.nota)}</span>` : ""}
+${sotto(v)}
+</div>`;
+  const vista = (m) => {
+    const img = m.filter((f) => !f.pdf), pdf = m.filter((f) => f.pdf);
+    const prima = img[0];
+    const grande = prima
+      ? `<button type="button" class="ingrandisci" data-foto='${esc(JSON.stringify(img.map((f) => file(f.src, base))))}' aria-label="ingrandisci"><span class="riquadro libero"><img class="foto" src="${file(prima.src, base)}" alt="" loading="lazy"><span class="velo"></span></span>${img.length > 1 ? `<span class="quante">+${img.length - 1}</span>` : ""}</button>`
+      : "";
+    const doc = pdf.map((f) => `<a class="documento" href="${file(f.src, base)}" target="_blank" rel="noopener">${esc(f.src.split("/").pop().replace(/\.pdf$/i, "").replace(/-/g, " "))}</a>`).join("");
+    return `<div class="tappa-vista">${grande}${doc}</div>`;
+  };
+  let n = 0;
+  const tappe = voci.map((v) => {
+    const m = materialiTappa(v);
+    if (!m.length) return `<li class="tappa sola">${testo(v)}</li>`;
+    const lato = n++ % 2 === 0 ? "sx" : "dx";
+    return `<li class="tappa ${lato}">${lato === "sx" ? testo(v) + '<span class="punto"></span>' + vista(m) : vista(m) + '<span class="punto"></span>' + testo(v)}</li>`;
+  }).join("\n");
+  return `${testa("Chi sono – " + (sito.nome || "Maria Russo"), base, chi.bio || "")}
+<body class="pagina-chi">
+${menu("chi", base)}
+<main class="chi-sono">
+<section class="presentazione">
+<div class="lato-foto">
+<div class="polaroid">${polaroid ? `<span class="riquadro libero"><img class="foto" src="${file(polaroid.src, base)}" alt="Maria Russo"><span class="velo"></span></span>` : `<span class="vuota mano">la mia foto</span>`}</div>
+<button type="button" class="riguarda mano"${sito.video ? ` data-video="${esc(sito.video.startsWith("http") ? sito.video : file(sito.video, base))}"` : ""}>ri-guarda il video</button>
+</div>
+<div>
+<h1>Ciao, sono Maria!</h1>
+<p class="bio">${esc(chi.bio)}</p>
+</div>
+</section>
+<section class="percorso">
+<h2>cosa ho fatto finora</h2>
+<ol class="linea">
+${tappe}
+</ol>
+</section>
+</main>
+<dialog class="lente" aria-label="foto ingrandita">
+<button type="button" class="chiudi mano" aria-label="chiudi">chiudi</button>
+<button type="button" class="prima mano" aria-label="foto prima">←</button>
+<div class="dentro"></div>
+<button type="button" class="dopo mano" aria-label="foto dopo">→</button>
+</dialog>
+</body>
+</html>
+`;
+}
+
 // ---------- uscita ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -221,4 +293,5 @@ if (existsSync(join(RADICE, "media"))) cpSync(join(RADICE, "media"), join(OUT, "
 scrivi("index.html", home());
 scrivi("progetti/index.html", tutti());
 progetti.forEach((p) => scrivi(`progetti/${p.id}/index.html`, paginaProgetto(p)));
+scrivi("chi-sono/index.html", chiSono());
 console.log("Sito generato in _site/");
