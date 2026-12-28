@@ -540,3 +540,26 @@ Motivo: con il video grande non si capiva che sotto c'era del testo.
   poi Claude RILEGGE la tavola (read_file sui file project/*.dc.html) e porta le
   modifiche nel sito vero. Le animazioni non si vedono sulla tavola.
 - Il telefono si potrà aggiungere dopo, se Maria lo chiede.
+
+## Nuova direzione sulla tavola (Maria, 28/12/2026) — si lavora SOLO sulla tavola
+Riferimento: kuli.kernjosh.com (fondo carta #efe9dd con grana, scrittura a mano
+sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, progetto.
+- Tutto scritto a mano (provvisorio Reenie Beanie, poi il carattere di Maria),
+  tutto in minuscolo, anche i titoli delle pagine. Testi più piccoli di prima.
+- Voce scelta in nero (senza barrato), le altre in grigio (menu e filtri).
+  Menu: "tutti i progetti / la mia selezione / chi sono" (con le /).
+- Foto ad angoli dritti, con la grana sul bordo. Scia del cursore leggera in
+  tutto il sito (no telefono, no "riduci movimento").
+- Home: "ciao! sono maria" + faccina; "scrivo e produco" + parola che cambia
+  (documentari, podcast, eventi, talk, campagne); sotto faccia e video. Poi
+  "i miei progetti" (a destra) con i riquadri sparsi di grandezze diverse (li
+  sistema Maria), "(scoprili tutti!)" → tutti i progetti. In fondo "non sai come
+  scrivere/produrre la tua prossima storia?" (parola che si alterna), "scrivimi!" + email.
+- Tutti i progetti: titolo a mano centrato, filtri "tipologia / ruolo / tema"
+  con menu a tendina; ruolo = scritto (scrittura, regia) / prodotto (produzione,
+  coordinamento, distribuzione), nomi da rivedere. Griglia come prima.
+- Pagina progetto: a tutto schermo, titolo a mano, testi a sinistra, clip muta
+  in loop a destra; in alto a destra le 4 categorie (quella attuale in nero);
+  scorrendo il progetto dopo della stessa categoria.
+- Chi sono: da fare dopo. Le schermate vecchie (con le prove di Maria) sono
+  nella pagina "versione di prima" della tavola.
