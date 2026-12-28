@@ -570,5 +570,5 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   "i miei progetti" della home, contatti = fondo della home). Video della home
   in 16:9 sul computer. Pagina progetto: solo le etichette (tipologia, uscita…)
   a mano, i testi in un carattere semplice: in prova serif (EB Garamond) e sans
-  (Work Sans). Il saluto in home Maria l'ha riscritto "Ciao, sono Maria".
+  (Work Sans): scelto il SANS (Work Sans). Appunto rosso (riconoscimenti) sotto il video. Il saluto in home Maria l'ha riscritto "Ciao, sono Maria".
   Versione telefono: solo alla fine.
