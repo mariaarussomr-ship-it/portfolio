@@ -172,13 +172,18 @@ function lettore(p, base) {
 // Scorrendo arriva il progetto dopo (sito.js), fino alla fine.
 // cliccando una categoria si apre il primo progetto di quella categoria (come da "tutti i progetti")
 const PRIMO = Object.fromEntries(TIPI.map((t) => [t, (perTipologia(progetti, TIPI).find((x) => x.tipologia === t) || {}).id]));
+// le categorie stanno UNA volta sola, nella fascia in alto ferma (deciso da Maria il 28/12/2026)
+const categorie = (p, base) => {
+  const barra = `<span class="barra" aria-hidden="true">/</span>`;
+  return `<nav class="categorie" aria-label="Categorie">${TIPI.map((t) => `<a href="${base}progetti/${PRIMO[t] || ""}${PRIMO[t] ? "/?da=tutti" : ""}"${t === p.tipologia ? ' aria-current="true"' : ""}>${esc(low(t))}</a>`).join(barra)}</nav>`;
+};
 function schermo(p, base) {
   const voce = (et, v) => (v ? `<div class="voce"><span class="et">${et}</span>${v}</div>` : "");
   const barra = `<span class="barra" aria-hidden="true">/</span>`;
   return `<section class="schermo" data-id="${p.id}" data-titolo="${esc(p.titolo)}">
 <header class="testata">
 <h1>${esc(p.titolo)}</h1>
-<nav class="categorie" aria-label="Categorie">${TIPI.map((t) => `<a href="${base}progetti/${PRIMO[t] || ""}${PRIMO[t] ? "/?da=tutti" : ""}"${t === p.tipologia ? ' aria-current="true"' : ""}>${esc(low(t))}</a>`).join(barra)}</nav>
+
 </header>
 <div class="corpo">
 <div class="testi">
@@ -204,7 +209,10 @@ function paginaProgetto(p) {
   return `${testa(p.titolo + " – " + (sito.nome || "Maria Russo"), base, p.abstract || "")}
 <script>if(/[?&]da=selezione/.test(location.search))document.documentElement.classList.add("da-selezione")</script>
 <body class="pagina-progetto">
+<header class="cima">
 ${menu("", base)}
+${categorie(p, base)}
+</header>
 <main class="fila" data-ordine='${JSON.stringify(ordine).replace(/'/g, "&#39;")}'>
 ${schermo(p, base)}
 </main>

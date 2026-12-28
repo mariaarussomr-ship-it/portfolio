@@ -160,3 +160,11 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .lente .prima{left:24px;top:50%}
 .lente .dopo{right:24px;top:50%}
 .lente .prima[hidden],.lente .dopo[hidden]{display:none}
+/* pagina del progetto: fascia in alto ferma con il menu al centro e le categorie a destra */
+.cima{position:sticky;top:0;z-index:20;background:var(--carta) url(carta.png);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 60px 12px;border-bottom:1px solid var(--linea)}
+.cima .menu{grid-column:2;padding-left:0;padding-right:0}
+.cima{column-gap:30px}
+.cima .categorie{grid-column:3;justify-self:end;padding-top:22px;font-size:21px;line-height:1;gap:10px}
+@media (max-width:1300px){.cima{grid-template-columns:minmax(0,1fr)}.cima .menu,.cima .categorie{grid-column:1}.cima .categorie{padding-top:12px}}
+.schermo{min-height:calc(100vh - 60px)}
+.schermo+.schermo::before{top:-2px}

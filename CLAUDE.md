@@ -630,6 +630,7 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Podcast senza video (solo copertina): nella pagina del progetto il riquadro è QUADRATO, anche in "tutti i progetti", dove è alto quanto i 16:9 e centrato nel suo spazio (home: 16:9).
 - Chi sono (passo 5 fatto): bio presa dalla tavola (testo confermato da Maria) e salvata in content/chi-sono.json; tappe con foto alternate, senza foto testo al centro; foto cliccabili (lente); "ri-guarda il video" usa sito.json video.
 - Menu e categorie: niente grigio; la voce scelta ha un cerchio rosso fatto a mano (assets/sito/cerchio.svg). Ordine sotto il progetto: quello scelto, poi tutti gli altri nell'ordine della lista. Video home quasi a schermo intero. Parole ogni 1,2 s. Mail: clic = copia + "mail copiata!", non apre la posta.
+- Pagina progetto: le categorie stanno UNA volta sola nella fascia in alto ferma (menu al centro, categorie a destra; sotto 1300px su una seconda riga), non sopra ogni progetto.
 - Home: dopo "scrivo e produco" e in "non sai come …" si vede UNA parola che cambia (niente elenco sotto).
 - Passi: 1 base (fatto) → 2 home (fatto, posti dei riquadri in POSTI di genera.mjs) → 3 tutti i progetti (fatto: filtri a tendina, voce scelta nera, altre grigie, secondo clic la toglie) → 4 pagina progetto → 5 chi sono
   → 6 telefono e font di Maria. Un passo alla volta, con il suo ok.
