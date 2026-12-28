@@ -572,3 +572,10 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   a mano, i testi in un carattere semplice: in prova serif (EB Garamond) e sans
   (Work Sans): scelto il SANS (Work Sans). Appunto rosso (riconoscimenti) sotto il video. Il saluto in home Maria l'ha riscritto "Ciao, sono Maria".
   Versione telefono: solo alla fine.
+- Foto (Maria, 28/12/2026): bordo dritto e netto come nella ref (NON sbriciolato),
+  con una grana leggera da pellicola su tutta la foto. Video della home sempre
+  centrato. Riquadri di "i miei progetti": proporzionali alla larghezza dello
+  schermo (non si sovrappongono mai). Più spazio sotto la mail.
+- Ordine nella pagina progetto (si scorre fino alla fine): arrivando da "i miei
+  progetti" tutti i progetti della selezione nell'ordine di Maria; arrivando da
+  "tutti i progetti" solo quelli della stessa tipologia (documentari, podcast…).
