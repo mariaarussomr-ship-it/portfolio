@@ -7,36 +7,36 @@ Come si usa:
 
 ## Progetti
 
-| progetto | immagine sul sito | foto | link del video |
-|---|---|---|---|
-| Under Pressure | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/under-pressure) | |
-| Far From Any Road | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/far-from-any-road) | |
-| I once dreamed about this boat | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/i-once-dreamed-about-this-boat) | |
-| European Dives | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/european-dives) | |
-| Amal | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/amal) | |
-| Oltre le sbarre | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/oltre-le-sbarre) | |
-| Una Prigione a Cielo Aperto | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/una-prigione-a-cielo-aperto) | |
-| Piazza Fontana – Storia di una strage | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/piazza-fontana-storia-di-una-strage) | |
-| Pulp Podcast | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/pulp-podcast) | |
-| Gen Soli | c’è | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/gen-soli) | |
-| Come stare sott'acqua | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/come-stare-sott-acqua) | |
-| Inside Gaza | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/inside-gaza) | |
-| Squattrinati | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/squattrinati) | |
-| X Chi Voti? | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/x-chi-voti) | |
-| A Carte Scoperte | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/a-carte-scoperte) | |
-| Rewind (stagioni 1-2) | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/rewind-stagioni-1-2) | |
-| Levi's | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/levi-s) | |
-| Arnette Main 27 | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-main-27) | |
-| AW LAB | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/aw-lab) | |
-| Arnette Framed 3.0 | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-framed-3-0) | |
-| Samsung Black Friday | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-black-friday) | |
-| Samsung Summer | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-summer) | |
-| (Dis)orientati | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/dis-orientati) | |
-| Ripensare la Provincia | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/ripensare-la-provincia) | |
-| Tipico Maschio Italiano | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/tipico-maschio-italiano) | |
-| Factanza Awards & Community Day | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/factanza-awards-community-day) | |
-| Climate Change Does(n't) Exist | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/climate-change-does-n-t-exist) | |
-| City Escape | **manca** | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/city-escape) | |
+| progetto | foto | link del video |
+|---|---|---|
+| Under Pressure | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/under-pressure) | |
+| Far From Any Road | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/far-from-any-road) | |
+| I once dreamed about this boat | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/i-once-dreamed-about-this-boat) | |
+| European Dives | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/european-dives) | |
+| Amal | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/amal) | |
+| Oltre le sbarre | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/oltre-le-sbarre) | |
+| Una Prigione a Cielo Aperto | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/una-prigione-a-cielo-aperto) | |
+| Piazza Fontana – Storia di una strage | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/piazza-fontana-storia-di-una-strage) | |
+| Pulp Podcast | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/pulp-podcast) | |
+| Gen Soli | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/gen-soli) | |
+| Come stare sott'acqua | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/come-stare-sott-acqua) | |
+| Inside Gaza | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/inside-gaza) | |
+| Squattrinati | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/squattrinati) | |
+| X Chi Voti? | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/x-chi-voti) | |
+| A Carte Scoperte | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/a-carte-scoperte) | |
+| Rewind (stagioni 1-2) | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/rewind-stagioni-1-2) | |
+| Levi's | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/levi-s) | |
+| Arnette Main 27 | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-main-27) | |
+| AW LAB | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/aw-lab) | |
+| Arnette Framed 3.0 | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-framed-3-0) | |
+| Samsung Black Friday | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-black-friday) | |
+| Samsung Summer | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-summer) | |
+| (Dis)orientati | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/dis-orientati) | |
+| Ripensare la Provincia | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/ripensare-la-provincia) | |
+| Tipico Maschio Italiano | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/tipico-maschio-italiano) | |
+| Factanza Awards & Community Day | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/factanza-awards-community-day) | |
+| Climate Change Does(n't) Exist | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/climate-change-does-n-t-exist) | |
+| City Escape | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/city-escape) | |
 
 ## Chi sono
 

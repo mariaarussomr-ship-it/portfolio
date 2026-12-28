@@ -595,6 +595,8 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - "cosa ho fatto" (Maria, 28/12/2026): per le 6 campagne senza testo (Levi's,
   Arnette Main 27, AW LAB, Arnette Framed 3.0, Samsung Black Friday, Samsung
   Summer) resta vuoto: nella pagina del progetto quella voce NON compare.
+- Immagini e clip dei progetti (ricavate da Claude dai video) CANCELLATE il
+  28/12/2026 su richiesta di Maria: carica lei quelle giuste in materiali/.
 - Materiali (28/12/2026): Maria carica foto e documenti su GitHub nella cartella
   materiali/ (branch nuovo-sito), una sottocartella per progetto e per tappa di
   chi sono; i link dei video li scrive in materiali/elenco.md. Quando dice "ho
