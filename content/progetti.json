@@ -976,13 +976,13 @@
     "appunto": ""
   },
   {
-    "id": "samsung-black-friday",
-    "titolo": "Samsung Black Friday",
+    "id": "amazon-influencers-x-samsung",
+    "titolo": "Amazon Influencers x Samsung",
     "selezione": false,
     "tipologia": "Campagne",
     "dettaglio": "",
-    "data_testo": "Novembre 2025",
-    "data_inizio": "2025-11",
+    "data_testo": "Giugno–Novembre 2025",
+    "data_inizio": "2025-06",
     "data_fine": "2025-11",
     "ruoli": [
       "Producer",
@@ -998,40 +998,8 @@
       "Amazon Influencers",
       "Samsung"
     ],
-    "riconoscimenti": "",
-    "abstract": "Campagna di influencer marketing con 20 influencer.",
-    "cosa_ho_fatto": "",
-    "link": [],
-    "immagine": "",
-    "video": "",
-    "clip": "",
-    "appunto": ""
-  },
-  {
-    "id": "samsung-summer",
-    "titolo": "Samsung Summer",
-    "selezione": false,
-    "tipologia": "Campagne",
-    "dettaglio": "",
-    "data_testo": "Giugno–Agosto 2025",
-    "data_inizio": "2025-06",
-    "data_fine": "2025-08",
-    "ruoli": [
-      "Producer",
-      "Account"
-    ],
-    "famiglie_ruolo": [
-      "Produzione"
-    ],
-    "temi": [],
-    "macro_temi": [],
-    "partner": [
-      "Collater.al",
-      "Amazon Influencers",
-      "Samsung"
-    ],
     "riconoscimenti": "100 influencer · 300–400 contenuti in un mese",
-    "abstract": "Campagna di influencer marketing, per il lancio dei nuovi dispositivi Galaxy, con 100 influencer.",
+    "abstract": "Summer: Campagna di influencer marketing, per il lancio dei nuovi dispositivi Galaxy, con 100 influencer. Black Friday: Campagna di influencer marketing con 20 influencer.",
     "cosa_ho_fatto": "",
     "link": [],
     "immagine": "",

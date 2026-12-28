@@ -610,5 +610,6 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   campagne (non in selezione): gennaio–aprile 2026 (Maria dal 2 gennaio; data
   dell'ultima puntata da verificare su DAZN: trovata solo Nesta 9/4/2026).
   Descrizione presa dal format ufficiale, approvata da Maria.
-- DA FARE: unire Samsung Black Friday e Samsung Summer in un solo progetto
-  (tenere le due descrizioni, date dalla prima all'ultima): titolo da chiedere.
+- Samsung Black Friday + Samsung Summer UNITI (28/12/2026) in "Amazon Influencers
+  x Samsung" (id amazon-influencers-x-samsung), giugno–novembre 2025, con le due
+  descrizioni ("Summer: … Black Friday: …"). Foto in materiali/progetti/amazon-influencers-x-samsung.

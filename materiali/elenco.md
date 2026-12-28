@@ -30,8 +30,7 @@ Come si usa:
 | AW LAB | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/aw-lab) | |
 | Arnette Framed 3.0 | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-framed-3-0) | |
 | Legends Road | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/legends-road) | |
-| Samsung Black Friday | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-black-friday) | |
-| Samsung Summer | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-summer) | |
+| Amazon Influencers x Samsung | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/amazon-influencers-x-samsung) |  |
 | (Dis)orientati | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/dis-orientati) | https://youtu.be/1O1bUOcvfpU?si=gOhpCnHHw_00ShgT |
 | Ripensare la Provincia | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/ripensare-la-provincia) | |
 | Tipico Maschio Italiano | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/tipico-maschio-italiano) | https://youtu.be/74BtVUcjdhg?si=oOtclRjS2VxdWnsR |
