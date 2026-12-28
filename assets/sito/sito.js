@@ -119,7 +119,9 @@
   var da = /[?&]da=selezione/.test(location.search) ? "selezione" : "tipo";
   var ordine = JSON.parse(fila.dataset.ordine)[da];
   var primo = fila.querySelector(".schermo").dataset.id;
-  var resto = ordine.slice(ordine.indexOf(primo) + 1), carica = false;
+  var k = ordine.indexOf(primo);
+  // dopo quello scelto vengono gli altri, e poi si riparte dall'inizio della lista fino a quello prima
+  var resto = ordine.slice(k + 1).concat(ordine.slice(0, Math.max(k, 0))), carica = false;
   var q = location.search;
 
   function avvia(sez) {                       // video: parte solo quando si vede
