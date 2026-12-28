@@ -563,3 +563,12 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   scorrendo il progetto dopo della stessa categoria.
 - Chi sono: da fare dopo. Le schermate vecchie (con le prove di Maria) sono
   nella pagina "versione di prima" della tavola.
+- Aggiornamenti (Maria, 28/12/2026): i titoli dei progetti SEMPRE con le
+  maiuscole giuste (anche come titolo di pagina e sotto i riquadri della home);
+  menu sempre presente, in tutte le pagine: "home / tutti i progetti / la mia
+  selezione / chi sono / contatti" (home = inizio della home, la mia selezione =
+  "i miei progetti" della home, contatti = fondo della home). Video della home
+  in 16:9 sul computer. Pagina progetto: solo le etichette (tipologia, uscita…)
+  a mano, i testi in un carattere semplice: in prova serif (EB Garamond) e sans
+  (Work Sans). Il saluto in home Maria l'ha riscritto "Ciao, sono Maria".
+  Versione telefono: solo alla fine.
