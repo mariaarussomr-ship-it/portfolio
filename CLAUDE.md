@@ -583,3 +583,9 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Riquadri dei progetti SEMPRE in 16:9 (home, tutti i progetti, pagina progetto),
   tranne nella pagina progetto di campagne ed eventi: lì possono esserci più foto
   e non per forza un video (forma libera, da progettare).
+- Chi sono (Maria, 28/12/2026, dal suo disegno): a sinistra una polaroid con
+  sotto il bottone "ri-guarda il video" (al clic parte il video); a destra
+  "Ciao, sono Maria!" a mano come in home e la bio NUOVA in carattere normale
+  (trascritta dal foglio di Maria: da farle confermare). Sotto "cosa ho fatto
+  finora" con la linea del tempo: a ogni tappa Maria aggiungerà foto e documenti
+  cliccabili e ingrandibili. Dimensioni dei testi come nelle altre pagine.
