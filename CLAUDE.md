@@ -580,3 +580,6 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   progetti" tutti i progetti della selezione nell'ordine di Maria; arrivando da
   "tutti i progetti" solo quelli della stessa tipologia (documentari, podcast…).
   Dalla selezione, in alto a destra NON si scrive nulla (niente categorie).
+- Riquadri dei progetti SEMPRE in 16:9 (home, tutti i progetti, pagina progetto),
+  tranne nella pagina progetto di campagne ed eventi: lì possono esserci più foto
+  e non per forza un video (forma libera, da progettare).
