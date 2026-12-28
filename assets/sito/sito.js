@@ -53,3 +53,20 @@
     if (!vivo) { vivo = true; requestAnimationFrame(disegna); }
   }, { passive: true });
 })();
+
+// "scrivo e produco ..." : la parola nera cambia, il nastro sale di una riga.
+(function () {
+  var n = document.querySelector(".nastro"); if (!n) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var voci = n.children, tot = voci.length - 1, i = 0;
+  setInterval(function () {
+    i++;
+    voci[i - 1].classList.remove("ora"); voci[i].classList.add("ora");
+    n.style.transform = "translateY(" + -i + "em)";
+    if (i === tot) setTimeout(function () {           // ultima = copia della prima: torna su senza salto
+      n.style.transition = "none"; n.style.transform = "translateY(0)";
+      voci[tot].classList.remove("ora"); voci[0].classList.add("ora"); i = 0;
+      void n.offsetHeight; n.style.transition = "";
+    }, 750);
+  }, 2000);
+})();

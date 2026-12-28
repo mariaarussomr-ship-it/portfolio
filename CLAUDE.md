@@ -626,5 +626,5 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Anteprima per Maria: artifact "Sito Maria Russo – anteprima nuova",
   slug 5ad3eb22-0f0f-41a2-9d79-f6043148851b (pubblicare _site con publish_files;
   guardare le foto nuove prima di caricarle; niente PDF non letti).
-- Passi: 1 base (fatto) → 2 home → 3 tutti i progetti → 4 pagina progetto → 5 chi sono
+- Passi: 1 base (fatto) → 2 home (fatto, posti dei riquadri in POSTI di genera.mjs) → 3 tutti i progetti → 4 pagina progetto → 5 chi sono
   → 6 telefono e font di Maria. Un passo alla volta, con il suo ok.

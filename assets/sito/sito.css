@@ -17,7 +17,7 @@ h1,h2,h3{font-family:var(--mano);font-weight:400;margin:0;line-height:1}
 .menu .barra{color:#b9b1a5}
 
 /* foto: bordo netto e grana da pellicola sopra */
-.riquadro{position:relative;display:block;aspect-ratio:16/9}
+.riquadro{position:relative;display:block;aspect-ratio:16/9;background:#ddd5c8}
 .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tinta{position:absolute;inset:0}
 .velo{position:absolute;inset:0;pointer-events:none;background:url(grana-foto.png);mix-blend-mode:overlay;opacity:.38;box-shadow:inset 0 0 22px rgba(30,22,14,.28)}
@@ -26,3 +26,34 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 
 /* scia del cursore */
 #scia{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+
+/* ---------- home ---------- */
+.home h1{font-size:clamp(64px,8.4vw,120px);text-align:center;margin-top:70px}
+.sorriso{width:.62em;height:.62em;vertical-align:-.05em;margin-left:.08em}
+.faccio{display:flex;justify-content:center;gap:14px;margin:18px 0 0;font-family:var(--mano);font-size:clamp(32px,3.1vw,44px);line-height:1}
+.parole{display:block;height:5em;overflow:hidden;text-align:left;
+  -webkit-mask-image:linear-gradient(#000 0,#000 1em,rgba(0,0,0,.9) 1.01em,rgba(0,0,0,.25) 5em);mask-image:linear-gradient(#000 0,#000 1em,rgba(0,0,0,.9) 1.01em,rgba(0,0,0,.25) 5em)}
+.nastro{display:block;transition:transform .7s cubic-bezier(.6,.05,.3,1)}
+.nastro>span{display:block;height:1em;color:#bdb5a9;transition:color .5s}
+.nastro>span.ora{color:var(--inchiostro)}
+.inizio{text-align:center;padding:0 24px}
+.video-home{position:relative;width:min(758px,62vw);aspect-ratio:16/9;margin:36px auto 0;background:#ddd5c8;color:var(--scuro);font-size:26px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-home video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.giu{margin:60px 60px 0;border-top:1px solid var(--linea);text-align:center;font-size:34px;color:var(--scuro);font-family:var(--mano)}
+.progetti{padding-bottom:40px}
+.sparsi{position:relative;width:100%;aspect-ratio:1440/1000}
+.sparsi h2{position:absolute;right:7%;top:4%;font-size:clamp(36px,3.9vw,56px);line-height:.95;text-align:right}
+.scheda{display:block;text-decoration:none;color:var(--inchiostro)}
+.sparsi .scheda{position:absolute}
+.scheda .riquadro{width:100%}
+.titoletto{display:block;margin-top:4px;font-family:var(--mano);font-size:min(18.8px,1.3vw);line-height:1;white-space:nowrap}
+.scheda:hover .titoletto{color:var(--rosso)}
+.in-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;padding:0 60px}
+.in-fila .titoletto{font-size:18.8px}
+.tutti{display:block;margin-top:24px;text-align:center;font-size:40px;text-decoration:none}
+.contatti{margin:0 60px;border-top:1px solid var(--linea);min-height:760px;padding:80px 0 160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:var(--mano)}
+.domanda{margin:0;font-size:clamp(38px,4vw,58px);line-height:1}
+.due{position:relative;display:inline-block}
+.due>span{position:absolute;left:0;top:.9em;color:#bdb5a9}
+.scrivimi{margin:90px 0 0;font-size:clamp(34px,3.5vw,50px)}
+.scrivimi a{margin-left:24px}

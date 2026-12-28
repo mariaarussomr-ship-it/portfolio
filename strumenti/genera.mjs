@@ -53,18 +53,46 @@ function scrivi(percorso, html) {
 }
 
 // ---------- pagine ----------
-// (passo 1: per ora solo la base, per provare carta, menu, scia e foto che si sgranano)
+const chi = leggi("chi-sono.json");
+const EMAIL = (JSON.stringify(chi).match(/"email":\s*"([^"]+)"/) || [])[1] || "";
+const sorriso = `<svg class="sorriso" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="13" r="2.2" fill="currentColor"/><circle cx="27" cy="13" r="2.2" fill="currentColor"/><path d="M8 22c4 9 20 9 24 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+// "i miei progetti": dove li ha messi Maria sulla tavola (in % del riquadro 1440×1000).
+// Un progetto in selezione senza posto qui va in fondo, in fila.
+const POSTI = {
+  "under-pressure": [4.44, 10, 30], "far-from-any-road": [42, 15, 20], "amal": [44.31, 40, 30],
+  "una-prigione-a-cielo-aperto": [6.94, 69.8, 25.07], "piazza-fontana-storia-di-una-strage": [70.97, 17.8, 22],
+  "gen-soli": [16.53, 43.6, 21.53], "a-carte-scoperte": [64.38, 69.8, 28.61],
+};
+const PAROLE = ["documentari", "podcast", "eventi", "talk", "campagne"];
+
 function home() {
   const base = "";
-  return `${testa(sito.nome || "Maria Russo", base)}
-<body>
+  const sel = progetti.filter((p) => p.selezione);
+  const sparsi = sel.filter((p) => POSTI[p.id]);
+  const inFila = sel.filter((p) => !POSTI[p.id]);
+  const scheda = (p, stile) => `<a class="scheda" href="progetti/${p.id}/?da=selezione"${stile ? ` style="${stile}"` : ""}>${riquadro(p, base)}<span class="titoletto">${esc(p.titolo)}</span></a>`;
+  return `${testa(sito.nome || "Maria Russo", base, "Maria Russo, autrice e producer: documentari, podcast, eventi, talk, campagne.")}
+<body class="home">
 ${menu("home", base)}
-<main style="max-width:1320px;margin:0 auto;padding:60px 60px 120px">
-<h1 style="font-size:96px;text-align:center">Ciao, sono Maria</h1>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:80px">
-${progetti.map((p) => `<a href="#" style="text-decoration:none;display:block"><span class="mano" style="display:block;font-size:22px;margin-bottom:6px">${esc(p.titolo)}</span>${riquadro(p, base)}</a>`).join("\n")}
+<section id="inizio" class="inizio">
+<h1>${esc(sito.saluto || "Ciao, sono Maria")}${sorriso}</h1>
+<p class="faccio"><span>scrivo e produco</span><span class="parole" aria-label="${PAROLE.join(", ")}"><span class="nastro">${[...PAROLE, PAROLE[0]].map((w, i) => `<span${i === 0 ? ' class="ora"' : ""}${i === PAROLE.length ? ' aria-hidden="true"' : ""}>${w}</span>`).join("")}</span></span></p>
+<div class="video-home">${sito.video ? `<video src="${file(sito.video, base)}" autoplay muted loop playsinline></video>` : `<span class="mano">la mia faccia e il video</span>`}</div>
+</section>
+<div class="giu" aria-hidden="true">↓</div>
+<section id="progetti" class="progetti">
+<div class="sparsi">
+<h2>i miei progetti</h2>
+${sparsi.map((p) => { const [l, t, w] = POSTI[p.id]; return scheda(p, `left:${l}%;top:${t}%;width:${w}%`); }).join("\n")}
 </div>
-</main>
+${inFila.length ? `<div class="in-fila">${inFila.map((p) => scheda(p)).join("\n")}</div>` : ""}
+<a class="tutti mano" href="progetti/">(scoprili tutti!)</a>
+</section>
+<section id="contatti" class="contatti">
+<p class="domanda">non sai come <span class="due">scrivere<span>produrre</span></span> la tua prossima storia?</p>
+${EMAIL ? `<p class="scrivimi">scrivimi! <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>` : ""}
+</section>
 </body>
 </html>
 `;
