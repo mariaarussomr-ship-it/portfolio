@@ -579,3 +579,4 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Ordine nella pagina progetto (si scorre fino alla fine): arrivando da "i miei
   progetti" tutti i progetti della selezione nell'ordine di Maria; arrivando da
   "tutti i progetti" solo quelli della stessa tipologia (documentari, podcast…).
+  Dalla selezione, in alto a destra NON si scrive nulla (niente categorie).
