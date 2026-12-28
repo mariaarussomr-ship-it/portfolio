@@ -29,6 +29,7 @@ Come si usa:
 | Arnette Main 27 | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-main-27) | |
 | AW LAB | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/aw-lab) | |
 | Arnette Framed 3.0 | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/arnette-framed-3-0) | |
+| Legends Road | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/legends-road) | |
 | Samsung Black Friday | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-black-friday) | |
 | Samsung Summer | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/samsung-summer) | |
 | (Dis)orientati | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/dis-orientati) | https://youtu.be/1O1bUOcvfpU?si=gOhpCnHHw_00ShgT |

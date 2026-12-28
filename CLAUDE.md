@@ -606,3 +606,9 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
   oltre i bordi; più veloce = più sgranato; da fermi tornano nitidi. Testo
   sempre fermo. Spento con "riduci movimento". DA FARE sul sito vero (non sulla
   tavola, niente pagina di prova).
+- Legends Road (DAZN, Enilive, Lega Serie A) aggiunta il 28/12/2026 tra le
+  campagne (non in selezione): gennaio–aprile 2026 (Maria dal 2 gennaio; data
+  dell'ultima puntata da verificare su DAZN: trovata solo Nesta 9/4/2026).
+  Descrizione presa dal format ufficiale, approvata da Maria.
+- DA FARE: unire Samsung Black Friday e Samsung Summer in un solo progetto
+  (tenere le due descrizioni, date dalla prima all'ultima): titolo da chiedere.

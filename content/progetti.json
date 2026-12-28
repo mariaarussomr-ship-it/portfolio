@@ -944,6 +944,38 @@
     "appunto": ""
   },
   {
+    "id": "legends-road",
+    "titolo": "Legends Road",
+    "selezione": false,
+    "tipologia": "Campagne",
+    "dettaglio": "",
+    "data_testo": "Gennaio–Aprile 2026",
+    "data_inizio": "2026-01",
+    "data_fine": "2026-04",
+    "ruoli": [
+      "Producer",
+      "Account"
+    ],
+    "famiglie_ruolo": [
+      "Produzione"
+    ],
+    "temi": [],
+    "macro_temi": [],
+    "partner": [
+      "DAZN",
+      "Enilive",
+      "Lega Serie A"
+    ],
+    "riconoscimenti": "",
+    "abstract": "Otto leggende della Serie A si raccontano a Pierluigi Pardo in occasione di otto grandi sfide del campionato.",
+    "cosa_ho_fatto": "Mi sono occupata soprattutto della gestione della produzione e dell'account con i team di Eni e DAZN e con la crew di produzione.",
+    "link": [],
+    "immagine": "",
+    "video": "",
+    "clip": "",
+    "appunto": ""
+  },
+  {
     "id": "samsung-black-friday",
     "titolo": "Samsung Black Friday",
     "selezione": false,
