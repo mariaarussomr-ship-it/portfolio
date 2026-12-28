@@ -1,0 +1,288 @@
+{
+  "progetti": {
+    "amal": [
+      {
+        "src": "/media/progetti/amal/amal1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/amal/amal2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/amal/amal3.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/amal/amal4.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "amazon-influencers-x-samsung": [
+      {
+        "src": "/media/progetti/amazon-influencers-x-samsung/09-07-maranjio-story.jpg",
+        "w": 900,
+        "h": 1600
+      },
+      {
+        "src": "/media/progetti/amazon-influencers-x-samsung/screenshot-2026-12-28-alle-15-21-49.jpg",
+        "w": 1002,
+        "h": 1800
+      },
+      {
+        "src": "/media/progetti/amazon-influencers-x-samsung/screenshot-2026-12-28-alle-15-22-35.jpg",
+        "w": 1002,
+        "h": 1800
+      },
+      {
+        "src": "/media/progetti/amazon-influencers-x-samsung/screenshot-2026-12-28-alle-15-24-25.jpg",
+        "w": 1002,
+        "h": 1800
+      }
+    ],
+    "city-escape": [
+      {
+        "src": "/media/progetti/city-escape/screenshot-2026-12-28-alle-16-03-07.jpg",
+        "w": 1800,
+        "h": 1003
+      },
+      {
+        "src": "/media/progetti/city-escape/garipalli.jpg",
+        "w": 1200,
+        "h": 881
+      }
+    ],
+    "climate-change-does-n-t-exist": [
+      {
+        "src": "/media/progetti/climate-change-does-n-t-exist/p1029618.jpg",
+        "w": 1800,
+        "h": 1351
+      },
+      {
+        "src": "/media/progetti/climate-change-does-n-t-exist/p1029721.jpg",
+        "w": 1800,
+        "h": 1351
+      },
+      {
+        "src": "/media/progetti/climate-change-does-n-t-exist/board-cesvi-compresso.pdf",
+        "pdf": true
+      }
+    ],
+    "come-stare-sott-acqua": [
+      {
+        "src": "/media/progetti/come-stare-sott-acqua/acqua.jpg",
+        "w": 300,
+        "h": 300
+      }
+    ],
+    "european-dives": [
+      {
+        "src": "/media/progetti/european-dives/ed1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/european-dives/ed2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/european-dives/ed3.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/european-dives/ed4.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "gen-soli": [
+      {
+        "src": "/media/progetti/gen-soli/gensoli1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/gen-soli/gensoli2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/gen-soli/gensoli3.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "i-once-dreamed-about-this-boat": [
+      {
+        "src": "/media/progetti/i-once-dreamed-about-this-boat/boat1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/i-once-dreamed-about-this-boat/boat2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/i-once-dreamed-about-this-boat/boat3.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "inside-gaza": [
+      {
+        "src": "/media/progetti/inside-gaza/insidegaza.jpg",
+        "w": 554,
+        "h": 554
+      }
+    ],
+    "oltre-le-sbarre": [
+      {
+        "src": "/media/progetti/oltre-le-sbarre/sbarre1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/oltre-le-sbarre/sbarre2.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "piazza-fontana-storia-di-una-strage": [
+      {
+        "src": "/media/progetti/piazza-fontana-storia-di-una-strage/fontana2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/piazza-fontana-storia-di-una-strage/fontana3.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/piazza-fontana-storia-di-una-strage/fontana4.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/piazza-fontana-storia-di-una-strage/piazza-fontana1.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "pulp-podcast": [
+      {
+        "src": "/media/progetti/pulp-podcast/pulp1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/pulp-podcast/pulp2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/pulp-podcast/pulp3.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "rewind-stagioni-1-2": [
+      {
+        "src": "/media/progetti/rewind-stagioni-1-2/rewind-fatti-di-storia-podcast.jpg",
+        "w": 640,
+        "h": 640
+      },
+      {
+        "src": "/media/progetti/rewind-stagioni-1-2/rewind2.jpg",
+        "w": 554,
+        "h": 554
+      }
+    ],
+    "squattrinati": [
+      {
+        "src": "/media/progetti/squattrinati/squattrinati.jpg",
+        "w": 640,
+        "h": 640
+      }
+    ],
+    "tipico-maschio-italiano": [
+      {
+        "src": "/media/progetti/tipico-maschio-italiano/1bad6f85-0bd2-4d42-9619-5919c906f5d6.jpg",
+        "w": 1200,
+        "h": 1800
+      },
+      {
+        "src": "/media/progetti/tipico-maschio-italiano/1cd5b748-a6ea-4af1-8d35-0691efcad19f.jpg",
+        "w": 1800,
+        "h": 1200
+      },
+      {
+        "src": "/media/progetti/tipico-maschio-italiano/1ff61b26-1334-411b-bfcf-4b4a50f05efc.jpg",
+        "w": 1200,
+        "h": 1800
+      }
+    ],
+    "una-prigione-a-cielo-aperto": [
+      {
+        "src": "/media/progetti/una-prigione-a-cielo-aperto/palestina1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/una-prigione-a-cielo-aperto/palestina2.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/una-prigione-a-cielo-aperto/palestina3.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ],
+    "under-pressure": [
+      {
+        "src": "/media/progetti/under-pressure/provino-under-pressure-4-leggera.jpg",
+        "w": 1260,
+        "h": 1800
+      },
+      {
+        "src": "/media/progetti/under-pressure/under-pressure-titolo.jpg",
+        "w": 1800,
+        "h": 1010
+      }
+    ],
+    "x-chi-voti": [
+      {
+        "src": "/media/progetti/x-chi-voti/screenshot-2026-12-28-alle-15-08-20.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/x-chi-voti/screenshot-2026-12-28-alle-15-08-36.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "/media/progetti/x-chi-voti/screenshot-2026-12-28-alle-15-09-18.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ]
+  },
+  "chi_sono": {
+    "linea-del-tempo/2026-12-partecipazione-al-corso-l-arte-del-reportage": [
+      {
+        "src": "/media/chi-sono/linea-del-tempo/2026-12-partecipazione-al-corso-l-arte-del-reportage/screenshot-2026-12-28-alle-16-32-07.jpg",
+        "w": 1800,
+        "h": 1276
+      }
+    ]
+  }
+}

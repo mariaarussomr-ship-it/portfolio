@@ -1,0 +1,28 @@
+/* Sito di Maria Russo – carta, scrittura a mano, foto con la grana. */
+:root{--inchiostro:#2a2622;--grigio:#a9a197;--scuro:#6f675d;--linea:#cfc6b8;--rosso:#a3413c;--carta:#efe9dd;
+  --mano:"Reenie Beanie",cursive;--testo:"Work Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--carta) url(carta.png);color:var(--inchiostro);font-family:var(--testo);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:var(--rosso)}
+.mano{font-family:var(--mano);font-weight:400}
+h1,h2,h3{font-family:var(--mano);font-weight:400;margin:0;line-height:1}
+
+/* menu: home / tutti i progetti / la mia selezione / chi sono / contatti */
+.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:22px 20px 0;font-family:var(--mano);font-size:24px;line-height:1}
+.menu a{text-decoration:none;color:var(--inchiostro)}
+.menu.scelto a{color:var(--grigio)}
+.menu.scelto a[aria-current]{color:var(--inchiostro)}
+.menu a:hover{color:var(--rosso)}
+.menu .barra{color:#b9b1a5}
+
+/* foto: bordo netto e grana da pellicola sopra */
+.riquadro{position:relative;display:block;aspect-ratio:16/9}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tinta{position:absolute;inset:0}
+.velo{position:absolute;inset:0;pointer-events:none;background:url(grana-foto.png);mix-blend-mode:overlay;opacity:.38;box-shadow:inset 0 0 22px rgba(30,22,14,.28)}
+/* mentre si scorre le foto si sgranano (sito.js) */
+html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
+
+/* scia del cursore */
+#scia{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}

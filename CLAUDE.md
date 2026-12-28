@@ -615,3 +615,16 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Samsung Black Friday + Samsung Summer UNITI (28/12/2026) in "Amazon Influencers
   x Samsung" (id amazon-influencers-x-samsung), giugno–novembre 2025, con le due
   descrizioni ("Summer: … Black Friday: …"). Foto in materiali/progetti/amazon-influencers-x-samsung.
+
+## Sito nuovo (costruzione dal 28/12/2026, ramo nuovo-sito)
+- Generatore: strumenti/genera.mjs (il vecchio è strumenti/genera-vecchio.mjs).
+  Stile e effetti: assets/sito/ (sito.css, sito.js: scia rossa del cursore e foto
+  che si sgranano scorrendo; spenti con "riduci movimento"), caratteri in assets/caratteri.
+- Foto: python3 strumenti/prepara-foto.py legge materiali/ e crea copie leggere in
+  media/ + content/foto.json. Copertina = file "copertina…" o il primo (per ora a caso,
+  Maria sistemerà). Poi node strumenti/genera.mjs → _site/.
+- Anteprima per Maria: artifact "Sito Maria Russo – anteprima nuova",
+  slug 5ad3eb22-0f0f-41a2-9d79-f6043148851b (pubblicare _site con publish_files;
+  guardare le foto nuove prima di caricarle; niente PDF non letti).
+- Passi: 1 base (fatto) → 2 home → 3 tutti i progetti → 4 pagina progetto → 5 chi sono
+  → 6 telefono e font di Maria. Un passo alla volta, con il suo ok.
