@@ -77,7 +77,7 @@ function home() {
 ${menu("home", base)}
 <section id="inizio" class="inizio">
 <h1>${esc(sito.saluto || "Ciao, sono Maria")}${sorriso}</h1>
-<p class="faccio"><span>scrivo e produco</span><span class="parole" aria-label="${PAROLE.join(", ")}"><span class="nastro">${[...PAROLE, PAROLE[0]].map((w, i) => `<span${i === 0 ? ' class="ora"' : ""}${i === PAROLE.length ? ' aria-hidden="true"' : ""}>${w}</span>`).join("")}</span></span></p>
+<p class="faccio"><span>scrivo e produco</span><span class="parola" data-parole="${PAROLE.join("|")}">${PAROLE[0]}</span></p>
 <div class="video-home">${sito.video ? `<video src="${file(sito.video, base)}" autoplay muted loop playsinline></video>` : `<span class="mano">la mia faccia e il video</span>`}</div>
 </section>
 <div class="giu" aria-hidden="true">↓</div>
@@ -90,7 +90,7 @@ ${inFila.length ? `<div class="in-fila">${inFila.map((p) => scheda(p)).join("\n"
 <a class="tutti mano" href="progetti/">(scoprili tutti!)</a>
 </section>
 <section id="contatti" class="contatti">
-<p class="domanda">non sai come <span class="due">scrivere<span>produrre</span></span> la tua prossima storia?</p>
+<p class="domanda">non sai come <span class="parola" data-parole="scrivere|produrre">scrivere</span> la tua prossima storia?</p>
 ${EMAIL ? `<p class="scrivimi">scrivimi! <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>` : ""}
 </section>
 </body>

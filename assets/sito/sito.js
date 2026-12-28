@@ -54,19 +54,20 @@
   }, { passive: true });
 })();
 
-// "scrivo e produco ..." : la parola nera cambia, il nastro sale di una riga.
+// Parole che cambiano ("scrivo e produco ...", "non sai come scrivere/produrre"):
+// si vede una parola alla volta; lo spazio è quello della parola più lunga, così il resto non si sposta.
 (function () {
-  var n = document.querySelector(".nastro"); if (!n) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var voci = n.children, tot = voci.length - 1, i = 0;
-  setInterval(function () {
-    i++;
-    voci[i - 1].classList.remove("ora"); voci[i].classList.add("ora");
-    n.style.transform = "translateY(" + -i + "em)";
-    if (i === tot) setTimeout(function () {           // ultima = copia della prima: torna su senza salto
-      n.style.transition = "none"; n.style.transform = "translateY(0)";
-      voci[tot].classList.remove("ora"); voci[0].classList.add("ora"); i = 0;
-      void n.offsetHeight; n.style.transition = "";
-    }, 750);
-  }, 2000);
+  var fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+  document.querySelectorAll(".parola").forEach(function (el) {
+    var parole = el.dataset.parole.split("|"), i = 0, max = 0;
+    parole.forEach(function (p) { el.textContent = p; max = Math.max(max, el.getBoundingClientRect().width); });
+    el.textContent = parole[0]; el.style.minWidth = Math.ceil(max) + "px";
+    if (fermo) return;
+    setInterval(function () {
+      el.classList.add("via");
+      setTimeout(function () { i = (i + 1) % parole.length; el.textContent = parole[i]; el.classList.remove("via"); }, 350);
+    }, 2000);
+  });
+  });
 })();
