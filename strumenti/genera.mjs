@@ -33,7 +33,7 @@ ${descrizione ? `<meta name="description" content="${esc(descrizione)}">` : ""}
 
 // qui = "home" | "tutti" | "chi" | "" (nessuno scelto: tutto nero)
 export function menu(qui, base) {
-  const voci = [["home", "home", `${base}`], ["tutti", "tutti i progetti", `${base}progetti/`], ["sel", "la mia selezione", `${base}#progetti`], ["chi", "chi sono", `${base}chi-sono/`], ["contatti", "contatti", `${base}#contatti`]];
+  const voci = [["home", "home", `${base}`], ["tutti", "tutti i progetti", `${base}progetti/`], ["chi", "chi sono", `${base}chi-sono/`]];
   const barra = `<span class="barra" aria-hidden="true">/</span>`;
   return `<nav class="menu${qui ? " scelto" : ""}" aria-label="Sezioni">${voci
     .map(([k, t, u]) => `<a href="${u}"${k === qui ? ' aria-current="page"' : ""}>${t}</a>`)
@@ -62,6 +62,11 @@ const sorriso = `<svg class="sorriso" viewBox="0 0 40 40" aria-hidden="true"><ci
 
 // "i miei progetti": dove li ha messi Maria sulla tavola (in % del riquadro 1440×1000).
 // Un progetto in selezione senza posto qui va in fondo, in fila.
+// contatti: in fondo alla home, e più piccoli in alto in chi sono
+const contatti = (classe) => `<section${classe === "contatti" ? ' id="contatti"' : ""} class="${classe}">
+<p class="domanda">non sai come <span class="parola" data-parole="scrivere|produrre">scrivere</span> la tua prossima storia?</p>
+${EMAIL ? `<p class="scrivimi">scrivimi! <button type="button" class="copia" data-copia="${esc(EMAIL)}">${esc(EMAIL)}</button><span class="copiata" role="status" aria-live="polite"></span></p>` : ""}
+</section>`;
 const POSTI = {
   "under-pressure": [4.44, 10, 30], "far-from-any-road": [42, 15, 20], "amal": [44.31, 40, 30],
   "una-prigione-a-cielo-aperto": [6.94, 69.8, 25.07], "piazza-fontana-storia-di-una-strage": [70.97, 17.8, 22],
@@ -92,10 +97,7 @@ ${sparsi.map((p) => { const [l, t, w] = POSTI[p.id]; return scheda(p, `left:${l}
 ${inFila.length ? `<div class="in-fila">${inFila.map((p) => scheda(p)).join("\n")}</div>` : ""}
 <a class="tutti mano" href="progetti/">(scoprili tutti!)</a>
 </section>
-<section id="contatti" class="contatti">
-<p class="domanda">non sai come <span class="parola" data-parole="scrivere|produrre">scrivere</span> la tua prossima storia?</p>
-${EMAIL ? `<p class="scrivimi">scrivimi! <button type="button" class="copia" data-copia="${esc(EMAIL)}">${esc(EMAIL)}</button><span class="copiata" role="status" aria-live="polite"></span></p>` : ""}
-</section>
+${contatti("contatti")}
 </body>
 </html>
 `;
@@ -112,8 +114,7 @@ function tutti() {
 </div>`;
   const nomi = { tipo: "tipologia", ruolo: "ruolo", tema: "tema" };
   const scheda = (p) => `<a class="scheda" href="${p.id}/?da=tutti" data-tipo="${esc(p.tipologia)}" data-ruolo="${esc((p.famiglie_ruolo || []).join("|"))}" data-tema="${esc((p.macro_temi || []).join("|"))}">
-<span class="nome">${esc(p.titolo)}</span>
-${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}
+<span class="spazio">${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}<span class="nome"${soloCopertina(p) ? " data-quadrato" : ""}>${esc(p.titolo)}</span></span>
 <span class="etichette"><span>${esc(low(p.dettaglio || p.tipologia))}</span><span>${esc(anni(p))}</span></span>
 </a>`;
   return `${testa("Tutti i progetti – " + (sito.nome || "Maria Russo"), base)}
@@ -273,6 +274,7 @@ ${menu("chi", base)}
 <div>
 <h1>Ciao, sono Maria!</h1>
 <p class="bio">${esc(chi.bio)}</p>
+${contatti("contatti-piccoli")}
 </div>
 </section>
 <section class="percorso">

@@ -8,7 +8,7 @@ a{color:inherit}a:hover{color:var(--rosso)}
 .mano{font-family:var(--mano);font-weight:400}
 h1,h2,h3{font-family:var(--mano);font-weight:400;margin:0;line-height:1}
 
-/* menu: home / tutti i progetti / la mia selezione / chi sono / contatti */
+/* menu: home / tutti i progetti / chi sono */
 .menu{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:22px 20px 0;font-family:var(--mano);font-size:24px;line-height:1}
 .menu a{text-decoration:none;color:var(--inchiostro)}
 .menu a:hover{color:var(--rosso)}
@@ -77,13 +77,18 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .voci.con-scelta button[aria-pressed="true"]{color:var(--inchiostro)}
 .voci button:hover{color:var(--rosso)}
 .conta{font-size:24px;color:var(--scuro)}
-.griglia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
-.griglia .nome{display:block;font-family:var(--mano);font-size:18.8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
-.griglia .etichette{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-family:var(--mano);font-size:16px;color:var(--scuro)}
-.griglia .scheda:hover .nome{color:var(--rosso)}
+.griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 6px}
+/* il titolo sta dentro l'immagine, al centro, in carattere normale */
+.griglia .spazio{position:relative;display:block;aspect-ratio:16/9}
+.griglia .spazio .riquadro{position:absolute;inset:0;margin:auto;height:100%}
+.griglia .nome{position:absolute;inset:0;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8%;font-family:var(--testo);font-weight:500;font-size:clamp(15px,1.35vw,19px);line-height:1.25;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45);z-index:2;pointer-events:none}
+.griglia .nome[data-quadrato]{width:56.25%;padding:0 4%}
+.griglia .spazio .velo{background-color:rgba(20,14,8,.16)}
+.griglia .etichette{display:flex;justify-content:space-between;gap:10px;margin-top:4px;padding:0 2px;font-family:var(--mano);font-size:16px;color:var(--scuro)}
+.griglia .scheda:hover .spazio .velo{background-color:rgba(20,14,8,.34)}
 .griglia .scheda[hidden]{display:none}
 .nessuno{text-align:center;font-size:30px;color:var(--scuro);margin-top:40px}
-@media (max-width:1100px){.griglia{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.griglia{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- pagina del progetto ---------- */
 .schermo{min-height:calc(100vh - 46px);padding:24px 60px 40px}
@@ -111,7 +116,7 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .fine{text-align:center;padding:40px 0 80px;font-family:var(--mano);font-size:32px}
 .vista .riquadro[data-quadrato]{aspect-ratio:1/1;width:min(100%,62vh)}
 .galleria[data-quadrato] .miniature button{width:72px;aspect-ratio:1/1}
-.griglia .riquadro[data-quadrato]{aspect-ratio:1/1;width:56.25%;margin:0 auto}
+.griglia .riquadro[data-quadrato]{aspect-ratio:1/1;width:56.25%}
 .griglia{align-items:start}
 
 /* ---------- chi sono ---------- */
@@ -168,3 +173,9 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 @media (max-width:1300px){.cima{grid-template-columns:minmax(0,1fr)}.cima .menu,.cima .categorie{grid-column:1}.cima .categorie{padding-top:12px}}
 .schermo{min-height:calc(100vh - 60px)}
 .schermo+.schermo::before{top:-2px}
+/* chi sono: contatti in alto, sotto la bio, più piccoli che nella home */
+.contatti-piccoli{margin-top:34px;font-family:var(--mano)}
+.contatti-piccoli .domanda{font-size:30px}
+.contatti-piccoli .scrivimi{margin:10px 0 0;font-size:28px;position:relative;display:inline-block}
+.contatti-piccoli .copia{margin-left:14px}
+.contatti-piccoli .copiata{left:auto;right:0;transform:translateY(4px)}
