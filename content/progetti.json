@@ -126,7 +126,11 @@
     "immagine": "",
     "video": "",
     "clip": "",
-    "appunto": ""
+    "appunto": "",
+    "titolo_a_capo": [
+      "I once dreamed",
+      "about this boat"
+    ]
   },
   {
     "id": "european-dives",
@@ -315,7 +319,7 @@
   },
   {
     "id": "una-prigione-a-cielo-aperto",
-    "titolo": "Una Prigione a Cielo Aperto",
+    "titolo": "Una prigione a cielo aperto",
     "selezione": true,
     "tipologia": "Documentari",
     "dettaglio": "Documentario cortometraggio",
@@ -355,7 +359,11 @@
     "immagine": "",
     "video": "",
     "clip": "",
-    "appunto": ""
+    "appunto": "",
+    "titolo_a_capo": [
+      "Una prigione",
+      "a cielo aperto"
+    ]
   },
   {
     "id": "piazza-fontana-storia-di-una-strage",
@@ -548,7 +556,8 @@
     "immagine": "",
     "video": "",
     "clip": "",
-    "appunto": ""
+    "appunto": "",
+    "sottotitolo": "Italiani senza cittadinanza"
   },
   {
     "id": "come-stare-sott-acqua",
@@ -1152,7 +1161,7 @@
   },
   {
     "id": "climate-change-does-n-t-exist",
-    "titolo": "Climate Change Does(n't) Exist",
+    "titolo": "Climate change does(n't) exist",
     "selezione": false,
     "tipologia": "Eventi",
     "dettaglio": "Installazione",
@@ -1183,7 +1192,11 @@
     "immagine": "",
     "video": "",
     "clip": "",
-    "appunto": ""
+    "appunto": "",
+    "titolo_a_capo": [
+      "Climate change",
+      "does(n't) exist"
+    ]
   },
   {
     "id": "city-escape",

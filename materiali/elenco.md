@@ -16,7 +16,7 @@ Come si usa:
 | European Dives | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/european-dives) | ✅ 4 file | https://youtu.be/LNBk_f8aJhs?si=aMRsemc-tB51L-Yl |
 | Amal | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/amal) | ✅ 4 file | https://youtu.be/CyGyNWbDTQ4?si=vrEjmWTqxXeGtSM4 |
 | Oltre le sbarre | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/oltre-le-sbarre) | ✅ 2 file | https://youtu.be/nkm3XaCgiKA?si=dIkB2xtGyqG1rP-5 |
-| Una Prigione a Cielo Aperto | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/una-prigione-a-cielo-aperto) | ✅ 3 file | https://youtu.be/rYg-x3yJKPA?si=X6grdtUSYzOjqtcX |
+| Una prigione a cielo aperto | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/una-prigione-a-cielo-aperto) | ✅ 3 file | https://youtu.be/rYg-x3yJKPA?si=X6grdtUSYzOjqtcX |
 | Piazza Fontana – Storia di una strage | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/piazza-fontana-storia-di-una-strage) | ✅ 4 file | https://youtu.be/yBgja43vNd0?si=dcgU99KZ1QTGUjnv |
 | Pulp Podcast | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/pulp-podcast) | ✅ 3 file | https://youtu.be/DuBBZ_rDJYA?si=oAmKI2JvVfpjE_nu |
 | Gen Soli | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/gen-soli) | ✅ 3 file | https://youtu.be/Wa-E0rGT3wg?si=VcfA7GtcuuP9x6iG |
@@ -36,7 +36,7 @@ Come si usa:
 | Ripensare la Provincia | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/ripensare-la-provincia) | — |  |
 | Tipico Maschio Italiano | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/tipico-maschio-italiano) | ✅ 3 file | https://youtu.be/74BtVUcjdhg?si=oOtclRjS2VxdWnsR |
 | Factanza Awards & Community Day | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/factanza-awards-community-day) | — |  |
-| Climate Change Does(n't) Exist | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/climate-change-does-n-t-exist) | ✅ 3 file |  |
+| Climate change does(n't) exist | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/climate-change-does-n-t-exist) | ✅ 3 file |  |
 | City Escape | [carica qui](https://github.com/mariaarussomr-ship-it/portfolio/upload/nuovo-sito/materiali/progetti/city-escape) | ✅ 2 file |  |
 
 ## Chi sono

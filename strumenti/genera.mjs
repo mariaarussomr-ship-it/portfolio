@@ -104,7 +104,13 @@ ${contatti("contatti")}
 }
 
 // titolo dentro l'immagine: se c'è " – " la seconda parte va sotto, più piccola (es. Piazza Fontana)
-const titoloSuImmagine = (t) => { const [a, ...b] = String(t).split(" – "); return b.length ? `${esc(a)}<small>${esc(b.join(" – "))}</small>` : esc(a); };
+// "titolo_a_capo" (righe scelte da Maria) e "sottotitolo" in progetti.json
+const titoloSuImmagine = (p) => {
+  const [a, ...b] = String(p.titolo).split(" – ");
+  const sopra = (p.titolo_a_capo || []).length ? p.titolo_a_capo.map(esc).join("<br>") : esc(a);
+  const sotto = p.sottotitolo || b.join(" – ");
+  return sotto ? `${sopra}<small>${esc(sotto)}</small>` : sopra;
+};
 // TUTTI I PROGETTI: titolo a mano centrato, filtri tipologia / ruolo / tema a tendina, griglia 16:9
 function tutti() {
   const base = "../";
@@ -116,7 +122,7 @@ function tutti() {
 </div>`;
   const nomi = { tipo: "tipologia", ruolo: "ruolo", tema: "tema" };
   const scheda = (p) => `<a class="scheda" href="${p.id}/?da=tutti" data-tipo="${esc(p.tipologia)}" data-ruolo="${esc((p.famiglie_ruolo || []).join("|"))}" data-tema="${esc((p.macro_temi || []).join("|"))}">
-<span class="spazio">${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}${soloCopertina(p) ? `<span class="nome-nascosto">${esc(p.titolo)}</span>` : `<span class="nome">${titoloSuImmagine(p.titolo)}</span>`}</span>
+<span class="spazio">${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}${soloCopertina(p) ? `<span class="nome-nascosto">${esc(p.titolo)}</span>` : `<span class="nome">${titoloSuImmagine(p)}</span>`}</span>
 <span class="etichette"><span>${esc(low(p.dettaglio || p.tipologia))}</span><span>${esc(anni(p))}</span></span>
 </a>`;
   return `${testa("Tutti i progetti – " + (sito.nome || "Maria Russo"), base)}
@@ -149,7 +155,8 @@ const VIDEO = {};
     const c = r.trim().replace(/^\||\|$/g, "").split("|").map((x) => x.trim());
     if (col < 0) { col = c.indexOf("link del video"); continue; }
     const t = c[0], u = (c[col] || "").match(/https?:\/\/\S+/);
-    if (u) { const p = progetti.find((x) => x.titolo === t); if (p) VIDEO[p.id] = u[0]; }
+    const id = (r.match(/materiali\/progetti\/([\w-]+)/) || [])[1];
+    if (u) { const p = progetti.find((x) => x.id === id || x.titolo === t); if (p) VIDEO[p.id] = u[0]; }
   }
 }
 // podcast senza video, solo con la copertina: riquadro quadrato, nella pagina e in "tutti i progetti"
