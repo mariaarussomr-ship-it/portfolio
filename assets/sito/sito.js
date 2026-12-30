@@ -73,90 +73,47 @@
 })();
 
 // Filtri di "tutti i progetti": tipologia / ruolo / tema, a tendina.
-// La voce scelta resta nera e le altre diventano grigie; un secondo clic la toglie.
+// In ogni filtro si possono scegliere più voci (vale l'una o l'altra); tra filtri diversi valgono tutti insieme.
+// Le voci scelte hanno il cerchio rosso; un secondo clic la toglie; ✕ toglie un filtro, "togli i filtri" tutti.
 (function () {
   var box = document.querySelector(".filtri"); if (!box) return;
   var schede = [].slice.call(document.querySelectorAll(".griglia .scheda"));
+  var tutti = document.querySelector(".togli-tutti");
   var scelte = {}, aperta = null;
   function chiudi() { if (aperta) { aperta.querySelector(".voci").hidden = true; aperta.querySelector(".apri").setAttribute("aria-expanded", "false"); aperta = null; } }
   function aggiorna() {
-    var n = 0;
+    var n = 0, attivi = Object.keys(scelte).filter(function (g) { return scelte[g].length; });
     schede.forEach(function (s) {
-      var ok = Object.keys(scelte).every(function (g) { return (s.dataset[g] || "").split("|").indexOf(scelte[g]) >= 0; });
+      var ok = attivi.every(function (g) { var v = (s.dataset[g] || "").split("|"); return scelte[g].some(function (x) { return v.indexOf(x) >= 0; }); });
       s.hidden = !ok; if (ok) n++;
     });
     document.querySelector(".conta .n").textContent = n;
     document.querySelector(".nessuno").hidden = n > 0;
-    box.classList.toggle("con-scelta", Object.keys(scelte).length > 0);
+    if (tutti) tutti.hidden = !attivi.length;
     box.querySelectorAll(".filtro").forEach(function (f) {
-      var g = f.dataset.gruppo, v = scelte[g];
-      f.classList.toggle("attivo", !!v);
-      f.querySelector(".scelta").textContent = v ? v.toLowerCase() : "";
-      f.querySelector(".voci").classList.toggle("con-scelta", !!v);
-      f.querySelectorAll("[data-voce]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.voce === v)); });
+      var v = scelte[f.dataset.gruppo] || [];
+      f.classList.toggle("attivo", v.length > 0);
+      f.querySelector(".scelta").textContent = v.map(function (x) { return x.toLowerCase(); }).join(", ");
+      f.querySelector(".togli").hidden = !v.length;
+      f.querySelectorAll("[data-voce]").forEach(function (b) { b.setAttribute("aria-pressed", String(v.indexOf(b.dataset.voce) >= 0)); });
     });
   }
   box.addEventListener("click", function (e) {
-    var apri = e.target.closest(".apri"), voce = e.target.closest("[data-voce]");
+    var apri = e.target.closest(".apri"), voce = e.target.closest("[data-voce]"), togli = e.target.closest(".togli");
     if (apri) {
       var f = apri.closest(".filtro"), era = aperta === f; chiudi();
       if (!era) { f.querySelector(".voci").hidden = false; apri.setAttribute("aria-expanded", "true"); aperta = f; }
     } else if (voce) {
-      var g = voce.closest(".filtro").dataset.gruppo;
-      if (scelte[g] === voce.dataset.voce) delete scelte[g]; else scelte[g] = voce.dataset.voce;
-      chiudi(); aggiorna();
+      var g = voce.closest(".filtro").dataset.gruppo, l = scelte[g] = scelte[g] || [], k = l.indexOf(voce.dataset.voce);
+      if (k >= 0) l.splice(k, 1); else l.push(voce.dataset.voce);
+      aggiorna();                       // la tendina resta aperta: si possono scegliere altre voci
+    } else if (togli) {
+      delete scelte[togli.closest(".filtro").dataset.gruppo]; chiudi(); aggiorna();
     }
   });
+  if (tutti) tutti.addEventListener("click", function () { scelte = {}; chiudi(); aggiorna(); });
   document.addEventListener("click", function (e) { if (!e.target.closest(".filtro")) chiudi(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
-})();
-
-// Pagina del progetto: scorrendo arriva il progetto dopo, fino alla fine.
-// Da "i miei progetti" (?da=selezione) l'ordine è quello della selezione di Maria,
-// altrimenti i progetti della stessa tipologia, nell'ordine di "tutti i progetti".
-(function () {
-  var fila = document.querySelector(".fila"); if (!fila) return;
-  var da = /[?&]da=selezione/.test(location.search) ? "selezione" : "tipo";
-  var ordine = JSON.parse(fila.dataset.ordine)[da];
-  var primo = fila.querySelector(".schermo").dataset.id;
-  // prima quello scelto, poi tutti gli altri nell'ordine della lista
-  var resto = ordine.filter(function (x) { return x !== primo; }), carica = false;
-  var q = location.search;
-
-  function avvia(sez) {                       // video: parte solo quando si vede
-    sez.querySelectorAll("iframe[data-src]").forEach(function (f) { vedi.observe(f); });
-    var g = sez.querySelector(".galleria");
-    if (g) g.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-foto]"); if (!b) return;
-      g.querySelector("[data-grande] .foto").src = b.dataset.foto;
-      g.querySelectorAll("[data-foto]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    });
-    qui.observe(sez);
-  }
-  var vedi = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.src = e.target.dataset.src; e.target.removeAttribute("data-src"); vedi.unobserve(e.target); } });
-  }, { rootMargin: "200px" });
-  var qui = new IntersectionObserver(function (es) {   // l'indirizzo e il titolo seguono il progetto che si vede
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var s = e.target; document.title = s.dataset.titolo + " – Maria Russo";
-      try { history.replaceState(null, "", "../" + s.dataset.id + "/" + q); } catch (x) {}
-    });
-  }, { threshold: 0.5 });
-  function prossimo() {
-    if (carica) return;
-    if (!resto.length) { if (!fila.querySelector(".fine")) { fila.insertAdjacentHTML("beforeend", '<p class="fine"><a href="../">tutti i progetti</a></p>'); } return; }
-    carica = true;
-    var id = resto.shift();
-    fetch("../" + id + "/").then(function (r) { return r.text(); }).then(function (t) {
-      var d = new DOMParser().parseFromString(t, "text/html"), s = d.querySelector(".schermo");
-      if (s) { s = document.importNode(s, true); fila.appendChild(s); avvia(s); }
-      carica = false; controlla();
-    }).catch(function () { carica = false; });
-  }
-  function controlla() { if (fila.getBoundingClientRect().bottom < innerHeight * 2.2) prossimo(); }
-  avvia(fila.querySelector(".schermo"));
-  addEventListener("scroll", controlla, { passive: true }); controlla();
 })();
 
 // "tutti i progetti" aperto da una categoria (?tipo=Podcast): filtro già scelto.

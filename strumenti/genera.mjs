@@ -118,6 +118,7 @@ function tutti() {
   const barra = `<span class="barra" aria-hidden="true">/</span>`;
   const tendina = (g, nome) => `<div class="filtro" data-gruppo="${g.chiave}">
 <button type="button" class="apri" aria-expanded="false">${nome}<span class="scelta"></span> <span class="freccia" aria-hidden="true">⌄</span></button>
+<button type="button" class="togli" hidden aria-label="togli il filtro ${nome}">✕</button>
 <ul class="voci" hidden>${g.voci.map((v) => `<li><button type="button" data-voce="${esc(v)}">${esc(low(v))}</button></li>`).join("")}</ul>
 </div>`;
   const nomi = { tipo: "tipologia", ruolo: "ruolo", tema: "tema" };
@@ -132,6 +133,7 @@ ${menu("tutti", base)}
 <h1>tutti i progetti</h1>
 <div class="barra-filtri">
 <div class="filtri">${F.gruppi.map((g) => tendina(g, nomi[g.chiave])).join(barra)}</div>
+<button type="button" class="togli-tutti" hidden>togli i filtri</button>
 <span class="conta"><span class="n">${lista.length}</span> progetti</span>
 </div>
 <div class="griglia">

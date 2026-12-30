@@ -633,6 +633,7 @@ sottile; il rosso per appunti). Disegni di Maria: home, tutti i progetti, proget
 - Pagina progetto: le categorie stanno UNA volta sola nella fascia in alto ferma (menu al centro, categorie a destra; sotto 1300px su una seconda riga), non sopra ogni progetto.
 - Menu in alto: solo home / tutti i progetti / chi sono. Tutti i progetti: 3 colonne quasi attaccate (6px), titolo dentro l'immagine al centro in carattere normale, grassetto; " – " = sottotitolo sotto più piccolo (Piazza Fontana); podcast con sola copertina: nessun titolo sopra (è già nella copertina).
 - A capo e sottotitoli sulle immagini: campi "titolo_a_capo" (righe) e "sottotitolo" in progetti.json (Una prigione / a cielo aperto; I once dreamed / about this boat; Climate change / does(n't) exist; Gen Soli + Italiani senza cittadinanza). Video abbinati per cartella, non per titolo. Chi sono: contatti (domanda + scrivimi) sotto la bio, più piccoli.
+- Filtri di tutti i progetti: più voci nello stesso filtro (vale l'una o l'altra), cerchio rosso sulle scelte, ✕ per togliere un filtro, "togli i filtri" per tutti.
 - Home: dopo "scrivo e produco" e in "non sai come …" si vede UNA parola che cambia (niente elenco sotto).
 - Passi: 1 base (fatto) → 2 home (fatto, posti dei riquadri in POSTI di genera.mjs) → 3 tutti i progetti (fatto: filtri a tendina, voce scelta nera, altre grigie, secondo clic la toglie) → 4 pagina progetto → 5 chi sono
   → 6 telefono e font di Maria. Un passo alla volta, con il suo ok.
