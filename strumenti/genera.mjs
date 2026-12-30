@@ -103,6 +103,8 @@ ${contatti("contatti")}
 `;
 }
 
+// titolo dentro l'immagine: se c'è " – " la seconda parte va sotto, più piccola (es. Piazza Fontana)
+const titoloSuImmagine = (t) => { const [a, ...b] = String(t).split(" – "); return b.length ? `${esc(a)}<small>${esc(b.join(" – "))}</small>` : esc(a); };
 // TUTTI I PROGETTI: titolo a mano centrato, filtri tipologia / ruolo / tema a tendina, griglia 16:9
 function tutti() {
   const base = "../";
@@ -114,7 +116,7 @@ function tutti() {
 </div>`;
   const nomi = { tipo: "tipologia", ruolo: "ruolo", tema: "tema" };
   const scheda = (p) => `<a class="scheda" href="${p.id}/?da=tutti" data-tipo="${esc(p.tipologia)}" data-ruolo="${esc((p.famiglie_ruolo || []).join("|"))}" data-tema="${esc((p.macro_temi || []).join("|"))}">
-<span class="spazio">${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}<span class="nome"${soloCopertina(p) ? " data-quadrato" : ""}>${esc(p.titolo)}</span></span>
+<span class="spazio">${riquadro(p, base, soloCopertina(p) ? " data-quadrato" : "")}${soloCopertina(p) ? `<span class="nome-nascosto">${esc(p.titolo)}</span>` : `<span class="nome">${titoloSuImmagine(p.titolo)}</span>`}</span>
 <span class="etichette"><span>${esc(low(p.dettaglio || p.tipologia))}</span><span>${esc(anni(p))}</span></span>
 </a>`;
   return `${testa("Tutti i progetti – " + (sito.nome || "Maria Russo"), base)}

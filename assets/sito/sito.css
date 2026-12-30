@@ -81,7 +81,8 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 /* il titolo sta dentro l'immagine, al centro, in carattere normale */
 .griglia .spazio{position:relative;display:block;aspect-ratio:16/9}
 .griglia .spazio .riquadro{position:absolute;inset:0;margin:auto;height:100%}
-.griglia .nome{position:absolute;inset:0;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8%;font-family:var(--testo);font-weight:500;font-size:clamp(15px,1.35vw,19px);line-height:1.25;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45);z-index:2;pointer-events:none}
+.griglia .nome{position:absolute;inset:0;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8%;flex-direction:column;font-family:var(--testo);font-weight:700;font-size:clamp(19px,1.9vw,27px);line-height:1.15;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45);z-index:2;pointer-events:none}
+.griglia .nome small{display:block;font-size:.62em;font-weight:500;margin-top:4px}
 .griglia .nome[data-quadrato]{width:56.25%;padding:0 4%}
 .griglia .spazio .velo{background-color:rgba(20,14,8,.16)}
 .griglia .etichette{display:flex;justify-content:space-between;gap:10px;margin-top:4px;padding:0 2px;font-family:var(--mano);font-size:16px;color:var(--scuro)}
@@ -179,3 +180,6 @@ html.sgrana .foto,html.sgrana .tinta{filter:url(#sgrana)}
 .contatti-piccoli .scrivimi{margin:10px 0 0;font-size:28px;position:relative;display:inline-block}
 .contatti-piccoli .copia{margin-left:14px}
 .contatti-piccoli .copiata{left:auto;right:0;transform:translateY(4px)}
+/* podcast con la sola copertina: il titolo è già nella copertina, quindi non si scrive sopra (resta per chi legge con lo schermo) */
+.nome-nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.griglia .spazio:has(.nome-nascosto) .velo{background-color:transparent}
